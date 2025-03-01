@@ -1,0 +1,80 @@
+<div class="header-area bg-white border-bottom-radius transition">
+  <div class="d-md-flex align-items-center justify-content-between">
+    <div class="header-left-side d-flex align-items-center"></div>
+    <ul
+      class="header-right-side d-flex align-items-center m-0 p-0 list-unstyled"
+    >
+      <li class="position-relative profile-menu">
+        <button
+          type="button"
+          (click)="toggleProfileDropdown()"
+          class="profile-menu-btn border-0 bg-transparent position-relative"
+        >
+          <img
+            src="assets/images/admin.png"
+            class="rounded-circle"
+            alt="admin-image"
+          />
+          <span class="fw-semibold text-black"> Olivia </span>
+        </button>
+        <div
+          class="profile-menu-dropdown bg-white border-radius"
+          *ngIf="isProfileDropdownOpen"
+        >
+          <div class="admin d-flex align-items-center">
+            <img
+              src="assets/images/admin.png"
+              class="rounded-circle"
+              alt="admin-image"
+            />
+            <div>
+              <span class="d-block text-black fw-medium"> Olivia John </span>
+              <span class="d-block"> Marketing Manager </span>
+            </div>
+          </div>
+          <ul class="list p-0 mt-0 mb-0 list-unstyled">
+            <li>
+              <a
+                routerLink="/dashboard/my-profile"
+                class="d-block position-relative"
+              >
+                <i class="material-symbols-outlined"> account_circle </i>
+                My Profile
+              </a>
+            </li>
+          </ul>
+          <div class="border-top"></div>
+          <ul class="list p-0 mt-0 mb-0 list-unstyled">
+            <li>
+              <a
+                routerLink="/dashboard/settings"
+                class="d-block position-relative"
+              >
+                <i class="material-symbols-outlined"> settings </i>
+                Settings
+              </a>
+            </li>
+            <li>
+              <a
+                routerLink="/authentication/lock-screen"
+                class="d-block position-relative"
+              >
+                <i class="material-symbols-outlined"> lock </i>
+                Lock Screen
+              </a>
+            </li>
+            <li>
+              <a
+                routerLink="/authentication/logout"
+                class="d-block position-relative"
+              >
+                <i class="material-symbols-outlined"> logout </i>
+                Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

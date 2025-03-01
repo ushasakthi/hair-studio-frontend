@@ -84,7 +84,7 @@ export class LoginComponent {
         next: (data: LoginResModel) => {
           if (data) {
             this.authenticationService.setConfigurationData(data);
-            this.router.navigate(['']);
+            this.router.navigate(['/home']);
             this.isLoading = false;
           }
         },
