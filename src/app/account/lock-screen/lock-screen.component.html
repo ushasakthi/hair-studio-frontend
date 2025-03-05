@@ -1,0 +1,88 @@
+<div class="lock-screen-area">
+  <div class="lock-screen-form mx-auto">
+    <div class="row align-items-center">
+      <div class="col-lg-6 col-md-12 order-2 order-lg-1">
+        <div class="form-image">
+          <img src="assets/images/lock-screen.jpg" alt="lock-screen-image" />
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 order-1 order-lg-2">
+        <div class="form-content">
+          <div class="logo">
+            <!-- <img src="assets/images/logo-big.svg" alt="logo" />
+            <img
+              src="assets/images/white-logo-big.svg"
+              class="d-none"
+              alt="logo"
+            /> -->
+          </div>
+          <div class="title">
+            <h1 class="fw-semibold">Welcome back to Hair Studio!</h1>
+            <p class="fw-medium">Enter your password to access the admin.</p>
+          </div>
+          <div class="admin d-flex align-items-center">
+            <img
+              src="assets/images/admin.png"
+              class="rounded-circle"
+              alt="admin-image"
+            />
+            <span class="d-block fw-semibold text-black"
+              >{{ loggedUser().name }}
+            </span>
+          </div>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="form-group position-relative">
+              <label class="main-label d-block fw-medium text-black">
+                Password
+              </label>
+              <div class="input-group auth-pass-inputgroup">
+                <input
+                  [type]="pwdType"
+                  class="form-control"
+                  formControlName="password"
+                  [ngClass]="{
+                    'is-invalid':
+                      submitted && loginForm.controls['password'].errors
+                  }"
+                  placeholder="Enter password"
+                  aria-label="Password"
+                  aria-describedby="password-addon"
+                />
+                <button
+                  class="btn custom-btn"
+                  type="button"
+                  id="password-addon"
+                  (click)="changeVisibility(pwdType)"
+                >
+                  <i
+                    [ngClass]="
+                      pwdType !== 'password' ? 'fas fa-eye' : 'fas fa-eye-slash'
+                    "
+                  ></i>
+                </button>
+                <div
+                  *ngIf="submitted && loginForm.controls['password'].errors"
+                  class="invalid-feedback"
+                >
+                  <span
+                    *ngIf="loginForm.controls['password'].errors?.['required']"
+                    >Password is required</span
+                  >
+                </div>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="btn-box d-block w-100 border-0 transition fw-medium border-radius"
+            >
+              <span class="d-flex align-items-center justify-content-center">
+                <i class="material-symbols-outlined"> autorenew </i>
+                Sign In
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -4,12 +4,16 @@ import { LoginComponent } from './account/login/login.component';
 import { PagesComponent } from './pages/pages.component';
 import { authGuard } from './core/guards/auth.guard';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { LockScreenComponent } from './account/lock-screen/lock-screen.component';
 
 export const routes: Routes = [
   {
     path: 'account',
     component: AccountComponent,
-    children: [{ path: 'login', component: LoginComponent }],
+    children: [
+      { path: 'login', component: LoginComponent },
+      { path: 'lock-screen', component: LockScreenComponent },
+    ],
   },
 
   {
