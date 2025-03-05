@@ -176,35 +176,35 @@ button {
   }
 }
 
-// // Utilities CSS
-// @import "./utilities";
+// Utilities CSS
+@import "./utilities";
 
-// // UI Kit CSS
-// @import "./ui-kit";
+// UI Kit CSS
+@import "./ui-kit";
 
-// // Dark Mode CSS
-// @import "./dark";
+// Dark Mode CSS
+@import "./dark";
 
-// // RTL CSS
-// @import "./rtl";
+// RTL CSS
+@import "./rtl";
 
 // Card Bordered CSS
 .card-borderd {
-  .trezo-card {
+  .card {
     border: 1px solid var(--borderColor) !important;
   }
 }
 
 // Card Without Border Radius CSS
 .card-without-border-radius {
-  .trezo-card {
+  .card {
     border-radius: 0 !important;
   }
 }
 
 // Card With Box Shadow CSS
 .card-with-box-shadow {
-  .trezo-card {
+  .card {
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px !important;
 
     &.shadow-none {
@@ -215,7 +215,7 @@ button {
 
 // Card Box Shadow CSS
 .card-box-shadow {
-  .trezo-card {
+  .card {
     box-shadow: unset !important;
   }
 }
