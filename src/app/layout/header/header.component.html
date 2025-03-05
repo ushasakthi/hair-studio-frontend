@@ -15,7 +15,7 @@
             class="rounded-circle"
             alt="admin-image"
           />
-          <span class="fw-semibold text-black"> Olivia </span>
+          <span class="fw-semibold text-black"> {{ loggedUser().name }} </span>
         </button>
         <div
           class="profile-menu-dropdown bg-white border-radius"
@@ -28,8 +28,10 @@
               alt="admin-image"
             />
             <div>
-              <span class="d-block text-black fw-medium"> Olivia John </span>
-              <span class="d-block"> Marketing Manager </span>
+              <span class="d-block text-black fw-medium">
+                {{ loggedUser().name }}
+              </span>
+              <span class="d-block"> </span>
             </div>
           </div>
           <ul class="list p-0 mt-0 mb-0 list-unstyled">
@@ -55,19 +57,13 @@
               </a>
             </li>
             <li>
-              <a
-                routerLink="/authentication/lock-screen"
-                class="d-block position-relative"
-              >
+              <a (click)="lockSystem()" class="d-block position-relative">
                 <i class="material-symbols-outlined"> lock </i>
                 Lock Screen
               </a>
             </li>
             <li>
-              <a
-                routerLink="/authentication/logout"
-                class="d-block position-relative"
-              >
+              <a (click)="logout()" class="d-block position-relative">
                 <i class="material-symbols-outlined"> logout </i>
                 Logout
               </a>

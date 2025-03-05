@@ -20,26 +20,9 @@ import { MenuItem } from './menu.model';
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent {
-  // isSidebarToggled
-  private sidebarToggled = new BehaviorSubject<boolean>(false);
-  isSidebarToggled = false;
-
   menuItems: any[] = [];
 
-  constructor() {
-    this.isSidebarToggled$.subscribe((isSidebarToggled) => {
-      this.isSidebarToggled = isSidebarToggled;
-    });
-  }
-
-  // Burger Menu Toggle
-  toggle() {
-    this.sidebarToggled.next(!this.sidebarToggled.value);
-  }
-
-  get isSidebarToggled$() {
-    return this.sidebarToggled.asObservable();
-  }
+  constructor() {}
 
   ngOnInit() {
     this.initialize();

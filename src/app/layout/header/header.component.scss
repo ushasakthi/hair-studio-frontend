@@ -92,6 +92,7 @@
               }
               a {
                 padding: 7px 20px 7px 50px;
+                text-decoration: none;
 
                 i {
                   top: 50%;
@@ -110,11 +111,6 @@
                   transform: scaleY(0);
                   transition: var(--transition);
                   background: var(--primaryColor);
-                }
-                &:hover {
-                  &::before {
-                    transform: scaleY(1);
-                  }
                 }
               }
             }

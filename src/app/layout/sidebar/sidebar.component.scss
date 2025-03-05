@@ -19,6 +19,7 @@
 
     a {
       transition: unset;
+      text-decoration: none;
 
       img {
         left: 0;
@@ -30,40 +31,7 @@
       }
     }
   }
-  .burger-menu {
-    top: 23px;
-    z-index: 3;
-    opacity: 0;
-    right: 25px;
-    cursor: pointer;
-    position: absolute;
-    visibility: hidden;
 
-    span {
-      height: 1px;
-      width: 25px;
-      margin: 6px 0;
-    }
-    &.active {
-      opacity: 1;
-      visibility: visible;
-
-      span {
-        &.top-bar {
-          transform: rotate(45deg);
-          transform-origin: 10% 10%;
-        }
-        &.middle-bar {
-          opacity: 0;
-        }
-        &.bottom-bar {
-          transform: rotate(-45deg);
-          transform-origin: 10% 90%;
-          margin-top: 5px;
-        }
-      }
-    }
-  }
   .sidebar-inner {
     padding: {
       top: 89px;
@@ -212,28 +180,6 @@
                     border-color: var(--primaryColor);
                   }
                 }
-                .trezo-badge {
-                  top: 50%;
-                  padding: 0;
-                  right: 34px;
-                  width: 20px;
-                  height: 20px;
-                  font-size: 11px;
-                  line-height: 20px;
-                  position: absolute;
-                  color: var(--orangeColor);
-                  transform: translateY(-50%);
-                  background-color: #fff5ed;
-
-                  &.style-two {
-                    color: #00b69b;
-                    background: rgba(0, 182, 155, 0.07);
-                  }
-                  &.style-three {
-                    color: #ee368c;
-                    background: rgba(238, 54, 140, 0.1);
-                  }
-                }
               }
               .accordion-collapse {
                 .accordion-body {
@@ -256,6 +202,7 @@
                       left: 38px;
                       top: 9px;
                     }
+                    text-decoration: none;
                     &::after {
                       top: 50%;
                       left: 18px;
@@ -275,37 +222,6 @@
 
                       &::after {
                         border-color: var(--primaryColor);
-                      }
-                    }
-                    .trezo-badge {
-                      top: -1px;
-                      padding: 2px 6px;
-                      margin-left: 5px;
-                      border-radius: 3px;
-                      line-height: initial;
-                      color: var(--orangeColor);
-                      background-color: #ffe8d4;
-                      font: {
-                        size: 10px;
-                        weight: normal;
-                      }
-                      &::before {
-                        top: 50%;
-                        left: -3px;
-                        width: 6px;
-                        height: 6px;
-                        content: "";
-                        position: absolute;
-                        background: #ffe8d4;
-                        transform: translateY(-50%) rotate(45deg);
-                      }
-                      &.style-two {
-                        color: var(--successColor);
-                        background-color: #d8ffc8;
-
-                        &::before {
-                          background: #d8ffc8;
-                        }
                       }
                     }
                   }
