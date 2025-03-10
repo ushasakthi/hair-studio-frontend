@@ -1,0 +1,9 @@
+<div class="container-fluid">
+  <div *ngIf="isLoading">
+    <app-loader></app-loader>
+  </div>
+
+  <div class="row">
+    <app-page-title [content]="headerItems"></app-page-title>
+  </div>
+</div>
