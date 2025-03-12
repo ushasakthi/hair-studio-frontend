@@ -93,7 +93,11 @@
               a {
                 padding: 7px 20px 7px 50px;
                 text-decoration: none;
+                color: #000;
 
+                &:hover {
+                  color: var(--primaryColor);
+                }
                 i {
                   top: 50%;
                   left: 20px;
@@ -124,8 +128,7 @@
         }
       }
     }
-    &.active,
-    &.right-sidebar {
+    &.active {
       left: 25px;
       right: 285px;
 

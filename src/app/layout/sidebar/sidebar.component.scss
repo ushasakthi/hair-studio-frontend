@@ -40,16 +40,6 @@
       bottom: 20px;
     }
     .sidebar-menu {
-      .sub-title {
-        font-size: 12px;
-        color: #8695aa;
-        margin-bottom: 8px;
-        position: relative;
-
-        &:not(:first-child) {
-          margin-top: 22px;
-        }
-      }
       .accordion {
         .accordion-item {
           background-color: transparent;
@@ -70,32 +60,9 @@
               top: 9px;
             }
             i {
-              transition: var(--transition);
-              color: var(--bodyColor);
               margin-right: 7px;
               font-size: 22px;
               line-height: 1;
-            }
-            .trezo-badge {
-              padding: 0;
-              width: 20px;
-              height: 20px;
-              font-size: 11px;
-              line-height: 20px;
-              color: var(--orangeColor);
-              background-color: #fff5ed;
-              margin: {
-                left: auto;
-                right: 4px;
-              }
-              &.style-two {
-                color: #00b69b;
-                background: rgba(0, 182, 155, 0.07);
-              }
-              &.style-three {
-                color: #ee368c;
-                background: rgba(238, 54, 140, 0.1);
-              }
             }
             &::after {
               display: none;
@@ -148,47 +115,6 @@
             .accordion-body {
               padding: 4px 0 0;
 
-              .accordion-button {
-                color: var(--bodyColor);
-                font-size: var(--fontSize);
-                padding: {
-                  bottom: 10px;
-                  right: 10px;
-                  left: 38px;
-                  top: 9px;
-                }
-                &::after {
-                  top: 50%;
-                  left: 18px;
-                  width: 10px;
-                  content: "";
-                  height: 10px;
-                  transition: 0.3s;
-                  border-radius: 50%;
-                  position: absolute;
-                  display: inline-block;
-                  transform: translateY(-50%);
-                  background: unset !important;
-                  border: 1px solid var(--bodyColor);
-                }
-                &:hover,
-                &.active {
-                  background-color: #ecf0ff;
-                  color: var(--primaryColor);
-
-                  &::after {
-                    border-color: var(--primaryColor);
-                  }
-                }
-              }
-              .accordion-collapse {
-                .accordion-body {
-                  padding: {
-                    left: 20px;
-                    top: 6px;
-                  }
-                }
-              }
               .sidebar-sub-menu {
                 .sidemenu-item {
                   margin-bottom: 4px;
@@ -236,50 +162,8 @@
             }
           }
         }
-        .sidebar-menu-link {
-          font-size: var(--fontSize);
-          color: var(--blackColor);
-          align-items: center;
-          display: flex;
-          padding: {
-            bottom: 9px;
-            right: 30px;
-            left: 14px;
-            top: 9px;
-          }
-          i {
-            transition: var(--transition);
-            color: var(--bodyColor);
-            margin-right: 6px;
-            font-size: 22px;
-            line-height: 1;
-          }
-          text-decoration: none;
-          &:hover,
-          &.active {
-            color: var(--primaryColor);
-            background-color: #f6f7f9;
-
-            i {
-              color: var(--primaryColor);
-            }
-          }
-        }
       }
     }
-  }
-  &.right-sidebar {
-    left: auto;
-    right: 0;
-  }
-
-  &.card-borderd {
-    border: {
-      right: 1px solid var(--borderColor) !important;
-    }
-  }
-  &.card-with-box-shadow {
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px !important;
   }
 }
 ::ng-deep {

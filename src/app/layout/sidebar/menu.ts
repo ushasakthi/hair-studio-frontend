@@ -4,13 +4,27 @@ export const MENU: MenuItem[] = [
   {
     id: 10,
     label: 'Home',
-    icon: 'fas fa-user',
+    icon: 'fas fa-home',
     subItems: [
       {
         id: 11,
         label: 'Dashboard',
         link: '/home',
         parentId: 10,
+      },
+    ],
+  },
+
+  {
+    id: 20,
+    label: 'User Mangement',
+    icon: 'fas fa-user',
+    subItems: [
+      {
+        id: 21,
+        label: 'User',
+        link: '/users',
+        parentId: 20,
       },
     ],
   },
