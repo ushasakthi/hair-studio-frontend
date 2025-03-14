@@ -1,0 +1,114 @@
+import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { EvalType } from '../../../../core/enums/shared/filter-table.enum';
+import moment from 'moment';
+
+@Component({
+  selector: 'app-filter-table',
+  imports: [CommonModule],
+  templateUrl: './filter-table.component.html',
+  styleUrl: './filter-table.component.scss',
+})
+export class FilterTableComponent {
+  @Input() tableOptions: any = null;
+
+  //!--> Fetching table description values................................|
+  fetchValue(dataObject: any, evalObject: any) {
+    let fetchedValue = dataObject;
+
+    for (const element of evalObject.value) {
+      if (fetchedValue && fetchedValue.hasOwnProperty(element)) {
+        fetchedValue = fetchedValue[element];
+      } else {
+        return null;
+      }
+    }
+
+    switch (evalObject.type) {
+      case EvalType.TEXT:
+        return fetchedValue || '';
+      case EvalType.NUMBER:
+        return fetchedValue || 0;
+      case EvalType.BOOLEAN:
+        return fetchedValue ? evalObject.true : evalObject.false;
+      case EvalType.STATUS:
+        return fetchedValue || '';
+      case EvalType.DATE:
+        return fetchedValue ? moment(fetchedValue).format() : 'N/A';
+      case EvalType.TIME:
+        return fetchedValue ? moment(fetchedValue).format() : 'N/A';
+      case EvalType.DATETIME:
+        return fetchedValue ? moment(fetchedValue).format() : 'N/A';
+      default:
+        return fetchedValue;
+    }
+  }
+
+  //!--> Styling & rendering table descriptions............................|
+  styleValue(dataObject: any, evalObject: any) {
+    let fetchedValue = dataObject;
+
+    for (const element of evalObject.value) {
+      if (fetchedValue && fetchedValue.hasOwnProperty(element)) {
+        fetchedValue = fetchedValue[element];
+      } else {
+        return {
+          style: 'NO_STYLE',
+          class: 'NO_CLASS',
+        };
+      }
+    }
+
+    switch (evalObject.type) {
+      case EvalType.TEXT:
+        return {
+          style: 'NO_STYLE',
+          class: 'NO_CLASS',
+        };
+      case EvalType.NUMBER:
+        return {
+          style: 'NUMBER',
+          class: 'd-flex justify-content-end',
+        };
+      case EvalType.COUNT:
+        return {
+          style: 'NO_STYLE',
+          class: 'NO_CLASS',
+        };
+      case EvalType.BOOLEAN:
+        return {
+          style: 'BOOLEAN',
+          class: fetchedValue
+            ? 'bg-success custom-font text-white px-2 rounded-5'
+            : 'bg-danger custom-font text-white px-2 rounded-5',
+        };
+
+      case EvalType.STATUS:
+        return {
+          style: 'STATUS',
+          class: '',
+        };
+      case EvalType.DATE:
+        return {
+          style: 'DATE',
+          class: 'd-flex justify-content-start',
+        };
+      case EvalType.TIME:
+        return {
+          style: 'TIME',
+          class: 'd-flex justify-content-start',
+        };
+      case EvalType.DATETIME:
+        return {
+          style: 'DATETIME',
+          class: 'd-flex justify-content-start',
+        };
+
+      default:
+        return {
+          style: 'NO_STYLE',
+          class: 'NO_CLASS',
+        };
+    }
+  }
+}

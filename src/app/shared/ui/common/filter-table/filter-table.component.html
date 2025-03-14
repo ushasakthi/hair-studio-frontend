@@ -1,0 +1,146 @@
+<!-- Customers -->
+<div class="card mb-25 border-radius d-block bg-white border-0 shadow-none">
+  <div class="card-content">
+    <div class="table-style-two">
+      <div class="basic-table table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th scope="col" class="fw-medium">#</th>
+              <th
+                class="custom-colour2 column-width"
+                *ngFor="let tHead of tableOptions?.tableItems.tHeads"
+              >
+                {{ tHead.name }}
+              </th>
+              <th
+                *ngIf="tableOptions?.tableItems.actions.show"
+                class="action-button-th d-print-none"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="
+                let tDes of tableOptions?.tableItems.tDescriptions;
+                let i = index
+              "
+            >
+              <td>{{ i + 1 }}</td>
+              <td
+                *ngFor="let tCnt of tableOptions?.tableItems?.tContents"
+                class="column-width px-1"
+                container="body"
+              >
+                <!-- NO style table descriptions -->
+                <span *ngIf="styleValue(tDes, tCnt).style === 'NO_STYLE'">{{
+                  fetchValue(tDes, tCnt)
+                }}</span>
+
+                <!-- Number table descriptions -->
+                <span
+                  *ngIf="styleValue(tDes, tCnt).style === 'NUMBER'"
+                  [ngClass]="styleValue(tDes, tCnt).class"
+                  >{{ fetchValue(tDes, tCnt) }}</span
+                >
+
+                <!-- Boolean table descriptions -->
+                <span
+                  *ngIf="styleValue(tDes, tCnt).style === 'BOOLEAN'"
+                  [ngClass]="styleValue(tDes, tCnt).class"
+                  >{{ fetchValue(tDes, tCnt) }}</span
+                >
+
+                <!-- status table descriptions   -->
+                <div
+                  *ngIf="styleValue(tDes, tCnt).style === 'STATUS'"
+                  class="d-flex justify-content-center"
+                >
+                  <span class="badge px-1">
+                    {{ fetchValue(tDes, tCnt) }}
+                  </span>
+                </div>
+
+                <!-- Date table descriptions -->
+                <span
+                  *ngIf="styleValue(tDes, tCnt).style === 'TIME'"
+                  [ngClass]="styleValue(tDes, tCnt).class"
+                  >{{ fetchValue(tDes, tCnt) | date : "hh:mm" }}</span
+                >
+                <span
+                  *ngIf="styleValue(tDes, tCnt).style === 'DATE'"
+                  [ngClass]="styleValue(tDes, tCnt).class"
+                  >{{ fetchValue(tDes, tCnt) | date : "YYYY-MM-dd" }}</span
+                >
+                <span
+                  *ngIf="styleValue(tDes, tCnt).style === 'DATETIME'"
+                  [ngClass]="styleValue(tDes, tCnt).class"
+                  >{{
+                    fetchValue(tDes, tCnt) | date : "YYYY-MM-dd hh:mm"
+                  }}</span
+                >
+              </td>
+
+              <td
+                class="action-button-td"
+                *ngIf="tableOptions.tableItems.actions.show"
+              >
+                <div class="d-flex align-items-center">
+                  <!-- ! -Detail view button- -->
+                  <button
+                    *ngIf="
+                      tableOptions.tableItems.actions?.options?.detail?.status
+                    "
+                    class="btn btn-sm btn-soft-success mx-1"
+                  >
+                    <i class="far fa-eye"></i>
+                  </button>
+
+                  <!-- ! -Edit button- -->
+                  <button
+                    *ngIf="tableOptions.tableItems.actions.options.edit.status"
+                    class="btn btn-sm btn-soft-info mx-1"
+                  >
+                    <i class="fas fa-pen"></i>
+                  </button>
+
+                  <!-- ! -Delete button- -->
+                  <button
+                    *ngIf="
+                      tableOptions?.tableItems?.actions?.options?.delete?.status
+                    "
+                    class="btn btn-sm btn-soft-danger mx-1"
+                  >
+                    <i class="bx bx-trash-alt"></i>
+                  </button>
+
+                  <!-- ! Disable button- -->
+                  <button
+                    *ngIf="
+                      tableOptions?.tableItems?.actions?.options?.disable
+                        ?.status && tDes.status === true
+                    "
+                    class="btn btn-sm btn-soft-danger mx-1"
+                  >
+                    <i class="bx bx-x align-middle"></i>
+                  </button>
+                  <button
+                    *ngIf="
+                      tableOptions?.tableItems?.actions?.options?.disable
+                        ?.status && tDes.status === false
+                    "
+                    class="btn btn-sm btn-soft-success mx-1"
+                  >
+                    <i class="bx bx-check align-middle"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
