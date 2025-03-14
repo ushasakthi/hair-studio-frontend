@@ -6,4 +6,5 @@ export interface SavedUserModel {
   roleId: string;
   roleName: string;
   profileImage: string;
+  userType: string;
 }
