@@ -23,7 +23,7 @@ export const MENU: MenuItem[] = [
       {
         id: 21,
         label: 'User',
-        link: '/users',
+        link: '/user-management/users',
         parentId: 20,
       },
     ],

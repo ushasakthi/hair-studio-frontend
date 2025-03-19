@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { LoaderComponent } from '../../shared/ui/common/loader/loader.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -12,6 +12,16 @@ import { EvalType } from '../../core/enums/shared/filter-table.enum';
 import { UserService } from '../../core/services/app-services/user.service';
 import { SavedUserModel } from '../../core/models/user-management/user.model';
 import { AuthenticationService } from '../../core/services/authentication/authentication.service';
+import { Behavior } from '../../core/enums/shared/behavior.enum';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { UserFormComponent } from './user-form/user-form.component';
+import { DropdownComponent } from '../../shared/ui/inputs/dropdown/dropdown.component';
+import { DropDownModel } from '../../core/models/shared/dropdown.model';
+import { UserType } from '../../core/enums/app-enums/user.enum';
+import { TAction } from '../../core/models/shared/filter-table.model';
+import { DetailButtonModel } from '../../core/models/shared/detail-button.model';
+import { ControlAction } from '../../core/enums/shared/action.enum';
+import { UserViewComponent } from './user-view/user-view.component';
 
 @Component({
   selector: 'app-users',
@@ -21,6 +31,7 @@ import { AuthenticationService } from '../../core/services/authentication/authen
     LoaderComponent,
     FilterTableComponent,
   ],
+  providers: [BsModalService],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss',
 })
@@ -29,15 +40,17 @@ export class UsersComponent {
   currentPage: number = 1;
   isLoading: boolean = false;
 
+  modalRef?: BsModalRef;
+
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
     title: 'System Users',
     button: {
       show: true,
       permission: 0,
-      action: OpenType.OPEN_PAGE,
+      action: OpenType.OPEN_POPUP,
       name: 'Create system user',
-      target: '/user-management/users/add',
+      target: Behavior.CREATE_MODE,
     },
     breadcrumb: [
       {
@@ -54,7 +67,7 @@ export class UsersComponent {
   };
 
   //!--> Pagination table..........................................................|
-  filterTable = {
+  filterTable: any = {
     //For filters.......
     //!->>
     filters: {
@@ -140,7 +153,9 @@ export class UsersComponent {
 
   constructor(
     private userService: UserService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    private modalService: BsModalService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -160,6 +175,73 @@ export class UsersComponent {
         console.log(err);
         this.isLoading = false;
       },
+    });
+  }
+
+  //!--> Filter table actions....................................................................|
+  async do_TableAction(option: TAction) {
+    if (option.action === 'edit') {
+      this.open_EditUserPOPUP(option.id);
+    } else if (option.action === 'detail') {
+      this.router.navigate([`/user-management/users/detail/${option.id}`]);
+    }
+  }
+
+  //!--> Create user popup..........................................................|
+  open_CreateUser(requestedBehavior: Behavior) {
+    this.modalRef = this.modalService.show(UserFormComponent, {
+      initialState: {
+        mode: requestedBehavior || Behavior.CREATE_MODE,
+      },
+      backdrop: 'static',
+
+      class: 'modal-lg modal-dialog-centered',
+    });
+
+    this.modalRef.content.closePopup.subscribe(() => {
+      this.close_isOpenedPOPUPS();
+    });
+
+    this.modalRef.content.closePopupAndReload.subscribe(() => {
+      this.close_isOpenPopupAndRELOAD();
+    });
+  }
+
+  //!--> Close popups...............................................................|
+  close_isOpenedPOPUPS() {
+    this.modalRef?.hide();
+  }
+
+  close_isOpenPopupAndRELOAD() {
+    this.modalRef?.hide();
+    this.getUsers(this.loggedUser.userType);
+  }
+
+  //!--> Open edit user popup.......................................................|
+  open_EditUserPOPUP(requestedID: string) {
+    const userObject = this.filterTable.tableItems.tDescriptions.find(
+      (item: any) => item.id === requestedID
+    );
+
+    // Current ID
+    const id = userObject._id;
+
+    this.modalRef = this.modalService.show(UserFormComponent, {
+      initialState: {
+        mode: Behavior.EDIT_MODE,
+        targetID: id,
+        data: userObject,
+      },
+
+      class: 'modal-lg modal-dialog-centered',
+    });
+
+    this.modalRef.content.closePopup.subscribe(() => {
+      this.close_isOpenedPOPUPS();
+    });
+
+    this.modalRef.content.closePopupAndReload.subscribe(() => {
+      this.close_isOpenPopupAndRELOAD();
     });
   }
 }

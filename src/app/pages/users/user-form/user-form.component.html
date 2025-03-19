@@ -1,0 +1,164 @@
+<app-loader [loading]="isLoading"></app-loader>
+
+<app-popup-title
+  [title]="mode + ' User'"
+  (close)="closeModal()"
+></app-popup-title>
+
+<div class="user-form px-3 py-3">
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.name"
+          inputId="name"
+          type="text"
+          label="Name"
+          placeHolder="User Name"
+          emptyError="Name cannot be empty"
+          validationError="Please enter a valid name"
+          [isSubmit]="isSubmitting"
+          [mandatory]="true"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.email"
+          inputId="email"
+          type="text"
+          label="Email"
+          placeHolder="User Email"
+          emptyError="Email cannot be empty"
+          validationError="Please enter a valid email"
+          [isSubmit]="isSubmitting"
+          [mandatory]="true"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.mobile"
+          inputId="mobile"
+          type="text"
+          label="Mobile"
+          placeHolder="Mobile"
+          emptyError="Mobile cannot be empty"
+          validationError="Please enter a valid mobile"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-date-picker
+          [control]="userDetails.dob"
+          inputId="dob"
+          type="text"
+          label="Date of Birth"
+          placeHolder="Date of Birth"
+          emptyError="Date of Birth cannot be empty"
+          validationError="Please select a valid date"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.addessLine1"
+          inputId="addessLine1"
+          type="text"
+          label="Address Line 1"
+          placeHolder="Address Line 1"
+          emptyError="Address cannot be empty"
+          validationError="Please enter a valid address"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.addressLine2"
+          inputId="addressLine2"
+          type="text"
+          label="Address Line 2"
+          placeHolder="Address Line 2"
+          emptyError="Address cannot be empty"
+          validationError="Please enter a valid address"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-input-field
+          [control]="userDetails.city"
+          inputId="city"
+          type="text"
+          label="City"
+          placeHolder="City"
+          emptyError="City cannot be empty"
+          validationError="Please enter a valid city"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <div class="row gx-1">
+          <div class="col-4">
+            <app-dropdown
+              [control]="userDetails.verificationType"
+              dropdownId="VerificationType"
+              label="Verification"
+              placeHolder="Select type"
+              emptyError="Please select"
+              [options]="verificationTypes"
+              [isSubmit]="isSubmitting"
+              [mandatory]="true"
+            />
+          </div>
+
+          <div class="col-8" style="padding-top: 25px">
+            <app-input-field
+              [control]="userDetails.verificationNumber"
+              inputId="verificationNumber"
+              label=""
+              placeHolder="verification number"
+              emptyError="Verification number cannot be empty"
+              validationError="Invalid verification number"
+              [readonly]="!userDetails.verificationType"
+              [isSubmit]="isSubmitting"
+              [mandatory]="true"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mt-2">
+        <app-dropdown
+          [control]="userDetails.gender"
+          dropdownId="gender"
+          label="Gender"
+          placeHolder="Select gender"
+          emptyError="Please select"
+          [options]="genderOptions"
+          [isSubmit]="isSubmitting"
+          [mandatory]="false"
+        />
+      </div>
+    </div>
+
+    <div class="mt-4 text-end">
+      <app-submit-button
+        [isSaving]="isSubmitting"
+        saveType="submit"
+        [reset]="!edit"
+        (resetData)="resetFields()"
+        loaderText="Saving..."
+      >
+      </app-submit-button>
+    </div>
+  </form>
+</div>

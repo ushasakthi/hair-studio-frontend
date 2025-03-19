@@ -7,6 +7,9 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { jwtInterceptor } from './core/helpers/jwt.interceptor';
 import { errorInterceptor } from './core/helpers/error.interceptor';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -15,5 +18,11 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(),
     provideAnimationsAsync(),
     provideHttpClient(withInterceptors([jwtInterceptor, errorInterceptor])),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+      },
+    }),
+    provideToastr(), // Toastr providers
   ],
 };

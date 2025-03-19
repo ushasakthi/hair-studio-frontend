@@ -1,0 +1,28 @@
+<div class="mb-3">
+  <label [for]="dropdownId" class="form-label-light" *ngIf="label"
+    ><span *ngIf="mandatory" class="text-danger">*</span> {{ label }}</label
+  >
+
+  <div class="DropdownField">
+    <p-select
+      [formControl]="control"
+      [options]="options"
+      [id]="dropdownId"
+      optionValue="_id"
+      optionLabel="name"
+      (onChange)="onChanged($event)"
+      [ngClass]="{
+        'is-invalid border-danger': (isSubmit || control?.touched)&&control?.invalid,
+      }"
+      [readonly]="readonly"
+      [placeholder]="placeHolder"
+      scrollHeight="200px"
+    />
+  </div>
+  <div
+    *ngIf="control?.hasError('required') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    {{ emptyError }}
+  </div>
+</div>

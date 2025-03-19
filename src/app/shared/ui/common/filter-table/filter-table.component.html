@@ -94,6 +94,7 @@
                       tableOptions.tableItems.actions?.options?.detail?.status
                     "
                     class="btn btn-sm btn-soft-success mx-1"
+                    (click)="tableAction('detail', tDes.id)"
                   >
                     <i class="far fa-eye"></i>
                   </button>
@@ -102,6 +103,7 @@
                   <button
                     *ngIf="tableOptions.tableItems.actions.options.edit.status"
                     class="btn btn-sm btn-soft-info mx-1"
+                    (click)="tableAction('edit', tDes.id)"
                   >
                     <i class="fas fa-pen"></i>
                   </button>
@@ -112,6 +114,7 @@
                       tableOptions?.tableItems?.actions?.options?.delete?.status
                     "
                     class="btn btn-sm btn-soft-danger mx-1"
+                    (click)="tableAction('delete', tDes._id)"
                   >
                     <i class="bx bx-trash-alt"></i>
                   </button>
@@ -123,6 +126,7 @@
                         ?.status && tDes.status === true
                     "
                     class="btn btn-sm btn-soft-danger mx-1"
+                    (click)="tableAction('disable', tDes._id)"
                   >
                     <i class="bx bx-x align-middle"></i>
                   </button>
@@ -132,6 +136,7 @@
                         ?.status && tDes.status === false
                     "
                     class="btn btn-sm btn-soft-success mx-1"
+                    (click)="tableAction('disable', tDes._id)"
                   >
                     <i class="bx bx-check align-middle"></i>
                   </button>

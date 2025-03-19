@@ -14,4 +14,19 @@ export class UserService {
   getAllUsersbyType(userType: string): Observable<any> {
     return this.http.get(this.baseUrl + `/${userType}`);
   }
+
+  //!--> Create new users.................................................................................|
+  createNewUser(data: any): Observable<any> {
+    return this.http.post(this.baseUrl, data);
+  }
+
+  //!--> Update USer ......................................................................................|
+  updateUser(id: string, data: any): Observable<any> {
+    return this.http.put(this.baseUrl + `/${id}`, data);
+  }
+
+  //!--> Get single user for view .........................................................................|
+  getUser(id: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${id}/single`);
+  }
 }

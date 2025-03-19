@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { EvalType } from '../../../../core/enums/shared/filter-table.enum';
 import moment from 'moment';
+import { TAction } from '../../../../core/models/shared/filter-table.model';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-filter-table',
@@ -11,6 +13,8 @@ import moment from 'moment';
 })
 export class FilterTableComponent {
   @Input() tableOptions: any = null;
+
+  @Output() actionSetter = new EventEmitter();
 
   //!--> Fetching table description values................................|
   fetchValue(dataObject: any, evalObject: any) {
@@ -109,6 +113,32 @@ export class FilterTableComponent {
           style: 'NO_STYLE',
           class: 'NO_CLASS',
         };
+    }
+  }
+
+  //!--> Get action.........................................................|
+  tableAction(act: string, id: string) {
+    const actionOptions: TAction = {
+      action: act,
+      id: id,
+    };
+
+    if (act === 'delete') {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: `You want to delete this ${this.tableOptions.tableItems.actions.target}?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.actionSetter.emit(actionOptions);
+        }
+      });
+    } else {
+      this.actionSetter.emit(actionOptions);
     }
   }
 }

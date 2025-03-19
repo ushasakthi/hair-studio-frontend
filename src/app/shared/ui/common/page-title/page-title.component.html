@@ -20,12 +20,8 @@
   </ol>
 </div>
 
-<div
-  *ngIf="content?.button?.show"
-  class="d-flex justify-content-end"
-  (click)="headerAction()"
->
-  <button class="btn btn btn-primary">
+<div *ngIf="content?.button?.show" class="d-flex justify-content-end">
+  <button class="btn btn-sm btn-primary mb-3" (click)="headerAction()">
     {{ content.button?.name }}
   </button>
 </div>
