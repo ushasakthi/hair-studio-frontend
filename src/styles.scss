@@ -7,16 +7,36 @@
   --borderColor: #eceef2;
   --transition: 0.5s;
   --fontSize: 14px;
-  --primaryColor: #605dff;
+  --primaryColor: #5d9cec;
   --secondaryColor: #3584fc;
-  --successColor: #25b003;
-  --dangerColor: #ff4023;
-  --warningColor: #ffc107;
-  --infoColor: #0dcaf0;
+  --successColor: #27c24c;
+  --dangerColor: #f05050;
+  --warningColor: #ff902b;
+  --infoColor: #23b7e5;
   --lightColor: #f8f9fa;
   --darkColor: #212529;
-  --purpleColor: #ad63f6;
-  --orangeColor: #fd5812;
+  --purpleColor: #7266ba;
+  --orangeColor: #fd7e14;
+  --greenColor: #37bc9b;
+
+  --primary-light: #8bb8f1;
+  --primary-dark: #2f80e7;
+  --success-light: #43d967;
+  --success-dark: #1e983b;
+  --info-light: #51c6ea;
+  --info-dark: #1797be;
+  --warning-light: #ffab5e;
+  --warning-dark: #f77600;
+  --danger-light: #f47f7f;
+  --danger-dark: #ec2121;
+  --green-light: #58ceb1;
+  --green-dark: #2b957a;
+  --purple-light: #9289ca;
+  --purple-dark: #564aa3;
+  --inverse-light: #243948;
+  --inverse-dark: #020304;
+  --yellow-light: #fbe164;
+  --yellow-dark: #f3ca06;
 }
 body {
   margin: 0;
@@ -177,16 +197,16 @@ button {
 }
 
 // Utilities CSS
-@import "./utilities";
+@import "./scss/utilities";
 
 // UI Kit CSS
-@import "./ui-kit";
+@import "./scss/ui-kit";
 
 // Dark Mode CSS
-@import "./dark";
+@import "./scss/dark";
 
 // RTL CSS
-@import "./rtl";
+@import "./scss/rtl";
 
 // Card Bordered CSS
 .card-borderd {
@@ -350,4 +370,19 @@ button {
 
 /* Min width 1600px */
 @media only screen and (min-width: 1600px) {
+}
+
+.form-feedback {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 80%;
+  color: var(--dangerColor);
+}
+
+.form-control.is-invalid {
+  border-color: var(--dangerColor);
+  padding-right: calc(1.5em + 0.94rem);
+  background-repeat: no-repeat;
+  background-position: right calc(0.375em + 0.235rem) center;
+  background-size: calc(0.75em + 0.47rem) calc(0.75em + 0.47rem);
 }

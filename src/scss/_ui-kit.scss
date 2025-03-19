@@ -37,12 +37,12 @@ h6,
 
 // Card
 .card {
-  padding: 25px;
+  padding: 0 25px 25px 25px;
 
-  .trezo-card-header {
+  .card-header {
     margin-bottom: 25px;
 
-    .trezo-card-title {
+    .card-title {
       .search-box {
         width: 265px;
 
@@ -78,7 +78,7 @@ h6,
         }
       }
     }
-    .trezo-card-subtitle {
+    .card-subtitle {
       .dot-menu {
         font-size: 26px;
         margin-right: -2px;
@@ -215,7 +215,7 @@ h6,
             color: var(--primaryColor);
           }
         }
-        .trezo-card-header-menu {
+        .card-header-menu {
           .button {
             color: var(--blackColor);
             margin-right: 0;
@@ -302,7 +302,7 @@ h6,
       }
     }
   }
-  .trezo-card-content {
+  .card-content {
     .form-group {
       margin-bottom: 25px;
 
@@ -351,7 +351,7 @@ h6,
         }
       }
     }
-    .trezo-card-pagination {
+    .card-pagination {
       padding: 14px 20px;
       border-radius: 0 0 7px 7px;
       border: {
@@ -430,140 +430,6 @@ h6,
         bottom: 10px;
       }
     }
-  }
-}
-
-// ApexCharts
-.apexcharts-canvas {
-  .apexcharts-legend-text,
-  .apexcharts-title-text {
-    font-family: var(--fontFamily) !important;
-  }
-  .apexcharts-tooltip-series-group {
-    text-align: start;
-    padding: {
-      left: 12px;
-      right: 12px;
-    }
-    &.apexcharts-active {
-      padding-bottom: 0;
-    }
-    &:last-child {
-      padding-bottom: 4px;
-    }
-  }
-  .apexcharts-tooltip {
-    * {
-      font-family: var(--fontFamily) !important;
-    }
-    &.apexcharts-theme-light {
-      border-radius: 7px;
-      border: 1px solid var(--borderColor);
-      background: var(--whiteColor);
-      box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-
-      .apexcharts-tooltip-title {
-        padding: 9px 12px;
-        margin-bottom: 5px;
-        background: #f6f7f9;
-        color: var(--blackColor);
-        border-radius: 7px 7px 0 0;
-        border-bottom: 0px solid var(--borderColor);
-        font: {
-          size: 13px !important;
-          weight: 600;
-        }
-      }
-    }
-    &.apexcharts-theme-dark {
-      .apexcharts-tooltip-series-group {
-        background-color: var(--whiteColor) !important;
-      }
-    }
-  }
-  .apexcharts-tooltip-text-y-label,
-  .apexcharts-tooltip-text-goals-value,
-  .apexcharts-tooltip-text-y-value,
-  .apexcharts-tooltip-text-z-value {
-    color: var(--blackColor);
-    margin-left: 0;
-  }
-  .apexcharts-tooltip-marker {
-    width: 10px;
-    height: 10px;
-    margin-right: 6px;
-  }
-  .apexcharts-text {
-    font-family: var(--fontFamily) !important;
-
-    tspan {
-      font-family: var(--fontFamily) !important;
-    }
-  }
-  .apexcharts-xaxistooltip {
-    border: 0;
-    margin-top: -1px;
-    color: var(--blackColor);
-    background: var(--whiteColor);
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-
-    .apexcharts-xaxistooltip-text {
-      font: {
-        weight: 600;
-        size: 13px !important;
-        family: var(--fontFamily) !important;
-      }
-    }
-    &::before,
-    &::after {
-      display: none;
-    }
-  }
-  .apexcharts-toolbar {
-    text-align: end;
-    margin-top: 2px;
-    z-index: 4;
-    padding: 0;
-
-    .apexcharts-reset-icon {
-      margin-right: 5px;
-    }
-    .apexcharts-menu-icon {
-      svg {
-        fill: var(--blackColor);
-        transition: var(--transition);
-      }
-      &:hover {
-        svg {
-          fill: var(--primaryColor);
-        }
-      }
-    }
-  }
-  .apexcharts-menu {
-    padding: 5px;
-    min-width: 125px;
-    text-align: start;
-    border-radius: 7px;
-    border: 1px solid var(--borderColor);
-    background: var(--whiteColor);
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-
-    .apexcharts-menu-item {
-      transition: var(--transition);
-      border-radius: 3px;
-      padding: 5px 8px;
-      font-size: 13px;
-
-      &:hover {
-        color: var(--primaryColor);
-      }
-    }
-  }
-  .apexcharts-xcrosshairs,
-  .apexcharts-ycrosshairs {
-    fill: #dde4ff;
-    stroke-dasharray: 4px;
   }
 }
 
@@ -1316,7 +1182,7 @@ h6,
 
 // Form Control
 .form-control {
-  height: 55px;
+  line-height: 1.5;
   border-radius: 7px;
   color: var(--blackColor);
   font-size: var(--fontSize);
@@ -1335,7 +1201,7 @@ h6,
     cursor: pointer;
   }
   &:focus {
-    box-shadow: unset;
+    box-shadow: none;
     border-color: var(--primaryColor);
 
     &::placeholder {
@@ -2843,7 +2709,7 @@ textarea {
 .btn {
   --bs-btn-font-size: var(--fontSize);
   --bs-btn-padding-y: 10px;
-  --bs-btn-padding-x: 30px;
+  --bs-btn-padding-x: 15px;
 }
 .btn-lg,
 .btn-group-lg > .btn {
@@ -2892,6 +2758,7 @@ textarea {
   --bs-btn-border-color: var(--infoColor);
   --bs-btn-disabled-bg: var(--infoColor);
   --bs-btn-disabled-border-color: var(--infoColor);
+  --bs-btn-hover-bg: var(--primaryColor);
 }
 .btn-light {
   --bs-btn-bg: var(--lightColor);
