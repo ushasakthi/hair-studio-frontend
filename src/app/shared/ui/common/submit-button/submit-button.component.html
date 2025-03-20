@@ -3,7 +3,7 @@
     type="button"
     (click)="cancelAction()"
     *ngIf="cancel"
-    class="btn btn-reset px-3 me-1"
+    class="btn btn-sm btn-reset px-3 me-1"
   >
     Cancel
   </button>
@@ -11,7 +11,7 @@
     type="button"
     (click)="resetAction()"
     *ngIf="reset"
-    class="btn btn-reset px-3 me-1"
+    class="btn btn-sm btn-reset px-3 me-1"
   >
     Reset
   </button>
@@ -19,7 +19,7 @@
   <button
     [type]="saveType"
     (click)="saveAction()"
-    class="btn btn-primary px-3"
+    class="btn btn-sm btn-green px-3"
     [disabled]="isSaving"
   >
     <div *ngIf="!isSaving">{{ saveText }}</div>

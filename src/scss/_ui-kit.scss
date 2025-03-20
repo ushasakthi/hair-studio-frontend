@@ -2707,10 +2707,14 @@ textarea {
 
 // Buttons
 .btn {
-  --bs-btn-font-size: var(--fontSize);
-  --bs-btn-padding-y: 10px;
-  --bs-btn-padding-x: 15px;
+  --bs-btn-font-size: 0.8125rem;
+  --bs-btn-padding-y: 0.47rem;
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-font-weight: 400;
+  --bs-btn-line-height: 1.5;
+  --bs-btn-bg: transparent;
 }
+
 .btn-lg,
 .btn-group-lg > .btn {
   --bs-btn-padding-y: 10px;
@@ -2719,10 +2723,11 @@ textarea {
 }
 .btn-sm,
 .btn-group-sm > .btn {
-  --bs-btn-padding-y: 8px;
-  --bs-btn-padding-x: 20px;
-  --bs-btn-font-size: 0.875rem;
+  --bs-btn-padding-y: 0.25rem;
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-font-size: 0.715rem;
 }
+
 .btn-primary {
   --bs-btn-bg: var(--primaryColor);
   --bs-btn-border-color: var(--primaryColor);
@@ -2772,6 +2777,14 @@ textarea {
   --bs-btn-disabled-bg: var(--darkColor);
   --bs-btn-disabled-border-color: var(--darkColor);
 }
+.btn-green {
+  --bs-btn-bg: var(--greenColor);
+  --bs-btn-border-color: var(--greenColor);
+  --bs-btn-disabled-bg: var(--greenColor);
+  --bs-btn-disabled-border-color: var(--greenColor);
+  --bs-btn-hover-bg: var(--green-light);
+}
+
 .btn-link {
   --bs-btn-color: var(--primaryColor);
 }
@@ -2854,6 +2867,17 @@ textarea {
   --bs-btn-active-border-color: var(--darkColor);
   --bs-btn-disabled-color: var(--darkColor);
   --bs-btn-disabled-border-color: var(--darkColor);
+}
+
+.btn-outline-green {
+  --bs-btn-color: var(--greenColor);
+  --bs-btn-border-color: var(--greenColor);
+  --bs-btn-hover-bg: var(--greenColor);
+  --bs-btn-hover-border-color: var(--greenColor);
+  --bs-btn-active-bg: var(--greenColor);
+  --bs-btn-active-border-color: var(--greenColor);
+  --bs-btn-disabled-color: var(--greenColor);
+  --bs-btn-disabled-border-color: var(--greenColor);
 }
 
 // List Group

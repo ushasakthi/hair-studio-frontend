@@ -6,9 +6,7 @@
 
     <button
       [ngClass]="
-        status
-          ? 'btn btn-soft-warning btn-sm ms-1'
-          : 'btn btn-soft-success btn-sm ms-1'
+        status ? 'btn btn-warning btn-sm ms-1' : 'btn btn-success btn-sm ms-1'
       "
       (click)="setAction('Manage')"
     >
@@ -22,7 +20,7 @@
 
     <button
       *ngIf="deleteBtn"
-      class="btn btn-soft-danger btn-sm ms-1"
+      class="btn btn-danger btn-sm ms-1"
       (click)="setAction('Delete')"
     >
       <i class="bx bx-trash-alt fs-6"></i> &nbsp;Delete
