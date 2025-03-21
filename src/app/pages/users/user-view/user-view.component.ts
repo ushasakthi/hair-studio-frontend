@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ControlAction } from '../../../core/enums/shared/action.enum';
 import { DetailButtonModel } from '../../../core/models/shared/detail-button.model';
 import {
   HeaderItems,
   OpenType,
 } from '../../../core/models/shared/page-title.model';
-import { SuccessMessage } from '../../../core/models/shared/success-message.service';
-import { sMsg } from '../../../core/models/shared/success-response.model';
 import { UserService } from '../../../core/services/app-services/user.service';
 import { LoaderComponent } from '../../../shared/ui/common/loader/loader.component';
 import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-title.component';
@@ -38,7 +36,6 @@ export class UserViewComponent {
 
   constructor(
     private userService: UserService,
-    private successMessage: SuccessMessage,
     private activeRoute: ActivatedRoute,
     private modalService: BsModalService
   ) {}

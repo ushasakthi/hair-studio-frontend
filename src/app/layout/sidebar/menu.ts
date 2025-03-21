@@ -1,3 +1,4 @@
+import { UserType } from '../../core/enums/app-enums/user.enum';
 import { MenuItem } from './menu.model';
 
 export const MENU: MenuItem[] = [
@@ -14,6 +15,33 @@ export const MENU: MenuItem[] = [
       },
     ],
   },
+  {
+    id: 40,
+    label: 'Customers',
+    icon: 'fas fa-users',
+    subItems: [
+      {
+        id: 41,
+        label: 'Customers',
+        link: `/user-management/users/${UserType.CUSTOMER}`,
+        parentId: 40,
+      },
+    ],
+  },
+
+  {
+    id: 30,
+    label: 'Staffs',
+    icon: 'fas fa-user-tie',
+    subItems: [
+      {
+        id: 31,
+        label: 'Staff',
+        link: `/user-management/users/${UserType.HAIR_DRESSER}`,
+        parentId: 30,
+      },
+    ],
+  },
 
   {
     id: 20,
@@ -23,7 +51,7 @@ export const MENU: MenuItem[] = [
       {
         id: 21,
         label: 'User',
-        link: '/user-management/users',
+        link: `/user-management/users/${UserType.ADMIN}`,
         parentId: 20,
       },
     ],

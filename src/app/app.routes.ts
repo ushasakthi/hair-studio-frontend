@@ -7,6 +7,8 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { LockScreenComponent } from './account/lock-screen/lock-screen.component';
 import { UsersComponent } from './pages/users/users.component';
 import { UserViewComponent } from './pages/users/user-view/user-view.component';
+import { StaffViewComponent } from './pages/users/staff-view/staff-view.component';
+import { CustomerViewComponent } from './pages/users/customer-view/customer-view.component';
 
 export const routes: Routes = [
   {
@@ -25,10 +27,18 @@ export const routes: Routes = [
     children: [
       { path: 'home', component: DashboardComponent },
 
-      { path: 'user-management/users', component: UsersComponent },
+      { path: 'user-management/users/:userType', component: UsersComponent },
       {
         path: 'user-management/users/detail/:id',
         component: UserViewComponent,
+      },
+      {
+        path: 'user-management/staffs/detail/:id',
+        component: StaffViewComponent,
+      },
+      {
+        path: 'user-management/customers/detail/:id',
+        component: CustomerViewComponent,
       },
     ],
   },

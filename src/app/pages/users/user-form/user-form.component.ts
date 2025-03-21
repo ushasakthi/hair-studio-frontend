@@ -47,6 +47,7 @@ export class UserFormComponent {
   @Input() mode?: Behavior;
   @Input() targetID?: string;
   @Input() data: GetUserModel = {} as GetUserModel;
+  @Input() userType?: string;
 
   @Output() closePopup = new EventEmitter<any>();
   @Output() closePopupAndReload = new EventEmitter<any>();
@@ -54,6 +55,7 @@ export class UserFormComponent {
   public isSubmitting: boolean = false;
   isLoading: boolean = false;
   edit: boolean = false;
+  popUpTitle: string = '';
 
   currentDate = moment().startOf('day').format('YYYY-MM-DD');
 
@@ -69,7 +71,7 @@ export class UserFormComponent {
     ]),
     email: new FormControl('', [Validators.required, Validators.email]),
     mobile: new FormControl(null),
-    userType: new FormControl(UserType.ADMIN),
+    userType: new FormControl(this.userType),
     dob: new FormControl(null),
     addessLine1: new FormControl(null),
     addressLine2: new FormControl(null),
@@ -96,6 +98,15 @@ export class UserFormComponent {
       this.patchValues();
       this.edit = true;
     }
+
+    this.popUpTitle =
+      this.userType == UserType.ADMIN
+        ? ' User'
+        : this.userType == UserType.HAIR_DRESSER
+        ? ' Staff'
+        : this.userType == UserType.CUSTOMER
+        ? ' Customer'
+        : '';
   }
   //! Getter methods to access form controls easily from the template
   get userDetails() {
@@ -173,7 +184,7 @@ export class UserFormComponent {
       name: null,
       email: null,
       mobile: null,
-      userType: UserType.ADMIN,
+      userType: this.userType,
       dob: null,
       addessLine1: null,
       addressLine2: null,

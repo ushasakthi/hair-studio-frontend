@@ -1,7 +1,7 @@
 <app-loader [loading]="isLoading"></app-loader>
 
 <app-popup-title
-  [title]="mode + ' User'"
+  [title]="mode + popUpTitle"
   (close)="closeModal()"
 ></app-popup-title>
 
@@ -14,7 +14,7 @@
           inputId="name"
           type="text"
           label="Name"
-          placeHolder="User Name"
+          [placeHolder]="popUpTitle + ' Name'"
           emptyError="Name cannot be empty"
           validationError="Please enter a valid name"
           [isSubmit]="isSubmitting"
@@ -28,7 +28,7 @@
           inputId="email"
           type="text"
           label="Email"
-          placeHolder="User Email"
+          [placeHolder]="popUpTitle + ' Email'"
           emptyError="Email cannot be empty"
           validationError="Please enter a valid email"
           [isSubmit]="isSubmitting"
