@@ -16,7 +16,7 @@ import { Behavior } from '../../core/enums/shared/behavior.enum';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UserFormComponent } from './user-form/user-form.component';
 import { TAction } from '../../core/models/shared/filter-table.model';
-import { UserType } from '../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../core/enums/app-enums/user.enum';
 
 @Component({
   selector: 'app-users',
@@ -157,7 +157,7 @@ export class UsersComponent {
           : '',
       button: {
         show: true,
-        permission: 0,
+        permission: [UserAccess.ADMIN],
         action: OpenType.OPEN_POPUP,
         name:
           this.userType == UserType.ADMIN

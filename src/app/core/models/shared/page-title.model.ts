@@ -6,7 +6,7 @@ export enum OpenType {
 
 export interface ButtonItem {
   show: boolean;
-  permission?: number;
+  permission?: any;
   action: OpenType;
   name: string;
   target?: any;

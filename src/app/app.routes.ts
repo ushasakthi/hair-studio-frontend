@@ -9,6 +9,8 @@ import { UsersComponent } from './pages/users/users.component';
 import { UserViewComponent } from './pages/users/user-view/user-view.component';
 import { StaffViewComponent } from './pages/users/staff-view/staff-view.component';
 import { CustomerViewComponent } from './pages/users/customer-view/customer-view.component';
+import { RouteGuard } from './core/guards/route.guard';
+import { UserAccess } from './core/enums/app-enums/user.enum';
 
 export const routes: Routes = [
   {
@@ -25,20 +27,50 @@ export const routes: Routes = [
     component: PagesComponent,
     canActivate: [authGuard],
     children: [
-      { path: 'home', component: DashboardComponent },
+      {
+        path: 'home',
+        component: DashboardComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [
+            UserAccess.ADMIN,
+            UserAccess.HAIR_DRESSER,
+            UserAccess.CUSTOMER,
+          ],
+        },
+      },
 
-      { path: 'user-management/users/:userType', component: UsersComponent },
+      {
+        path: 'user-management/users/:userType',
+        component: UsersComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
       {
         path: 'user-management/users/detail/:id',
         component: UserViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
       },
       {
         path: 'user-management/staffs/detail/:id',
         component: StaffViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
       },
       {
         path: 'user-management/customers/detail/:id',
         component: CustomerViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
       },
     ],
   },

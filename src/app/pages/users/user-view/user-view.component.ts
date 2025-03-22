@@ -14,6 +14,7 @@ import { DetailOptionsComponent } from '../../../shared/ui/common/detail-options
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Behavior } from '../../../core/enums/shared/behavior.enum';
 import { UserFormComponent } from '../user-form/user-form.component';
+import { UserAccess } from '../../../core/enums/app-enums/user.enum';
 
 @Component({
   selector: 'app-user-view',
@@ -137,5 +138,14 @@ export class UserViewComponent {
   close_isOpenPopupAndRELOAD() {
     this.modalRef?.hide();
     this.getDetails();
+  }
+
+  //!--> Give button permissions
+  accessPermissions() {
+    return {
+      edit: [UserAccess.ADMIN],
+      manage: [UserAccess.ADMIN],
+      delete: [UserAccess.ADMIN],
+    };
   }
 }

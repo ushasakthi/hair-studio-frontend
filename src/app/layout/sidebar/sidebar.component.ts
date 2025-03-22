@@ -5,6 +5,7 @@ import { NgClass, NgFor, NgIf } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
 import { MENU } from './menu';
 import { MenuItem } from './menu.model';
+import { PermissionCheckService } from '../../core/services/shared/permission-check.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -22,7 +23,7 @@ import { MenuItem } from './menu.model';
 export class SidebarComponent {
   menuItems: any[] = [];
 
-  constructor() {}
+  constructor(private permissionCheckService: PermissionCheckService) {}
 
   ngOnInit() {
     this.initialize();
@@ -52,5 +53,20 @@ export class SidebarComponent {
 
   isSectionOpen(index: number): boolean {
     return this.openSectionIndex === index;
+  }
+
+  //!--> Module blocking level...............................................|
+  showModelTab(moduleId: number) {
+    const module = this.menuItems.find((item) => item.id === moduleId);
+
+    if (!module.subItems || module.subItems.length === 0) {
+      return true;
+    }
+
+    const modulePermissions = module.subItems.map(
+      (item: any) => item.permission
+    );
+
+    return this.permissionCheckService.confirm(modulePermissions[0]);
   }
 }

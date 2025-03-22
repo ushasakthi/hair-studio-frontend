@@ -17,9 +17,9 @@ export class DetailOptionsComponent {
   @Input() deleteBtn: boolean = false;
 
   // for permissions
-  @Input() edit: number = -1;
-  @Input() manage: number = -1;
-  @Input() delete: number = -1;
+  @Input() edit: any = [];
+  @Input() manage: any = [];
+  @Input() delete: any = [];
 
   @Output() handleAction = new EventEmitter();
 

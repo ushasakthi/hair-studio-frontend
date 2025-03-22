@@ -22,6 +22,7 @@
             *ngFor="let item of menuItems"
           >
             <button
+              *ngIf="showModelTab(item.id)"
               type="button"
               (click)="toggleSection(item.id)"
               [ngClass]="{ open: isSectionOpen(item.id) }"

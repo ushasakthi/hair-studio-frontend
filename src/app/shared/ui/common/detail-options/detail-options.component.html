@@ -20,6 +20,7 @@
 
     <button
       *ngIf="deleteBtn"
+      [Access]="delete"
       class="btn btn-danger btn-sm ms-1"
       (click)="setAction('Delete')"
     >

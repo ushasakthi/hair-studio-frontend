@@ -1,4 +1,4 @@
-import { UserType } from '../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../core/enums/app-enums/user.enum';
 import { MenuItem } from './menu.model';
 
 export const MENU: MenuItem[] = [
@@ -12,6 +12,11 @@ export const MENU: MenuItem[] = [
         label: 'Dashboard',
         link: '/home',
         parentId: 10,
+        permission: [
+          UserAccess.ADMIN,
+          UserAccess.HAIR_DRESSER,
+          UserAccess.CUSTOMER,
+        ],
       },
     ],
   },
@@ -25,6 +30,7 @@ export const MENU: MenuItem[] = [
         label: 'Customers',
         link: `/user-management/users/${UserType.CUSTOMER}`,
         parentId: 40,
+        permission: [UserAccess.ADMIN],
       },
     ],
   },
@@ -39,6 +45,7 @@ export const MENU: MenuItem[] = [
         label: 'Staff',
         link: `/user-management/users/${UserType.HAIR_DRESSER}`,
         parentId: 30,
+        permission: [UserAccess.ADMIN],
       },
     ],
   },
@@ -53,6 +60,7 @@ export const MENU: MenuItem[] = [
         label: 'User',
         link: `/user-management/users/${UserType.ADMIN}`,
         parentId: 20,
+        permission: [UserAccess.ADMIN],
       },
     ],
   },
