@@ -93,6 +93,10 @@
                     *ngIf="
                       tableOptions.tableItems.actions?.options?.detail?.status
                     "
+                    [Access]="
+                      tableOptions?.tableItems?.actions?.options?.detail
+                        ?.permission
+                    "
                     class="btn btn-sm btn-soft-success mx-1"
                     (click)="tableAction('detail', tDes.id)"
                   >
@@ -101,6 +105,10 @@
 
                   <!-- ! -Edit button- -->
                   <button
+                    [Access]="
+                      tableOptions?.tableItems?.actions?.options?.edit
+                        ?.permission
+                    "
                     *ngIf="tableOptions.tableItems.actions.options.edit.status"
                     class="btn btn-sm btn-soft-info mx-1"
                     (click)="tableAction('edit', tDes.id)"
@@ -110,6 +118,10 @@
 
                   <!-- ! -Delete button- -->
                   <button
+                    [Access]="
+                      tableOptions?.tableItems?.actions?.options?.delete
+                        ?.permission
+                    "
                     *ngIf="
                       tableOptions?.tableItems?.actions?.options?.delete?.status
                     "
@@ -121,6 +133,10 @@
 
                   <!-- ! Disable button- -->
                   <button
+                    [Access]="
+                      tableOptions?.tableItems?.actions?.options?.disable
+                        ?.permission
+                    "
                     *ngIf="
                       tableOptions?.tableItems?.actions?.options?.disable
                         ?.status && tDes.status === true
@@ -131,6 +147,10 @@
                     <i class="bx bx-x align-middle"></i>
                   </button>
                   <button
+                    [Access]="
+                      tableOptions?.tableItems?.actions?.options?.disable
+                        ?.permission
+                    "
                     *ngIf="
                       tableOptions?.tableItems?.actions?.options?.disable
                         ?.status && tDes.status === false

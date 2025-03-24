@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AuthenticationService } from '../services/authentication/authentication.service';
 import { PermissionCheckService } from '../services/shared/permission-check.service';
+import { UserAccess } from '../enums/app-enums/user.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +15,7 @@ export class RouteGuard {
   ) {}
 
   canActivate(route: ActivatedRouteSnapshot) {
-    const permission: any[] = route.data['permission'];
+    const permission: UserAccess[] = route.data['permission'];
 
     const access = this.permissionCheckService.confirm(permission);
 

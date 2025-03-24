@@ -103,15 +103,19 @@ export class UsersComponent {
         options: {
           detail: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
           edit: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
           delete: {
             status: false,
+            permission: [UserAccess.ADMIN],
           },
           disable: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
         },
       },

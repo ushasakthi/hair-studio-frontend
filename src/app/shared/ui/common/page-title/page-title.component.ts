@@ -5,10 +5,11 @@ import {
   HeaderItems,
   OpenType,
 } from '../../../../core/models/shared/page-title.model';
+import { AccessDirective } from '../../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-page-title',
-  imports: [CommonModule],
+  imports: [CommonModule, AccessDirective],
   templateUrl: './page-title.component.html',
   styleUrl: './page-title.component.scss',
 })

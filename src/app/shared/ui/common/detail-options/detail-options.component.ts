@@ -3,10 +3,11 @@ import { ControlAction } from '../../../../core/enums/shared/action.enum';
 import Swal from 'sweetalert2';
 import { DetailButtonModel } from '../../../../core/models/shared/detail-button.model';
 import { CommonModule } from '@angular/common';
+import { AccessDirective } from '../../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-detail-options',
-  imports: [CommonModule],
+  imports: [CommonModule, AccessDirective],
   templateUrl: './detail-options.component.html',
   styleUrl: './detail-options.component.scss',
 })

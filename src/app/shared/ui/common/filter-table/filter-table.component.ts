@@ -4,10 +4,11 @@ import { EvalType } from '../../../../core/enums/shared/filter-table.enum';
 import moment from 'moment';
 import { TAction } from '../../../../core/models/shared/filter-table.model';
 import Swal from 'sweetalert2';
+import { AccessDirective } from '../../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-filter-table',
-  imports: [CommonModule],
+  imports: [CommonModule, AccessDirective],
   templateUrl: './filter-table.component.html',
   styleUrl: './filter-table.component.scss',
 })

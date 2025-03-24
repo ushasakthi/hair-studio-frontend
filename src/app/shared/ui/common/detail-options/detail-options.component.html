@@ -1,6 +1,10 @@
 <div class="d-flex align-items-center justify-content-between">
   <div class="d-flex">
-    <button class="btn btn-info btn-sm" (click)="setAction('Edit')">
+    <button
+      class="btn btn-info btn-sm"
+      (click)="setAction('Edit')"
+      [Access]="edit"
+    >
       <i class="fas fa-pen"></i> &nbsp;Edit
     </button>
 
@@ -8,6 +12,7 @@
       [ngClass]="
         status ? 'btn btn-warning btn-sm ms-1' : 'btn btn-success btn-sm ms-1'
       "
+      [Access]="manage"
       (click)="setAction('Manage')"
     >
       <p *ngIf="!status" class="mb-0">

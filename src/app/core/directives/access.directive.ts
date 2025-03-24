@@ -1,11 +1,12 @@
 import { Directive, ElementRef, Input, Renderer2 } from '@angular/core';
 import { PermissionCheckService } from '../services/shared/permission-check.service';
+import { UserAccess } from '../enums/app-enums/user.enum';
 
 @Directive({
-  selector: '[appAccess]',
+  selector: '[Access]',
 })
 export class AccessDirective {
-  @Input() Access: any[] = [];
+  @Input() Access: UserAccess[] = [];
 
   constructor(
     private el: ElementRef,
