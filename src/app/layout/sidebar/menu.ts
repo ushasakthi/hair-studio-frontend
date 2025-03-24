@@ -36,6 +36,21 @@ export const MENU: MenuItem[] = [
   },
 
   {
+    id: 50,
+    label: 'Service Management',
+    icon: 'fas fa-hand-holding-heart',
+    subItems: [
+      {
+        id: 51,
+        label: 'Service',
+        link: `/service-management/services`,
+        parentId: 50,
+        permission: [UserAccess.ADMIN],
+      },
+    ],
+  },
+
+  {
     id: 30,
     label: 'Staffs',
     icon: 'fas fa-user-tie',

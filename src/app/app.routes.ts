@@ -11,6 +11,7 @@ import { StaffViewComponent } from './pages/users/staff-view/staff-view.componen
 import { CustomerViewComponent } from './pages/users/customer-view/customer-view.component';
 import { RouteGuard } from './core/guards/route.guard';
 import { UserAccess } from './core/enums/app-enums/user.enum';
+import { ServicesComponent } from './pages/services/services.component';
 
 export const routes: Routes = [
   {
@@ -40,6 +41,7 @@ export const routes: Routes = [
         },
       },
 
+      //Users
       {
         path: 'user-management/users/:userType',
         component: UsersComponent,
@@ -67,6 +69,16 @@ export const routes: Routes = [
       {
         path: 'user-management/customers/detail/:id',
         component: CustomerViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      //Services
+      {
+        path: 'service-management/services',
+        component: ServicesComponent,
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
