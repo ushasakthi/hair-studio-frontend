@@ -72,14 +72,12 @@ export class AuthenticationService {
   logout() {
     localStorage.removeItem(MainConfigure.JWT_TOKEN);
     localStorage.removeItem(MainConfigure.LOGGED_USER);
-    localStorage.removeItem(MainConfigure.ACCESS_PERMISSIONS);
     this.router.navigate(['/account/login']);
   }
 
   //!--> Lock system..........................................................|
   lock() {
     localStorage.removeItem(MainConfigure.JWT_TOKEN);
-    localStorage.removeItem(MainConfigure.ACCESS_PERMISSIONS);
     this.router.navigate(['/account/lock-screen']);
   }
 }

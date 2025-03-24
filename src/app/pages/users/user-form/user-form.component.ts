@@ -125,7 +125,6 @@ export class UserFormComponent {
   patchValues() {
     const selectedUser: EditUserModel = {
       name: this.data.name,
-      email: this.data.email,
       mobile: this.data.mobile,
       dob: this.data.dob,
       addessLine1: this.data.addessLine1,
@@ -149,11 +148,11 @@ export class UserFormComponent {
       return;
     }
 
-    const formValue: CreateUserModel = {
-      ...this.userForm.value,
-    };
-
     if (this.mode === Behavior.CREATE_MODE) {
+      const formValue: CreateUserModel = {
+        ...this.userForm.value,
+      };
+
       this.userService.createNewUser(formValue).subscribe({
         next: (data: sMsg) => {
           this.isSubmitting = false;
@@ -165,6 +164,10 @@ export class UserFormComponent {
         },
       });
     } else if (this.mode === Behavior.EDIT_MODE) {
+      const formValue: EditUserModel = {
+        ...this.userForm.value,
+      };
+
       this.userService.updateUser(this.data.id, formValue).subscribe({
         next: (data: sMsg) => {
           this.isSubmitting = false;

@@ -40,7 +40,6 @@ export interface CreateUserModel {
 
 export interface EditUserModel {
   name: string;
-  email: string;
   mobile: string;
   dob: string;
   addessLine1: string;
