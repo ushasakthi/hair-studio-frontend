@@ -1,7 +1,7 @@
 <app-loader [loading]="isLoading"></app-loader>
 
 <app-popup-title
-  [title]="mode + 'Service'"
+  [title]="mode + ' Service'"
   (close)="closeModal()"
 ></app-popup-title>
 
@@ -26,7 +26,7 @@
         <app-input-field
           [control]="serviceDetails.servicePrice"
           inputId="servicePrice"
-          type="text"
+          type="number"
           label="Price"
           placeHolder="Price"
           emptyError="Price cannot be empty"

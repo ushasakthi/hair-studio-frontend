@@ -17,6 +17,8 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UserFormComponent } from './user-form/user-form.component';
 import { TAction } from '../../core/models/shared/filter-table.model';
 import { UserAccess, UserType } from '../../core/enums/app-enums/user.enum';
+import { sMsg } from '../../core/models/shared/success-response.model';
+import { SuccessMessage } from '../../core/models/shared/success-message.service';
 
 @Component({
   selector: 'app-users',
@@ -135,7 +137,8 @@ export class UsersComponent {
     private authService: AuthenticationService,
     private modalService: BsModalService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private successMessage: SuccessMessage
   ) {}
 
   ngOnInit() {
@@ -234,6 +237,19 @@ export class UsersComponent {
       this.userType === UserType.CUSTOMER
     ) {
       this.router.navigate([`/user-management/customers/detail/${option.id}`]);
+    } else if (option.action === 'disable') {
+      this.isLoading = true;
+      this.userService.changeStatus(option.id).subscribe({
+        next: (res: sMsg) => {
+          this.isLoading = false;
+          this.successMessage.show(res.message);
+          this.getUsers(this.userType);
+        },
+        error: (err) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
     }
   }
 

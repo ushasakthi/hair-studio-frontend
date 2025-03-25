@@ -29,4 +29,9 @@ export class UserService {
   getUser(id: string): Observable<any> {
     return this.http.get(this.baseUrl + `/${id}/single`);
   }
+
+  //!--> Update USer ......................................................................................|
+  changeStatus(id: string): Observable<any> {
+    return this.http.put(this.baseUrl + `/${id}/disable-user`, {});
+  }
 }

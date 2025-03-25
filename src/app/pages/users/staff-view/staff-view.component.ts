@@ -14,6 +14,8 @@ import { CommonModule } from '@angular/common';
 import { DetailOptionsComponent } from '../../../shared/ui/common/detail-options/detail-options.component';
 import { LoaderComponent } from '../../../shared/ui/common/loader/loader.component';
 import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-title.component';
+import { sMsg } from '../../../core/models/shared/success-response.model';
+import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 
 @Component({
   selector: 'app-staff-view',
@@ -37,7 +39,8 @@ export class StaffViewComponent {
   constructor(
     private userService: UserService,
     private activeRoute: ActivatedRoute,
-    private modalService: BsModalService
+    private modalService: BsModalService,
+    private successMessage: SuccessMessage
   ) {}
 
   //!--> Page tiele data structure...................................................|
@@ -93,16 +96,16 @@ export class StaffViewComponent {
     }
 
     if (task.action === ControlAction.Manage) {
-      // this.userService.changeStatus(task.targetId).subscribe({
-      //   next: (res: sMsg) => {
-      //     this.successMessage.show(res.message);
-      //     this.getDetails();
-      //   },
-      //   error: (err: any) => {
-      //     console.log(err);
-      //     this.isLoading = false;
-      //   },
-      // });
+      this.userService.changeStatus(task.targetId).subscribe({
+        next: (res: sMsg) => {
+          this.successMessage.show(res.message);
+          this.getDetails();
+        },
+        error: (err: any) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
     }
   }
 

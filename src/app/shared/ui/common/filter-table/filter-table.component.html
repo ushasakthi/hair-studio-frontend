@@ -97,7 +97,7 @@
                       tableOptions?.tableItems?.actions?.options?.detail
                         ?.permission
                     "
-                    class="btn btn-sm btn-soft-success mx-1"
+                    class="btn btn-sm btn-info mx-1"
                     (click)="tableAction('detail', tDes.id)"
                   >
                     <i class="far fa-eye"></i>
@@ -110,7 +110,7 @@
                         ?.permission
                     "
                     *ngIf="tableOptions.tableItems.actions.options.edit.status"
-                    class="btn btn-sm btn-soft-info mx-1"
+                    class="btn btn-sm btn-warning mx-1"
                     (click)="tableAction('edit', tDes.id)"
                   >
                     <i class="fas fa-pen"></i>
@@ -125,8 +125,8 @@
                     *ngIf="
                       tableOptions?.tableItems?.actions?.options?.delete?.status
                     "
-                    class="btn btn-sm btn-soft-danger mx-1"
-                    (click)="tableAction('delete', tDes._id)"
+                    class="btn btn-sm btn-danger mx-1"
+                    (click)="tableAction('delete', tDes.id)"
                   >
                     <i class="bx bx-trash-alt"></i>
                   </button>
@@ -141,10 +141,10 @@
                       tableOptions?.tableItems?.actions?.options?.disable
                         ?.status && tDes.status === true
                     "
-                    class="btn btn-sm btn-soft-danger mx-1"
-                    (click)="tableAction('disable', tDes._id)"
+                    class="btn btn-sm btn-danger mx-1"
+                    (click)="tableAction('disable', tDes.id)"
                   >
-                    <i class="bx bx-x align-middle"></i>
+                    <i class="fas fa-times align-middle"></i>
                   </button>
                   <button
                     [Access]="
@@ -155,10 +155,10 @@
                       tableOptions?.tableItems?.actions?.options?.disable
                         ?.status && tDes.status === false
                     "
-                    class="btn btn-sm btn-soft-success mx-1"
-                    (click)="tableAction('disable', tDes._id)"
+                    class="btn btn-sm btn-green mx-1"
+                    (click)="tableAction('disable', tDes.id)"
                   >
-                    <i class="bx bx-check align-middle"></i>
+                    <i class="fas fa-check align-middle"></i>
                   </button>
                 </div>
               </td>

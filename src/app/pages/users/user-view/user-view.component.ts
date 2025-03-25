@@ -15,6 +15,8 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Behavior } from '../../../core/enums/shared/behavior.enum';
 import { UserFormComponent } from '../user-form/user-form.component';
 import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { SuccessMessage } from '../../../core/models/shared/success-message.service';
+import { sMsg } from '../../../core/models/shared/success-response.model';
 
 @Component({
   selector: 'app-user-view',
@@ -38,7 +40,8 @@ export class UserViewComponent {
   constructor(
     private userService: UserService,
     private activeRoute: ActivatedRoute,
-    private modalService: BsModalService
+    private modalService: BsModalService,
+    private successMessage: SuccessMessage
   ) {}
 
   //!--> Page tiele data structure...................................................|
@@ -94,16 +97,16 @@ export class UserViewComponent {
     }
 
     if (task.action === ControlAction.Manage) {
-      // this.userService.changeStatus(task.targetId).subscribe({
-      //   next: (res: sMsg) => {
-      //     this.successMessage.show(res.message);
-      //     this.getDetails();
-      //   },
-      //   error: (err: any) => {
-      //     console.log(err);
-      //     this.isLoading = false;
-      //   },
-      // });
+      this.userService.changeStatus(task.targetId).subscribe({
+        next: (res: sMsg) => {
+          this.successMessage.show(res.message);
+          this.getDetails();
+        },
+        error: (err: any) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
     }
   }
 
