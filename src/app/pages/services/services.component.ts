@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ServiceFormComponent } from './service-form/service-form.component';
-import { ActivatedRoute, Router } from '@angular/router';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UserAccess } from '../../core/enums/app-enums/user.enum';
 import { Behavior } from '../../core/enums/shared/behavior.enum';
@@ -17,6 +16,8 @@ import { CommonModule } from '@angular/common';
 import { FilterTableComponent } from '../../shared/ui/common/filter-table/filter-table.component';
 import { LoaderComponent } from '../../shared/ui/common/loader/loader.component';
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
+import { SuccessMessage } from '../../core/models/shared/success-message.service';
+import { sMsg } from '../../core/models/shared/success-response.model';
 
 @Component({
   selector: 'app-services',
@@ -113,15 +114,19 @@ export class ServicesComponent {
         options: {
           detail: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
           edit: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
           delete: {
             status: false,
+            permission: [UserAccess.ADMIN],
           },
           disable: {
             status: true,
+            permission: [UserAccess.ADMIN],
           },
         },
       },
@@ -140,8 +145,7 @@ export class ServicesComponent {
     private servicesService: ServicesService,
     private authService: AuthenticationService,
     private modalService: BsModalService,
-    private router: Router,
-    private route: ActivatedRoute
+    private successMessage: SuccessMessage
   ) {}
 
   ngOnInit() {
@@ -171,6 +175,19 @@ export class ServicesComponent {
     if (option.action === 'edit') {
       this.open_EditServicePOPUP(option.id);
     } else if (option.action === 'detail') {
+    } else if (option.action === 'disable') {
+      this.isLoading = true;
+      this.servicesService.changeStatus(option.id).subscribe({
+        next: (res: sMsg) => {
+          this.isLoading = false;
+          this.successMessage.show(res.message);
+          this.getServices();
+        },
+        error: (err) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
     }
   }
 

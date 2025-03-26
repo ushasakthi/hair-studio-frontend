@@ -29,4 +29,9 @@ export class ServicesService {
   getService(id: string): Observable<any> {
     return this.http.get(this.baseUrl + `/${id}/single`);
   }
+
+  //!--> Update service status ......................................................................................|
+  changeStatus(id: string): Observable<any> {
+    return this.http.put(this.baseUrl + `/${id}/disable`, {});
+  }
 }
