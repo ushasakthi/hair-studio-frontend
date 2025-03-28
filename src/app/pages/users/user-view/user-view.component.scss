@@ -1,3 +1,43 @@
-img {
-  max-width: 50px;
+.info-card {
+  .card-content {
+    .bg-color {
+      height: 120px;
+      border-radius: 7px 7px 0 0;
+      background: linear-gradient(101deg, #9a36fe 0%, #a312fd 100%);
+    }
+    .content {
+      margin-top: -83px;
+      padding: {
+        left: 25px;
+        right: 25px;
+        bottom: 25px;
+      }
+      .user-image {
+        width: 167px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: {
+          top: 17px;
+          bottom: 5px;
+        }
+      }
+      .action-buttons {
+        margin-top: 17px;
+        display: flex;
+        justify-content: space-evenly;
+      }
+      .list {
+        margin-top: 17px;
+
+        li {
+          margin-bottom: 11px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
 }

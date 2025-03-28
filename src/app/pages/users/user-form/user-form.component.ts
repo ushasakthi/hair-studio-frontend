@@ -107,6 +107,8 @@ export class UserFormComponent {
         : this.userType == UserType.CUSTOMER
         ? ' Customer'
         : '';
+
+    this.userForm.patchValue({ userType: this.userType });
   }
   //! Getter methods to access form controls easily from the template
   get userDetails() {

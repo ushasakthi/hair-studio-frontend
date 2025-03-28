@@ -16,6 +16,7 @@ import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-ti
 import { UserFormComponent } from '../user-form/user-form.component';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { sMsg } from '../../../core/models/shared/success-response.model';
+import { UserAccess } from '../../../core/enums/app-enums/user.enum';
 
 @Component({
   selector: 'app-customer-view',
@@ -36,16 +37,9 @@ export class CustomerViewComponent {
 
   modalRef?: BsModalRef;
 
-  constructor(
-    private userService: UserService,
-    private activeRoute: ActivatedRoute,
-    private modalService: BsModalService,
-    private successMessage: SuccessMessage
-  ) {}
-
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
-    title: 'SYSTEM USER DETAILS',
+    title: 'Customer Details',
     button: {
       show: false,
       action: OpenType.OPEN_NULL,
@@ -59,7 +53,7 @@ export class CustomerViewComponent {
         active: false,
       },
       {
-        name: 'System Users',
+        name: 'Customers',
         link: '/user-management/users',
         active: false,
       },
@@ -70,6 +64,15 @@ export class CustomerViewComponent {
       },
     ],
   };
+
+  editPermission: any = [UserAccess.ADMIN];
+
+  constructor(
+    private userService: UserService,
+    private activeRoute: ActivatedRoute,
+    private modalService: BsModalService,
+    private successMessage: SuccessMessage
+  ) {}
 
   ngOnInit() {
     this.getDetails();

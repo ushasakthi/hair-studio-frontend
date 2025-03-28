@@ -16,6 +16,7 @@ import { LoaderComponent } from '../../../shared/ui/common/loader/loader.compone
 import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-title.component';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
+import { UserAccess } from '../../../core/enums/app-enums/user.enum';
 
 @Component({
   selector: 'app-staff-view',
@@ -35,17 +36,11 @@ export class StaffViewComponent {
   selectedUser: any;
 
   modalRef?: BsModalRef;
-
-  constructor(
-    private userService: UserService,
-    private activeRoute: ActivatedRoute,
-    private modalService: BsModalService,
-    private successMessage: SuccessMessage
-  ) {}
+  editPermission: any = [UserAccess.ADMIN];
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
-    title: 'SYSTEM USER DETAILS',
+    title: 'Staff Details',
     button: {
       show: false,
       action: OpenType.OPEN_NULL,
@@ -59,7 +54,7 @@ export class StaffViewComponent {
         active: false,
       },
       {
-        name: 'System Users',
+        name: 'Staffs',
         link: '/user-management/users',
         active: false,
       },
@@ -70,6 +65,13 @@ export class StaffViewComponent {
       },
     ],
   };
+
+  constructor(
+    private userService: UserService,
+    private activeRoute: ActivatedRoute,
+    private modalService: BsModalService,
+    private successMessage: SuccessMessage
+  ) {}
 
   ngOnInit() {
     this.getDetails();

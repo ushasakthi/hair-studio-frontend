@@ -3,96 +3,74 @@
   <app-page-title [content]="headerItems"></app-page-title>
 
   <div class="row mt-3">
-    <div class="col">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="fw-semibold">Personal Information</h5>
-          <hr />
-          <div class="card-body border-bottom">
-            <div class="d-flex">
-              <img src="assets/images/avatar.svg" alt="" height="50" />
-              <div class="flex-grow-1 ms-3">
-                <h5 class="fw-semibold">
-                  {{ selectedUser?.name }}
-                </h5>
-                <ul class="list-unstyled hstack gap-2 mb-0">
-                  <li>
-                    <i class="bx bx-user-check"></i>
-                    <span class="text-muted">{{
-                      selectedUser?.role?.name
-                    }}</span>
-                  </li>
-                </ul>
+    <div class="col-xxl-3 col-lg-4">
+      <div
+        class="customer-details-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
+      >
+        <div class="card-content">
+          <div class="info d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div>
+                <img
+                  src="assets/images/user9.jpg"
+                  class="rounded-circle"
+                  alt="user-image"
+                />
               </div>
-              <div class="d-flex flex-column align-items-end">
-                <p
-                  *ngIf="selectedUser?.status === true"
-                  class="mb-0 d-flex align-items-center"
-                >
-                  <i class="fas fa-circle text-success"></i>
-                  <span class="ms-1"> Active</span>
-                </p>
-                <p
-                  *ngIf="selectedUser?.status === false"
-                  class="mb-0 d-flex align-items-center"
-                >
-                  <i class="fas fa-circle text-danger"></i>
-                  <span class="ms-1"> Inactive</span>
-                </p>
+              <div>
+                <span class="title d-block fw-medium text-black">
+                  {{ selectedUser?.name }}
+                </span>
 
-                <div class="d-flex justify-content-end mt-1">
+                <div class="action-buttons mt-1">
                   <app-detail-options
                     [id]="selectedUser?._id"
                     [status]="selectedUser?.status"
                     (handleAction)="handleAction($event)"
+                    [edit]="editPermission"
+                    [manage]="editPermission"
                   ></app-detail-options>
                 </div>
               </div>
             </div>
           </div>
+          <ul class="list p-0 mb-0 list-unstyled">
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal"> Email: </span>
+              {{ selectedUser?.email || "-" }}
+            </li>
 
-          <div class="table-responsive">
-            <table class="table">
-              <tbody>
-                <tr>
-                  <th>Full Name</th>
-                  <td>{{ selectedUser?.name }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Birthday</th>
-                  <td>
-                    {{ selectedUser?.dob | date : "YYYY-MM-dd" }}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Address</th>
-                  <td>
-                    {{ selectedUser?.addessLine1 }}
-                    <span *ngIf="selectedUser?.addessLine1"> ,</span>
-                    {{ selectedUser?.addressLine2 }}
-                    <span *ngIf="selectedUser?.addressLine2"> ,</span>
-                    {{ selectedUser?.city }}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Email</th>
-                  <td>{{ selectedUser?.email || "-" }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Mobile</th>
-                  <td>{{ selectedUser?.mobile || "-" }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{{ selectedUser?.verificationType }}</th>
-                  <td>{{ selectedUser?.verificationNumber || "-" }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Gender</th>
-                  <td>{{ selectedUser?.gender || "-" }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal"> Birthday: </span>
+              {{ selectedUser?.dob | date : "YYYY-MM-dd" }}
+            </li>
+
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal"> Phone: </span>
+              {{ selectedUser?.mobile || "-" }}
+            </li>
+
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal"> Address: </span>
+              {{ selectedUser?.addessLine1 }}
+              <span *ngIf="selectedUser?.addessLine1"> ,</span>
+              {{ selectedUser?.addressLine2 }}
+              <span *ngIf="selectedUser?.addressLine2"> ,</span>
+              {{ selectedUser?.city }}
+            </li>
+
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal">
+                {{ selectedUser?.verificationType }}:
+              </span>
+              {{ selectedUser?.verificationNumber || "-" }}
+            </li>
+
+            <li class="text-black fw-medium">
+              <span class="text-body d-block fw-normal"> Gender: </span>
+              {{ selectedUser?.gender || "-" }}
+            </li>
+          </ul>
         </div>
       </div>
     </div>

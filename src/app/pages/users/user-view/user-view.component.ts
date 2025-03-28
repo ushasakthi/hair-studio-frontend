@@ -37,16 +37,9 @@ export class UserViewComponent {
 
   modalRef?: BsModalRef;
 
-  constructor(
-    private userService: UserService,
-    private activeRoute: ActivatedRoute,
-    private modalService: BsModalService,
-    private successMessage: SuccessMessage
-  ) {}
-
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
-    title: 'SYSTEM USER DETAILS',
+    title: 'System User Details',
     button: {
       show: false,
       action: OpenType.OPEN_NULL,
@@ -71,6 +64,15 @@ export class UserViewComponent {
       },
     ],
   };
+
+  editPermission: any = [UserAccess.ADMIN];
+
+  constructor(
+    private userService: UserService,
+    private activeRoute: ActivatedRoute,
+    private modalService: BsModalService,
+    private successMessage: SuccessMessage
+  ) {}
 
   ngOnInit() {
     this.getDetails();

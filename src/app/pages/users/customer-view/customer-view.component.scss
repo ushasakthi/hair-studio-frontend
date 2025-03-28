@@ -1,3 +1,30 @@
-img {
-  max-width: 50px;
+.customer-details-card {
+  .card-content {
+    .info {
+      img {
+        width: 65px;
+        height: 65px;
+        margin-right: 12px;
+        border: 2px solid var(--borderColor);
+      }
+      .title {
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+    }
+    .list {
+      margin-top: 20px;
+
+      li {
+        margin-bottom: 17px;
+
+        span {
+          margin-bottom: 5px;
+        }
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
 }
