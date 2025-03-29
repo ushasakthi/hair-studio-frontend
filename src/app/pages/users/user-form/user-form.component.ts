@@ -138,6 +138,8 @@ export class UserFormComponent {
     };
 
     this.userForm.patchValue(selectedUser);
+    this.userForm.controls['email'].clearValidators();
+    this.userForm.controls['email'].updateValueAndValidity();
   }
 
   //!--> Submit form data.........................................................|

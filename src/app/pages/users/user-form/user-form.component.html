@@ -22,7 +22,7 @@
         />
       </div>
 
-      <div class="col-md-6 mt-2">
+      <div class="col-md-6 mt-2" *ngIf="!edit">
         <app-input-field
           [control]="userDetails.email"
           inputId="email"
