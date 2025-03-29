@@ -21,41 +21,16 @@
             class="accordion-item border-radius border-0"
             *ngFor="let item of menuItems"
           >
-            <button
+            <a
               *ngIf="showModelTab(item.id)"
-              type="button"
-              (click)="toggleSection(item.id)"
-              [ngClass]="{ open: isSectionOpen(item.id) }"
+              routerLink="{{ item.link }}"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
               class="accordion-button text-start shadow-none fw-medium border-0 transition border-radius"
             >
               <i class="{{ item.icon }} fs-5" *ngIf="item.icon"></i>
               <span class="title lh-1"> {{ item.label }} </span>
-            </button>
-            <div
-              class="accordion-collapse"
-              [ngClass]="{ open: isSectionOpen(item.id) }"
-            >
-              <div class="accordion-body">
-                <ul
-                  class="sidebar-sub-menu p-0 list-unstyled mb-0"
-                  *ngIf="hasItems(item)"
-                >
-                  <li
-                    class="sidemenu-item"
-                    *ngFor="let subitem of item.subItems"
-                  >
-                    <a
-                      routerLink="{{ subitem.link }}"
-                      routerLinkActive="active"
-                      [routerLinkActiveOptions]="{ exact: true }"
-                      class="sidemenu-link border-radius d-block position-relative transition fw-medium"
-                    >
-                      {{ subitem.label }}
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

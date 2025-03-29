@@ -9,14 +9,7 @@ import { PermissionCheckService } from '../../core/services/shared/permission-ch
 
 @Component({
   selector: 'app-sidebar',
-  imports: [
-    NgScrollbarModule,
-    RouterLinkActive,
-    RouterLink,
-    NgClass,
-    NgFor,
-    NgIf,
-  ],
+  imports: [NgScrollbarModule, RouterLinkActive, RouterLink, NgFor, NgIf],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -34,10 +27,6 @@ export class SidebarComponent {
    */
   initialize(): void {
     this.menuItems = MENU;
-  }
-
-  hasItems(item: MenuItem): boolean {
-    return item.subItems && item.subItems.length > 0;
   }
 
   // Accordion
@@ -59,14 +48,6 @@ export class SidebarComponent {
   showModelTab(moduleId: number) {
     const module = this.menuItems.find((item) => item.id === moduleId);
 
-    if (!module.subItems || module.subItems.length === 0) {
-      return true;
-    }
-
-    const modulePermissions = module.subItems.map(
-      (item: any) => item.permission
-    );
-
-    return this.permissionCheckService.confirm(modulePermissions[0]);
+    return this.permissionCheckService.confirm(module.permission);
   }
 }

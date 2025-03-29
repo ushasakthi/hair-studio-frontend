@@ -67,36 +67,6 @@
             &::after {
               display: none;
             }
-            &::before {
-              top: 50%;
-              right: 8px;
-              content: "\ea6e";
-              position: absolute;
-              color: var(--bodyColor);
-              transform: translateY(-50%);
-              transition: var(--transition);
-              font: {
-                size: 19px;
-                family: remixicon;
-              }
-            }
-            &.open,
-            &:hover {
-              color: var(--blackColor);
-              background-color: #f6f7f9;
-
-              i {
-                color: var(--blackColor);
-              }
-              &::before {
-                color: var(--blackColor);
-              }
-            }
-            &.open {
-              &::before {
-                content: "\ea4e";
-              }
-            }
           }
           &:has(.active) .accordion-button {
             color: var(--blackColor);
@@ -107,58 +77,6 @@
             }
             &::before {
               color: var(--blackColor);
-            }
-          }
-          .accordion-collapse {
-            display: none;
-
-            .accordion-body {
-              padding: 4px 0 0;
-
-              .sidebar-sub-menu {
-                .sidemenu-item {
-                  margin-bottom: 4px;
-
-                  .sidemenu-link {
-                    color: var(--bodyColor);
-                    font-size: var(--fontSize);
-                    padding: {
-                      bottom: 10px;
-                      right: 10px;
-                      left: 38px;
-                      top: 9px;
-                    }
-                    text-decoration: none;
-                    &::after {
-                      top: 50%;
-                      left: 18px;
-                      width: 10px;
-                      content: "";
-                      height: 10px;
-                      transition: 0.3s;
-                      border-radius: 50%;
-                      position: absolute;
-                      transform: translateY(-50%);
-                      border: 1px solid var(--bodyColor);
-                    }
-                    &:hover,
-                    &.active {
-                      background-color: #ecf0ff;
-                      color: var(--primaryColor);
-
-                      &::after {
-                        border-color: var(--primaryColor);
-                      }
-                    }
-                  }
-                  &:last-child {
-                    margin-bottom: 0;
-                  }
-                }
-              }
-            }
-            &.open {
-              display: block;
             }
           }
         }
