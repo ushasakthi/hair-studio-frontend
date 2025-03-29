@@ -34,4 +34,9 @@ export class ServicesService {
   changeStatus(id: string): Observable<any> {
     return this.http.put(this.baseUrl + `/${id}/disable`, {});
   }
+
+  // !--> Get all active services for dropdown .........................................................................................
+  getAllServiceDropdown(): Observable<any> {
+    return this.http.get(this.baseUrl + `/selection`);
+  }
 }

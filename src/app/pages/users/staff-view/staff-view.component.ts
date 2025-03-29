@@ -17,6 +17,8 @@ import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-ti
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { StaffServicesComponent } from './staff-services/staff-services.component';
+import { ServiceViewComponent } from '../../services/service-view/service-view.component';
 
 @Component({
   selector: 'app-staff-view',
@@ -25,6 +27,7 @@ import { UserAccess } from '../../../core/enums/app-enums/user.enum';
     PageTitleComponent,
     CommonModule,
     DetailOptionsComponent,
+    StaffServicesComponent,
   ],
   providers: [BsModalService],
   templateUrl: './staff-view.component.html',

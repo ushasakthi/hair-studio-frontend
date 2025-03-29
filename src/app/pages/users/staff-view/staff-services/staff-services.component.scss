@@ -1,0 +1,34 @@
+.staff-services-card {
+  .card-content {
+    ul {
+      li {
+        border-bottom: 1px solid var(--borderColor);
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+
+        .info {
+          gap: 15px;
+
+          span {
+            font-size: 12px;
+
+            &:nth-child(1) {
+              font-size: var(--fontSize);
+              margin-bottom: 4px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.badge-green {
+  color: #000000;
+  background-color: var(--greenColor);
+}
+
+.badge-danger {
+  color: #000000;
+  background-color: var(--dangerColor);
+}
