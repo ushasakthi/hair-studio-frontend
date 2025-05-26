@@ -12,6 +12,8 @@ import { CustomerViewComponent } from './pages/users/customer-view/customer-view
 import { RouteGuard } from './core/guards/route.guard';
 import { UserAccess } from './core/enums/app-enums/user.enum';
 import { ServicesComponent } from './pages/services/services.component';
+import { AppointmentsComponent } from './pages/appointments/appointments.component';
+import { AddBookingComponent } from './pages/appointments/add-booking/add-booking.component';
 
 export const routes: Routes = [
   {
@@ -79,6 +81,25 @@ export const routes: Routes = [
       {
         path: 'service-management/services',
         component: ServicesComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      //Appointments
+      {
+        path: 'booking-management/appointments',
+        component: AppointmentsComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      {
+        path: 'booking-management/appointments/add',
+        component: AddBookingComponent,
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],

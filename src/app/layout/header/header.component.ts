@@ -1,13 +1,14 @@
-import { NgClass, NgIf } from '@angular/common';
+import { CommonModule, NgClass, NgIf } from '@angular/common';
 import { Component, HostListener } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { SavedUserModel } from '../../core/models/user-management/user.model';
 import { AuthenticationService } from '../../core/services/authentication/authentication.service';
+import { ToggleService } from '../../core/services/shared/toggle.service';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, NgIf],
+  imports: [CommonModule, RouterLink, NgIf],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -21,9 +22,10 @@ export class HeaderComponent {
 
   constructor(
     private router: Router,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    private toggleService: ToggleService
   ) {
-    this.isSidebarToggled$.subscribe((isSidebarToggled) => {
+    this.toggleService.isSidebarToggled$.subscribe((isSidebarToggled) => {
       this.isSidebarToggled = isSidebarToggled;
     });
   }
@@ -35,12 +37,9 @@ export class HeaderComponent {
 
   // Burger Menu Toggle
   toggle() {
-    this.sidebarToggled.next(!this.sidebarToggled.value);
+    this.toggleService.toggle();
   }
 
-  get isSidebarToggled$() {
-    return this.sidebarToggled.asObservable();
-  }
   // Header Sticky
   @HostListener('window:scroll', ['$event'])
   checkScroll() {

@@ -17,7 +17,7 @@ export class ServiceUsersService {
 
   //!--> Get staff all services...................................................................|
   getstaffServices(id: string): Observable<any> {
-    return this.http.get(this.baseUrl + `/${id}`);
+    return this.http.get(this.baseUrl + `/${id}/service`);
   }
 
   //!--> Update service user status......................................................................................|
@@ -28,5 +28,10 @@ export class ServiceUsersService {
   //!--> delete service user assigned record...............................................................|
   deleteStaffService(id: string): Observable<any> {
     return this.http.delete(this.baseUrl + `/${id}`);
+  }
+
+  //!--> Get services of all staffs...................................................................|
+  getServiceStaffs(id: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${id}/staff`);
   }
 }

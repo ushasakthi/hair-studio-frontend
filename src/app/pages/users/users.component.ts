@@ -160,7 +160,7 @@ export class UsersComponent {
           : this.userType == UserType.HAIR_DRESSER
           ? 'Staff'
           : this.userType == UserType.CUSTOMER
-          ? 'Csutomer'
+          ? 'Customer'
           : '',
       button: {
         show: true,
@@ -189,7 +189,7 @@ export class UsersComponent {
               : this.userType == UserType.HAIR_DRESSER
               ? 'Staff'
               : this.userType == UserType.CUSTOMER
-              ? 'Csutomer'
+              ? 'Customer'
               : '',
           link: '',
           active: true,
@@ -203,7 +203,7 @@ export class UsersComponent {
         : this.userType == UserType.HAIR_DRESSER
         ? 'Staff Name'
         : this.userType == UserType.CUSTOMER
-        ? 'Csutomer Name'
+        ? 'Customer Name'
         : '';
   }
   //!--> Get users list........................................................................|

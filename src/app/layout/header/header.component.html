@@ -1,6 +1,14 @@
 <div class="header-area bg-white border-bottom-radius transition">
   <div class="d-md-flex align-items-center justify-content-between">
-    <div class="header-left-side d-flex align-items-center"></div>
+    <div class="header-left-side d-flex align-items-center">
+      <div
+        class="burger-menu transition position-relative lh-1"
+        [ngClass]="{ active: isSidebarToggled }"
+        (click)="toggle()"
+      >
+        <i class="material-symbols-outlined"> menu </i>
+      </div>
+    </div>
     <ul
       class="header-right-side d-flex align-items-center m-0 p-0 list-unstyled"
     >

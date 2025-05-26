@@ -4255,6 +4255,27 @@ textarea {
   }
 }
 
-/* Min width 1600px */
-@media only screen and (min-width: 1600px) {
+.add-btn {
+  padding: 6px 13px;
+  color: var(--primaryColor);
+  background-color: transparent;
+  border: 1px solid var(--primaryColor);
+
+  span {
+    display: inline-block;
+    padding-left: 22px;
+
+    i {
+      top: 50%;
+      left: -4px;
+      font-size: 22px;
+      position: absolute;
+      transform: translateY(-50%);
+    }
+  }
+  &:hover {
+    color: var(--whiteColor);
+    border-color: var(--primaryColor);
+    background-color: var(--primaryColor);
+  }
 }

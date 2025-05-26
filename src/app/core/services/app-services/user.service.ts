@@ -34,4 +34,9 @@ export class UserService {
   changeStatus(id: string): Observable<any> {
     return this.http.put(this.baseUrl + `/${id}/disable-user`, {});
   }
+
+  //!--> Get users for dropdown .........................................................................|
+  getAllUsersForDropdown(userType: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${userType}/selection`);
+  }
 }

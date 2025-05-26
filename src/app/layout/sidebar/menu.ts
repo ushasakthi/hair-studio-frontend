@@ -14,7 +14,7 @@ export const MENU: MenuItem[] = [
     ],
   },
   {
-    id: 40,
+    id: 20,
     label: 'Customers',
     icon: 'fas fa-users',
     link: `/user-management/users/${UserType.CUSTOMER}`,
@@ -22,15 +22,23 @@ export const MENU: MenuItem[] = [
   },
 
   {
-    id: 50,
-    label: 'Service Management',
+    id: 30,
+    label: 'Services',
     icon: 'fas fa-hand-holding-heart',
     link: `/service-management/services`,
     permission: [UserAccess.ADMIN],
   },
 
   {
-    id: 30,
+    id: 40,
+    label: 'Appointments',
+    icon: 'fas fa-calendar-days',
+    link: `/booking-management/appointments`,
+    permission: [UserAccess.ADMIN],
+  },
+
+  {
+    id: 50,
     label: 'Staffs',
     icon: 'fas fa-user-tie',
     link: `/user-management/users/${UserType.HAIR_DRESSER}`,
@@ -38,8 +46,8 @@ export const MENU: MenuItem[] = [
   },
 
   {
-    id: 20,
-    label: 'User Mangement',
+    id: 60,
+    label: 'User Management',
     icon: 'fas fa-user',
     link: `/user-management/users/${UserType.ADMIN}`,
     permission: [UserAccess.ADMIN],

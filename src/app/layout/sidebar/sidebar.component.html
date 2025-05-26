@@ -1,16 +1,22 @@
 <div class="sidebar-area bg-white transition">
   <div class="logo bg-white">
-    <a
-      routerLink="/dashboard"
-      class="d-flex align-items-center position-relative"
-    >
-      <img
+    <a routerLink="/home" class="d-flex align-items-center position-relative">
+      <!-- <img
         src="assets/images/logo-icon.svg"
         class="transition position-relative"
         alt="logo-icon"
-      />
-      <span class="fw-bold text-black position-relative"> Trezo </span>
+      /> -->
+      <span class="fw-bold text-black position-relative"> Angel Studio </span>
     </a>
+  </div>
+  <div
+    (click)="toggle()"
+    class="burger-menu transition"
+    [ngClass]="{ active: isSidebarToggled }"
+  >
+    <span class="top-bar transition d-block bg-black"></span>
+    <span class="middle-bar transition d-block bg-black"></span>
+    <span class="bottom-bar transition d-block bg-black"></span>
   </div>
 
   <ng-scrollbar visibility="hover">
