@@ -1,0 +1,27 @@
+<div class="popup-title ps-3 pe-2">
+  <h6 class="mb-0">{{ title }}</h6>
+  <button type="button" (click)="closeModal()">&#x2715;</button>
+</div>
+<div class="modal-body">
+  <ng-container *ngIf="modalContent">
+    <ng-container *ngTemplateOutlet="modalContent"></ng-container>
+  </ng-container>
+</div>
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="saveModalData()"
+    [disabled]="isSaveButtonDisabled || isSaving"
+    *ngIf="isSaveButtonVisible"
+  >
+    <div *ngIf="!isSaving">Save</div>
+    <div *ngIf="isSaving">
+      <i class="bx bx-loader bx-spin align-middle me-1 fs-4 text-white"></i>
+      Saving...
+    </div>
+  </button>
+  <button type="button" class="btn btn-secondary" (click)="closeModal()">
+    Close
+  </button>
+</div>

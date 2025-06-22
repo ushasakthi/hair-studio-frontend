@@ -1,0 +1,76 @@
+<div class="container-fluid">
+  <app-loader [loading]="isLoading"></app-loader>
+  <app-page-title [content]="headerItems"></app-page-title>
+
+  <div class="row mt-3" *ngIf="!isLoading">
+    <div class="col-lg-4">
+      <div
+        class="info-card card mb-25 p-0 border-radius d-block bg-white border-0 shadow-none"
+      >
+        <div class="card-content">
+          <div class="bg-color"></div>
+          <div class="content text-center">
+            <img
+              src="assets/images/user14.jpg"
+              class="user-image rounded-circle"
+              alt="user-image"
+            />
+            <h3>{{ selectedUser?.name }}</h3>
+            <span class="d-block">{{ selectedUser?.email || "-" }} </span>
+
+            <div class="action-buttons mt-1">
+              <app-detail-options
+                [id]="selectedUser?._id"
+                [status]="selectedUser?.status"
+                (handleAction)="handleAction($event)"
+                [edit]="editPermission"
+                [manage]="editPermission"
+              ></app-detail-options>
+            </div>
+
+            <ul class="list list-unstyled mb-0 p-0">
+              <li class="d-flex align-items-center justify-content-between">
+                <span class="d-block text-black"> Birthday: </span>
+                <span class="d-block">
+                  {{ selectedUser?.dob | date : "YYYY-MM-dd" }}
+                </span>
+              </li>
+              <li class="d-flex align-items-center justify-content-between">
+                <span class="d-block text-black"> Phone: </span>
+                <span class="d-block"> {{ selectedUser?.mobile || "-" }}</span>
+              </li>
+              <li class="d-flex align-items-center justify-content-between">
+                <span class="d-block text-black">Address: </span>
+                <span class="d-block">
+                  {{ selectedUser?.addessLine1 }}
+                  <span *ngIf="selectedUser?.addessLine1"> ,</span>
+                  {{ selectedUser?.addressLine2 }}
+                  <span *ngIf="selectedUser?.addressLine2"> ,</span>
+                  {{ selectedUser?.city }}
+                </span>
+              </li>
+              <li class="d-flex align-items-center justify-content-between">
+                <span class="d-block text-black">
+                  {{ selectedUser?.verificationType }}:
+                </span>
+                <span class="d-block">
+                  {{ selectedUser?.verificationNumber || "-" }}
+                </span>
+              </li>
+              <li class="d-flex align-items-center justify-content-between">
+                <span class="d-block text-black"> Gender: </span>
+                <span class="d-block">
+                  {{ selectedUser?.gender || "-" }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <app-staff-services [selectedStaff]="selectedUser" />
+    </div>
+  </div>
+</div>

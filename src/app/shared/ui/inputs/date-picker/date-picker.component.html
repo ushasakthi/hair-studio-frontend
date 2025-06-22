@@ -1,0 +1,28 @@
+<div class="mb-3">
+  <label [for]="inputId" class="form-label-light" *ngIf="label"
+    ><span *ngIf="mandatory" class="text-danger">*</span> {{ label }}</label
+  >
+
+  <div class="DropdownField">
+    <p-datepicker
+      [formControl]="control"
+      dateFormat="yy/mm/dd"
+      [maxDate]="max"
+      [minDate]="min"
+      [id]="inputId"
+      [readonlyInput]="true"
+      (input)="onDateChange($event.target.value)"
+      [ngClass]="{
+        'is-invalid border-danger': (isSubmit || control?.touched)&&control?.invalid,
+      }"
+    />
+  </div>
+
+  <!-- empty error message  -->
+  <div
+    *ngIf="control?.hasError('required') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    {{ emptyError }}
+  </div>
+</div>

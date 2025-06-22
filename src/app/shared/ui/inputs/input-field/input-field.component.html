@@ -1,0 +1,77 @@
+<div class="mb-3 m-0">
+  <label *ngIf="label" [for]="inputId" class="form-label-light"
+    ><span *ngIf="mandatory && label !== ''" class="text-danger">*</span>
+    {{ label }}</label
+  >
+  <input
+    [formControl]="control"
+    class="form-control"
+    autocomplete="off"
+    [type]="type"
+    [id]="inputId"
+    [readonly]="readonly"
+    [maxlength]="maxLength"
+    [placeholder]="customPlaceholder ? placeHolder : 'Enter ' + placeHolder"
+    [ngClass]="{
+      'is-invalid border-danger': (isSubmit || control?.touched)&&control?.invalid,
+    }"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    (input)="onInput($event)"
+  />
+
+  <!-- empty error message  -->
+  <div
+    *ngIf="control?.hasError('required') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    {{ emptyError }}
+  </div>
+
+  <!-- min length  error message  -->
+  <div
+    *ngIf="control.hasError('minlength') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    Minimum length is
+    {{ control.errors?.minlength?.requiredLength }} characters.
+  </div>
+
+  <!-- max length error message  -->
+  <div
+    *ngIf="control.hasError('maxlength') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    Maximum length is
+    {{ control.errors?.maxlength?.requiredLength }} characters.
+  </div>
+
+  <!-- pattern  error message  -->
+  <div
+    *ngIf="control.hasError('pattern') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    {{ validationError || " Invalid format." }}
+  </div>
+
+  <!-- email  error message  -->
+  <div *ngIf="isSubmit && control.hasError('email')" class="form-feedback">
+    Invalid email format.
+  </div>
+
+  <!-- min value  error message  -->
+  <div
+    *ngIf="control.hasError('min') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    Value must be at least {{ control.errors?.min?.min }}.
+  </div>
+
+  <!-- max value  error message  -->
+  <div
+    *ngIf="control.hasError('max') && (isSubmit || control?.touched)"
+    class="form-feedback"
+  >
+    Value must be at most {{ control.errors?.max?.max }}.
+  </div>
+</div>

@@ -1,0 +1,24 @@
+// Main Content
+.main-content {
+  overflow: hidden;
+  min-height: 100vh;
+  padding: {
+    top: 95px;
+    left: 285px;
+    right: 25px;
+  }
+  &.active,
+  &.hide-sidebar {
+    padding-left: 125px;
+  }
+  &.right-sidebar {
+    padding: {
+      left: 25px;
+      right: 285px;
+    }
+    &.active,
+    &.hide-sidebar {
+      padding-right: 125px;
+    }
+  }
+}

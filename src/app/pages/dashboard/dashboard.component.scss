@@ -1,0 +1,55 @@
+.welcome-card {
+  .welcome-content {
+    position: relative;
+    padding-right: 235px;
+
+    .content {
+      padding: {
+        top: 5px;
+        bottom: 5px;
+      }
+      h5 {
+        margin-bottom: 3px;
+
+        span {
+          color: #ffcea9;
+        }
+      }
+      p {
+        color: #d5d9e2;
+      }
+      .border-top {
+        --bs-border-color: #757dff;
+        margin: {
+          top: 30px;
+          bottom: 33px;
+        }
+      }
+      .item {
+        margin-right: 40px;
+
+        .icon {
+          width: 42px;
+          height: 42px;
+          margin-right: 12px;
+        }
+        .title {
+          font-size: 16px;
+        }
+        span {
+          color: #d5d9e2;
+        }
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+    .image {
+      top: 50%;
+      right: 0;
+      position: absolute;
+      max-width: 208.04px;
+      transform: translateY(-50%);
+    }
+  }
+}
