@@ -94,8 +94,8 @@ export class UsersComponent {
         {
           type: EvalType.BOOLEAN,
           value: ['status'],
-          true: 'Active',
-          false: 'Inactive',
+          true: 'ACTIVE',
+          false: 'INACTIVE',
         },
       ],
 

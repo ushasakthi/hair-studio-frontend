@@ -31,11 +31,11 @@
               {{ service?.serviceId?.serviceName }}
             </span>
             <span class="d-block badge badge-green" *ngIf="service?.status">
-              Active
+              ACTIVE
             </span>
 
             <span class="d-block badge badge-danger" *ngIf="!service?.status">
-              Disable
+              DISABLE
             </span>
           </div>
         </div>
@@ -49,7 +49,7 @@
           </button>
 
           <button
-            class="btn btn-sm btn-green mx-1"
+            class="btn btn-sm btn-green text-white mx-1"
             *ngIf="!service?.status"
             (click)="handleAction(service?._id, 'Manage')"
           >

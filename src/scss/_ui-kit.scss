@@ -228,8 +228,8 @@ h6,
       }
       .add-btn {
         padding: 6px 13px;
-        color: var(--primaryColor);
-        background-color: transparent;
+        background-color: var(--primaryColor);
+        color: white;
         border: 1px solid var(--primaryColor);
 
         span {
@@ -906,7 +906,8 @@ h6,
       thead {
         tr {
           th {
-            background-color: #ecf0ff;
+            background-color: #5b0d7f;
+            color: white;
 
             .form-check {
               margin-top: -2px;
@@ -2763,7 +2764,7 @@ textarea {
   --bs-btn-border-color: var(--infoColor);
   --bs-btn-disabled-bg: var(--infoColor);
   --bs-btn-disabled-border-color: var(--infoColor);
-  --bs-btn-hover-bg: var(--primaryColor);
+  --bs-btn-hover-bg: var(--info-light);
 }
 .btn-light {
   --bs-btn-bg: var(--lightColor);
@@ -4257,8 +4258,8 @@ textarea {
 
 .add-btn {
   padding: 6px 13px;
-  color: var(--primaryColor);
-  background-color: transparent;
+  background-color: var(--primaryColor);
+  color: white;
   border: 1px solid var(--primaryColor);
 
   span {
@@ -4278,4 +4279,8 @@ textarea {
     border-color: var(--primaryColor);
     background-color: var(--primaryColor);
   }
+}
+
+.add-btn:hover {
+  background-color: var(--secondaryColor);
 }

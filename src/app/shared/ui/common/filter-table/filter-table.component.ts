@@ -84,8 +84,8 @@ export class FilterTableComponent {
         return {
           style: 'BOOLEAN',
           class: fetchedValue
-            ? 'bg-success custom-font text-white px-2 rounded-5'
-            : 'bg-danger custom-font text-white px-2 rounded-5',
+            ? 'bg-success custom-font text-white px-2 py-1 rounded-5'
+            : 'bg-danger custom-font text-white px-2 py-1 rounded-5',
         };
 
       case EvalType.STATUS:

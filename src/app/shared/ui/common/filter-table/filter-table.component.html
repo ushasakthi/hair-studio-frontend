@@ -8,7 +8,7 @@
             <tr>
               <th scope="col" class="fw-medium">#</th>
               <th
-                class="custom-colour2 column-width"
+                class="column-width"
                 *ngFor="let tHead of tableOptions?.tableItems.tHeads"
               >
                 {{ tHead.name }}
@@ -97,7 +97,7 @@
                       tableOptions?.tableItems?.actions?.options?.detail
                         ?.permission
                     "
-                    class="btn btn-sm btn-info mx-1"
+                    class="btn btn-sm btn-info text-white border-white btn-info mx-1"
                     (click)="tableAction('detail', tDes.id)"
                   >
                     <i class="far fa-eye"></i>
@@ -110,7 +110,7 @@
                         ?.permission
                     "
                     *ngIf="tableOptions.tableItems.actions.options.edit.status"
-                    class="btn btn-sm btn-warning mx-1"
+                    class="btn btn-sm btn-warning text-white mx-1"
                     (click)="tableAction('edit', tDes.id)"
                   >
                     <i class="fas fa-pen"></i>
@@ -125,7 +125,7 @@
                     *ngIf="
                       tableOptions?.tableItems?.actions?.options?.delete?.status
                     "
-                    class="btn btn-sm btn-danger mx-1"
+                    class="btn btn-sm btn-danger text-white mx-1"
                     (click)="tableAction('delete', tDes.id)"
                   >
                     <i class="bx bx-trash-alt"></i>
@@ -155,7 +155,7 @@
                       tableOptions?.tableItems?.actions?.options?.disable
                         ?.status && tDes.status == false
                     "
-                    class="btn btn-sm btn-green mx-1"
+                    class="btn btn-sm btn-green text-white mx-1"
                     (click)="tableAction('disable', tDes.id)"
                   >
                     <i class="fas fa-check align-middle"></i>
