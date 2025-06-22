@@ -1,0 +1,21 @@
+.popup-title {
+  height: 34px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: #7674d1;
+}
+
+.popup-title h6 {
+  font-weight: 400;
+  color: rgb(255, 255, 255);
+}
+
+.popup-title button {
+  border-style: none;
+  color: rgb(255, 255, 255);
+  background-color: #7674d1;
+}

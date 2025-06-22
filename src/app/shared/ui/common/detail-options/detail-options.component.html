@@ -1,0 +1,35 @@
+<div class="d-flex align-items-center justify-content-between">
+  <div class="d-flex">
+    <button
+      class="btn btn-info btn-sm"
+      (click)="setAction('Edit')"
+      [Access]="edit"
+    >
+      <i class="fas fa-pen"></i> &nbsp;Edit
+    </button>
+
+    <button
+      [ngClass]="
+        status ? 'btn btn-warning btn-sm ms-1' : 'btn btn-success btn-sm ms-1'
+      "
+      [Access]="manage"
+      (click)="setAction('Manage')"
+    >
+      <p *ngIf="!status" class="mb-0">
+        <i class="far fa-check-circle fs-6"></i>&nbsp; Enable
+      </p>
+      <p *ngIf="status" class="mb-0">
+        <i class="far fa-times-circle fs-6"></i>&nbsp; Disable
+      </p>
+    </button>
+
+    <button
+      *ngIf="deleteBtn"
+      [Access]="delete"
+      class="btn btn-danger btn-sm ms-1"
+      (click)="setAction('Delete')"
+    >
+      <i class="bx bx-trash-alt fs-6"></i> &nbsp;Delete
+    </button>
+  </div>
+</div>

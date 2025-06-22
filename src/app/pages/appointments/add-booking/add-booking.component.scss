@@ -1,0 +1,231 @@
+::ng-deep {
+  .full-calendar-card {
+    .card-content {
+      .fc {
+        --fc-small-font-size: 13px;
+        --fc-border-color: var(--borderColor);
+        --fc-event-bg-color: var(--primaryColor);
+        --fc-event-border-color: var(--primaryColor);
+
+        .fc-header-toolbar {
+          margin-bottom: 25px;
+
+          .fc-toolbar-title {
+            font-size: 18px;
+          }
+          .fc-button-group {
+            .fc-button {
+              padding: 0;
+              width: 35px;
+              height: 35px;
+              box-shadow: unset;
+              border-radius: 3px;
+              display: inline-block;
+              color: var(--blackColor);
+              background-color: transparent;
+              transition: var(--transition);
+              border: 1px solid var(--borderColor);
+              margin: {
+                left: 5px;
+                right: 5px;
+              }
+              .fc-icon {
+                position: relative;
+                top: -1px;
+              }
+              &:hover {
+                border-color: #f2f2f2;
+                color: var(--primaryColor);
+                background-color: #f2f2f2;
+              }
+              &:first-child {
+                margin-left: 0;
+              }
+              &:last-child {
+                margin-right: 0;
+              }
+            }
+          }
+          .fc-today-button {
+            transition: var(--transition);
+            background-color: transparent;
+            text-transform: capitalize;
+            color: var(--primaryColor);
+            border-color: transparent;
+            margin-right: 10px;
+            box-shadow: unset;
+            height: auto;
+            padding: 0;
+
+            &:hover {
+              color: var(--primaryColor);
+            }
+            &:disabled {
+              color: var(--bodyColor);
+              opacity: 0.5;
+            }
+          }
+        }
+        .fc-scrollgrid-section-header {
+          .fc-col-header-cell-cushion {
+            padding: 13px 15px;
+            color: var(--blackColor);
+          }
+          .fc-col-header-cell {
+            background-color: #ecf0ff;
+            font-weight: 500;
+            border: 0;
+          }
+        }
+        .fc-daygrid-body {
+          .fc-daygrid-day-number {
+            padding: 15px 15px 0;
+            color: var(--blackColor);
+          }
+          .fc-h-event {
+            padding: 10px;
+            margin: 12px 0 0;
+            border-radius: 0;
+
+            .fc-event-title {
+              white-space: break-spaces;
+              line-height: 1.3;
+              padding: 0;
+            }
+          }
+          .fc-daygrid-more-link {
+            background-color: var(--primaryColor);
+            transition: var(--transition);
+            color: var(--whiteColor);
+            padding: 4px 10px;
+            border-radius: 0;
+            margin-top: 5px;
+
+            &:hover {
+              color: var(--whiteColor);
+              background-color: var(--primaryColor);
+            }
+          }
+          .fc-daygrid-day-bottom {
+            margin: {
+              left: 0;
+              right: 0;
+            }
+          }
+          tr {
+            &:nth-child(2) {
+              --fc-event-bg-color: var(--infoColor);
+              --fc-event-border-color: var(--infoColor);
+            }
+            &:nth-child(3) {
+              --fc-event-bg-color: var(--warningColor);
+              --fc-event-border-color: var(--warningColor);
+            }
+            &:nth-child(4) {
+              --fc-event-bg-color: var(--successColor);
+              --fc-event-border-color: var(--successColor);
+            }
+            &:nth-child(5) {
+              --fc-event-bg-color: var(--dangerColor);
+              --fc-event-border-color: var(--dangerColor);
+            }
+            &:nth-child(6) {
+              --fc-event-bg-color: var(--secondaryColor);
+              --fc-event-border-color: var(--secondaryColor);
+            }
+            &:last-child {
+              th,
+              td {
+                border-bottom: 0;
+              }
+            }
+          }
+        }
+        .fc-popover {
+          border: 0;
+          color: var(--blackColor);
+          background-color: var(--whiteColor);
+          box-shadow: 0px 4px 34px rgba(101, 96, 240, 0.1);
+
+          .fc-popover-header {
+            padding: 8px 10px;
+            background-color: #ecf0ff;
+          }
+          .fc-event-title {
+            padding: 4px 8px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.edit-link {
+  cursor: pointer;
+  color: #00ff;
+}
+.date-test {
+  width: 100%;
+  background: #f4f4f4;
+}
+
+.date-test .row-test {
+  display: inline-block;
+  text-align: left;
+  padding: 8px 0 8px 20px;
+  background: transparent;
+  width: auto;
+  color: #296fb2;
+  font-size: 20px;
+}
+
+.row-test2 {
+  display: inline-block;
+  text-align: left;
+  padding: 8px 0 8px 20px;
+  background: transparent;
+  width: auto;
+  font-size: 20px;
+}
+.time-test-sample {
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.time_btn {
+  margin: 10px;
+  padding: 5px 10px;
+  border: none;
+  width: auto;
+  padding: 3px 6px;
+  line-height: 22px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 14px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  border-radius: 12px;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.card-body_slots {
+  max-height: 600px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.no-slots {
+  font-size: 18px;
+  margin-left: 20px;
+  margin-top: 8px;
+}

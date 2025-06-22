@@ -1,0 +1,4 @@
+export interface LoginResModel {
+  jwtToken: string;
+  userData: string;
+}

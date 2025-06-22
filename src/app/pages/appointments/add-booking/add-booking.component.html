@@ -1,0 +1,88 @@
+<div *ngIf="isLoading">
+  <app-loader></app-loader>
+</div>
+
+<app-page-title [content]="headerItems"></app-page-title>
+
+<div class="row">
+  <div class="col-xl-12">
+    <div
+      class="full-calendar-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
+    >
+      <div class="card-content">
+        <full-calendar [options]="calendarOptions"></full-calendar>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--TODO: service user form modal ---------->
+<ng-template #bookingModal>
+  <div class="p-2">
+    <form [formGroup]="bookingForm">
+      <div class="row">
+        <div class="col-md-12">
+          <app-dropdown
+            [control]="bookingForm.controls.customerId"
+            dropdownId="customerId"
+            label="Customer"
+            placeHolder="Select customer"
+            emptyError="Please select"
+            [options]="activeCustomers"
+            [isSubmit]="isSubmitting"
+            [mandatory]="true"
+          />
+        </div>
+
+        <div class="col-md-12">
+          <app-dropdown
+            [control]="bookingForm.controls.serviceId"
+            dropdownId="serviceId"
+            label="Service"
+            placeHolder="Select service"
+            emptyError="Please select"
+            [options]="activeServices"
+            [isSubmit]="isSubmitting"
+            [mandatory]="true"
+            (onChange)="serviceOnChange($event)"
+          />
+        </div>
+
+        <div class="col-md-12">
+          <app-dropdown
+            [control]="bookingForm.controls.staffId"
+            dropdownId="staffId"
+            label="Staff"
+            placeHolder="Select staff"
+            emptyError="Please select"
+            [options]="staffs"
+            [isSubmit]="isSubmitting"
+            [mandatory]="true"
+            [readonly]="!bookingForm.controls?.serviceId?.value"
+            (onChange)="staffOnChange($event)"
+          />
+        </div>
+
+        <div class="col-md-12" *ngIf="slots.length > 0">
+          <h5 class="card-title">Booking Availability</h5>
+          <div class="card-body_slots">
+            <div class="time-test-sample">
+              <div class="row-fluid">
+                <button
+                  *ngFor="let ev of slots"
+                  class="time_btn"
+                  [ngClass]="'fce-event bg-primary'"
+                  [disabled]="ev?.disabled"
+                >
+                  {{ ev?.name }}
+                </button>
+              </div>
+            </div>
+
+            <hr />
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>

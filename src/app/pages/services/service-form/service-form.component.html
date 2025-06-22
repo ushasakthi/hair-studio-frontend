@@ -1,0 +1,52 @@
+<app-loader [loading]="isLoading"></app-loader>
+
+<app-popup-title
+  [title]="mode + ' Service'"
+  (close)="closeModal()"
+></app-popup-title>
+
+<div class="service-form px-3 py-3">
+  <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-12 mt-2">
+        <app-input-field
+          [control]="serviceDetails.serviceName"
+          inputId="serviceName"
+          type="text"
+          label="Service Name"
+          placeHolder="Service Name"
+          emptyError="Service Name cannot be empty"
+          validationError="Please enter a valid name"
+          [isSubmit]="isSubmitting"
+          [mandatory]="true"
+        />
+      </div>
+
+      <div class="col-md-12 mt-2">
+        <app-input-field
+          [control]="serviceDetails.servicePrice"
+          inputId="servicePrice"
+          type="number"
+          label="Price"
+          placeHolder="Price"
+          emptyError="Price cannot be empty"
+          validationError="Please enter a valid amount"
+          [isSubmit]="isSubmitting"
+          [mandatory]="true"
+          appNumberOnly
+        />
+      </div>
+    </div>
+
+    <div class="mt-4 text-end">
+      <app-submit-button
+        [isSaving]="isSubmitting"
+        saveType="submit"
+        [reset]="!edit"
+        (resetData)="resetFields()"
+        loaderText="Saving..."
+      >
+      </app-submit-button>
+    </div>
+  </form>
+</div>
