@@ -7,7 +7,7 @@
   --borderColor: #eceef2;
   --transition: 0.5s;
   --fontSize: 14px;
-  --primaryColor: #5b0d7f;
+  --primaryColor: #7266ba;
   --secondaryColor: #b43cd7;
   --successColor: #27c24c;
   --dangerColor: #f05050;
@@ -47,7 +47,7 @@
     background-color: var(--secondaryColor) !important;
   }
 
-  .p-button{
+  .p-button {
     color: #5b0d7f !important;
   }
 }
@@ -403,4 +403,5 @@ button {
   white-space: nowrap;
   vertical-align: baseline;
   border-radius: 0.25rem;
+  color: var(--whiteColor);
 }

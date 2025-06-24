@@ -45,8 +45,32 @@ export const MENU: MenuItem[] = [
     permission: [UserAccess.ADMIN],
   },
 
-  {
+    {
     id: 60,
+    label: 'Invoices',
+    icon: 'fas fa-copy',
+    link: `/`,
+    permission: [UserAccess.ADMIN],
+  },
+
+    {
+    id: 70,
+    label: 'Payments',
+    icon: 'fas fa-receipt',
+    link: `/`,
+    permission: [UserAccess.ADMIN],
+  },
+
+    {
+    id: 80,
+    label: 'Reports',
+    icon: 'fas fa-chart-line',
+    link: `/`,
+    permission: [UserAccess.ADMIN],
+  },
+
+  {
+    id: 90,
     label: 'User Management',
     icon: 'fas fa-user',
     link: `/user-management/users/${UserType.ADMIN}`,

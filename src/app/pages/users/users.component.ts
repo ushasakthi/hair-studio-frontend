@@ -94,8 +94,8 @@ export class UsersComponent {
         {
           type: EvalType.BOOLEAN,
           value: ['status'],
-          true: 'ACTIVE',
-          false: 'INACTIVE',
+          true: 'Active',
+          false: 'Disabled',
         },
       ],
 
@@ -156,11 +156,11 @@ export class UsersComponent {
     this.headerItems = {
       title:
         this.userType == UserType.ADMIN
-          ? 'System User'
+          ? 'System User Management'
           : this.userType == UserType.HAIR_DRESSER
-          ? 'Staff'
+          ? 'Staff Management'
           : this.userType == UserType.CUSTOMER
-          ? 'Customer'
+          ? 'Customer Management'
           : '',
       button: {
         show: true,

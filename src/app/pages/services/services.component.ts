@@ -103,8 +103,8 @@ export class ServicesComponent {
         {
           type: EvalType.BOOLEAN,
           value: ['status'],
-          true: 'ACTIVE',
-          false: 'INACTIVE',
+          true: 'Active',
+          false: 'Disabled',
         },
       ],
 
