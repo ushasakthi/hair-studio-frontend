@@ -1,0 +1,88 @@
+<!-- Today's Appointments -->
+<div
+  class="appointments-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
+>
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div class="card-title">
+      <h5 class="mb-0">Today's Appointments</h5>
+    </div>
+  </div>
+  <div class="card-content">
+    <div class="appointments-list position-relative">
+      <div
+        class="appointment-item position-relative z-1 border-radius"
+        *ngFor="let list of appointmentLists; let i = index"
+      >
+        <div class="d-md-flex align-items-center justify-content-between">
+          <div>
+            <div class="info d-flex align-items-center">
+              <span class="d-block text-black fw-semibold">
+                {{ list?.slotFromTime }}
+              </span>
+            </div>
+            <p>{{ list?.serviceName }} With {{ list?.staffName }}</p>
+            <div class="user d-flex align-items-center">
+              <span class="d-block text-black fw-semibold">
+                {{ list?.clientName }}
+              </span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Details -->
+<div class="add-new-popup">
+  <div class="popup-dialog">
+    <div class="card w-100 border-radius d-block bg-white border-0 shadow-none">
+      <div
+        class="card-header d-flex align-items-center justify-content-between"
+      >
+        <div class="card-title">
+          <h5 class="mb-0">Schedule Details</h5>
+        </div>
+        <div class="card-subtitle">
+          <button class="p-0 border-0 lh-1 bg-transparent transition">
+            <i class="ri-close-fill"></i>
+          </button>
+        </div>
+      </div>
+      <div class="card-content">
+        <ul class="p-0 m-0 list-unstyled">
+          <li class="fw-medium text-black">
+            <span class="d-block fw-normal text-body"> Date </span>
+            07 Nov, 2025
+          </li>
+          <li class="time text-black">
+            <span class="d-block fw-normal text-body"> Time </span>
+            10:00
+          </li>
+          <li class="fw-medium text-black">
+            <span class="d-block fw-normal text-body">
+              Schedule Description
+            </span>
+            Appointment with Patient
+          </li>
+          <li class="fw-medium text-black">
+            <span class="d-block fw-normal text-body"> Patient Name </span>
+            <div class="patient-name d-flex align-items-center">
+              <img
+                src="images/patient.jpg"
+                alt="patient-image"
+                class="rounded-circle"
+              />
+              <span> Jessy Pinkman </span>
+            </div>
+          </li>
+          <li>
+            <span class="d-block fw-normal"> Schedule Status </span>
+            <span class="badge finished fw-normal"> Completed </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

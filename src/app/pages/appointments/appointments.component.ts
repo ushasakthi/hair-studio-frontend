@@ -19,6 +19,7 @@ import {
 } from '../../core/models/shared/page-title.model';
 import { UserAccess } from '../../core/enums/app-enums/user.enum';
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
+import { TodaysAppointmentComponent } from './todays-appointment/todays-appointment.component';
 
 @Component({
   selector: 'app-appointments',
@@ -28,6 +29,7 @@ import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title
     ReactiveFormsModule,
     RouterLink,
     PageTitleComponent,
+    TodaysAppointmentComponent
   ],
   providers: [BsModalService],
 

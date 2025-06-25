@@ -18,7 +18,7 @@
 
 <!--TODO: service user form modal ---------->
 <ng-template #bookingModal>
-  <div class="p-2">
+  <div class="p-1">
     <form [formGroup]="bookingForm">
       <div class="row">
         <div class="col-md-12">
@@ -73,10 +73,14 @@
                   class="time_btn"
                   [ngClass]="'fce-event bg-primary'"
                   [disabled]="ev?.disabled"
+                  (click)="selectSlot(ev)"
                 >
                   {{ ev?.name }}
                 </button>
               </div>
+              <p class="p-2" *ngIf="bookingForm.controls?.slotId?.value">
+                <b>Selected slot : {{ findSlot() }}</b>
+              </p>
             </div>
 
             <hr />

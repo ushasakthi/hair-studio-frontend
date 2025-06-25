@@ -172,6 +172,14 @@ export class AddBookingComponent {
     }
   }
 
+  selectSlot(slot: any) {
+    if (slot) {
+      this.bookingForm.patchValue({ slotId: slot?._id });
+    } else {
+      this.bookingForm.patchValue({ slotId: null });
+    }
+  }
+
   //!--> Create booking popup..........................................................|
   open_CreateBooking(selectedDate: any) {
     this.bookingForm.reset();
@@ -219,5 +227,18 @@ export class AddBookingComponent {
 
       this.isSubmitting = false;
     });
+  }
+
+  findSlot() {
+    if (this.bookingForm.controls?.slotId != null) {
+      const selectedSlot = this.slots.find(
+        (item) => item._id === this.bookingForm.controls?.slotId.value
+      );
+      if (selectedSlot) {
+        return selectedSlot.name;
+      }
+    }
+
+    return '';
   }
 }

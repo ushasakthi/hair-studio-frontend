@@ -1,0 +1,135 @@
+// Today's Appointments
+.appointments-card {
+    .card-content {
+        .appointments-list {
+            padding-left: 40px;
+
+            .appointment-item {
+                padding: 20px;
+                margin-top: 20px;
+                background-color: #DAEBFF;
+                
+                .icon {
+                    top: 50%;
+                    left: -40px;
+                    position: absolute;
+                    transform: translateY(-50%);
+                }
+                .info {
+                    gap: 12px;
+                    margin-bottom: 7px;
+
+                    .notification-btn {
+                        width: 28px;
+                        height: 28px;
+                    }
+                    .trezo-badge {
+                        border-radius: 30px;
+                        padding: 0 10px;
+                    }
+                }
+                p {
+                    margin-bottom: 10px;
+                }
+                .user {
+                    gap: 8px;
+
+                    img {
+                        width: 30px;
+                        border: 1px solid var(--whiteColor);
+                    }
+                    span {
+                        font-size: 13px;
+                    }
+                }
+                .btn {
+                    padding: 5.5px 16px;
+                    font-weight: 500;
+
+                    &.btn-primary  {
+                        background-color: var(--whiteColor)  !important;
+                        border-color: var(--whiteColor)  !important;
+                        color: var(--primaryColor)  !important;
+
+                        &:hover {
+                            color: var(--whiteColor)  !important;
+                            border-color: var(--primaryColor)  !important;
+                            background-color: var(--primaryColor)  !important;
+                        }
+                    }
+                }
+                &:nth-child(2) {
+                    background-color: #C8FFE1;
+
+                    .btn {
+                        &.btn-primary {
+                            color: var(--successColor)  !important;
+    
+                            &:hover {
+                                color: var(--whiteColor)  !important;
+                                border-color: var(--successColor)  !important;
+                                background-color: var(--successColor)  !important;
+                            }
+                        }
+                    }
+                }
+                
+            }
+            &::before {
+                top: 0;
+                bottom: 0;
+                left: 12px;
+                width: 1px;
+                content: '';
+                position: absolute;
+                background: var(--borderColor);
+            }
+        }
+    }
+  
+}
+
+// Add New Popup
+.add-new-popup {
+    .popup-dialog {
+        .trezo-card {
+            .trezo-card-content {
+                ul {
+                    li {
+                        font-size: 16px;
+                        margin-bottom: 25px;
+
+                        span {
+                            font-size: var(--fontSize);
+                            margin-bottom: 4px;
+                        }
+                        &.time {
+                            font: {
+                                size: 28px;
+                                weight: 900;
+                            };
+                        }
+                        .patient-name {
+                            gap: 8px;
+
+                            img {
+                                width: 24px;
+                            }
+                            span {
+                                font-size: 16px;
+                            }
+                        }
+                        .trezo-badge {
+                            border-radius: 30px;
+                            padding: 1px 10px;
+                            font-size: 12px;
+                        }
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
