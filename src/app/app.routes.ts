@@ -14,6 +14,7 @@ import { UserAccess } from './core/enums/app-enums/user.enum';
 import { ServicesComponent } from './pages/services/services.component';
 import { AppointmentsComponent } from './pages/appointments/appointments.component';
 import { AddBookingComponent } from './pages/appointments/add-booking/add-booking.component';
+import { UserRolesComponent } from './pages/user-roles/user-roles.component';
 
 export const routes: Routes = [
   {
@@ -40,6 +41,16 @@ export const routes: Routes = [
             UserAccess.HAIR_DRESSER,
             UserAccess.CUSTOMER,
           ],
+        },
+      },
+
+      //User Role
+      {
+        path: 'user-management/roles',
+        component: UserRolesComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
         },
       },
 
