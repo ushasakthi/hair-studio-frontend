@@ -1,22 +1,8 @@
 <div class="sidebar-area bg-white transition">
   <div class="logo bg-white">
     <a routerLink="/home" class="d-flex align-items-center position-relative">
-      <!-- <img
-        src="assets/images/logo-icon.svg"
-        class="transition position-relative"
-        alt="logo-icon"
-      /> -->
       <span class="fw-bold text-black position-relative"> Angel Studio </span>
     </a>
-  </div>
-  <div
-    (click)="toggle()"
-    class="burger-menu transition"
-    [ngClass]="{ active: isSidebarToggled }"
-  >
-    <span class="top-bar transition d-block bg-black"></span>
-    <span class="middle-bar transition d-block bg-black"></span>
-    <span class="bottom-bar transition d-block bg-black"></span>
   </div>
 
   <ng-scrollbar visibility="hover">
@@ -25,18 +11,43 @@
         <div class="accordion">
           <div
             class="accordion-item border-radius border-0"
-            *ngFor="let item of menuItems"
+            *ngFor="let item of menuItems; let i = index"
           >
-            <a
+            <button
+              type="button"
               *ngIf="showModelTab(item.id)"
               routerLink="{{ item.link }}"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"
               class="accordion-button text-start shadow-none fw-medium border-0 transition border-radius"
+              (click)="toggleSection(i)"
+              [ngClass]="{ open: isSectionOpen(i) }"
             >
               <i class="{{ item.icon }} fs-5" *ngIf="item.icon"></i>
               <span class="title lh-1"> {{ item.label }} </span>
-            </a>
+            </button>
+            <div
+              class="accordion-collapse"
+              [ngClass]="{ open: isSectionOpen(i) }"
+            >
+              <div class="accordion-body">
+                <ul class="sidebar-sub-menu p-0 list-unstyled mb-0">
+                  <li
+                    class="sidemenu-item"
+                    *ngFor="let subItem of item?.subItems"
+                  >
+                    <a
+                      routerLink="{{ subItem?.link }}"
+                      routerLinkActive="active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      class="sidemenu-link border-radius d-block position-relative transition fw-medium"
+                    >
+                      {{ subItem?.label }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>

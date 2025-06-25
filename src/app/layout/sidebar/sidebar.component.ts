@@ -6,7 +6,6 @@ import { BehaviorSubject } from 'rxjs';
 import { MENU } from './menu';
 import { MenuItem } from './menu.model';
 import { PermissionCheckService } from '../../core/services/shared/permission-check.service';
-import { ToggleService } from '../../core/services/shared/toggle.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -24,21 +23,7 @@ import { ToggleService } from '../../core/services/shared/toggle.service';
 export class SidebarComponent {
   menuItems: any[] = [];
 
-  // isSidebarToggled
-  isSidebarToggled = false;
-
-  // isToggled
-  isToggled = true;
-
-  constructor(
-    private permissionCheckService: PermissionCheckService,
-    private toggleService: ToggleService
-  ) {
-    this.toggleService.isSidebarToggled$.subscribe((isSidebarToggled) => {
-      this.isSidebarToggled = isSidebarToggled;
-      console.log(this.isSidebarToggled);
-    });
-  }
+  constructor(private permissionCheckService: PermissionCheckService) {}
 
   ngOnInit() {
     this.initialize();
@@ -51,14 +36,7 @@ export class SidebarComponent {
     this.menuItems = MENU;
   }
 
-  // Burger Menu Toggle
-  toggle() {
-    this.toggleService.toggle();
-  }
-
-  // Accordion
   openSectionIndex: number = -1;
-
   toggleSection(index: number): void {
     if (this.openSectionIndex === index) {
       this.openSectionIndex = -1;
