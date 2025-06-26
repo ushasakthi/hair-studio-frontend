@@ -1,0 +1,31 @@
+<div class="card shadow-sm border-light widget-card">
+  <div class="card-body">
+    <div
+      class="d-flex justify-content-between align-items-center mb-3 flex-wrap"
+    >
+      <h5 class="card-title mb-2 mb-md-0">{{ title }}</h5>
+    </div>
+
+    <div *ngIf="!chartLoading">
+      <apx-chart
+        class="apex-charts"
+        [ngClass]="customClass"
+        dir="ltr"
+        [series]="chartData?.series"
+        [chart]="chartData?.chart"
+        [legend]="chartData?.legend"
+        [plotOptions]="chartData?.plotOptions"
+        [dataLabels]="chartData?.dataLabels"
+        [xaxis]="chartData?.xaxis"
+        [yaxis]="chartData?.yaxis"
+        [colors]="chartData?.colors"
+        [grid]="chartData?.grid"
+        [tooltip]="chartData.tooltip"
+        [fill]="chartData?.fill"
+      ></apx-chart>
+    </div>
+    <h4 *ngIf="chartLoading" class="text-center">
+      <span class="loader"></span>
+    </h4>
+  </div>
+</div>
