@@ -56,48 +56,11 @@ export class UsersComponent {
 
     // For table.......
     tableItems: {
-      tHeads: [
-        {
-          name: 'User Name',
-          filter: false,
-        },
-        {
-          name: 'Role',
-          filter: false,
-        },
-        {
-          name: 'Created Date',
-          filter: false,
-        },
-        {
-          name: 'Status',
-          filter: false,
-        },
-      ],
+      tHeads: [],
 
       tDescriptions: null,
 
-      tContents: [
-        {
-          type: EvalType.TEXT,
-          value: ['name'],
-        },
-        {
-          type: EvalType.TEXT,
-          value: ['userType'],
-        },
-        {
-          type: EvalType.DATE,
-          value: ['createdAt'],
-        },
-
-        {
-          type: EvalType.BOOLEAN,
-          value: ['status'],
-          true: 'Active',
-          false: 'Disabled',
-        },
-      ],
+      tContents: [],
 
       actions: {
         show: true,
@@ -197,14 +160,62 @@ export class UsersComponent {
       ],
     };
 
-    this.filterTable.tableItems.tHeads[0].name =
-      this.userType == UserType.ADMIN
-        ? 'User Name'
-        : this.userType == UserType.HAIR_DRESSER
-        ? 'Staff Name'
-        : this.userType == UserType.CUSTOMER
-        ? 'Customer Name'
-        : '';
+    // Update table headers based on user type
+    this.filterTable.tableItems.tHeads = [
+      {
+        name:
+          this.userType == UserType.ADMIN
+            ? 'User Name'
+            : this.userType == UserType.HAIR_DRESSER
+            ? 'Staff Name'
+            : this.userType == UserType.CUSTOMER
+            ? 'Customer Name'
+            : '',
+        filter: false,
+      },
+      ...(this.userType === UserType.ADMIN
+        ? [
+            {
+              name: 'Role',
+              filter: false,
+            },
+          ]
+        : []),
+      {
+        name: 'Created Date',
+        filter: false,
+      },
+      {
+        name: 'Status',
+        filter: false,
+      },
+    ];
+
+    // Update table contents based on user type
+    this.filterTable.tableItems.tContents = [
+      {
+        type: EvalType.TEXT,
+        value: ['name'],
+      },
+      ...(this.userType === UserType.ADMIN
+        ? [
+            {
+              type: EvalType.TEXT,
+              value: ['roleId', 'roleName'],
+            },
+          ]
+        : []),
+      {
+        type: EvalType.DATE,
+        value: ['createdAt'],
+      },
+      {
+        type: EvalType.BOOLEAN,
+        value: ['status'],
+        true: 'Active',
+        false: 'Disabled',
+      },
+    ];
   }
   //!--> Get users list........................................................................|
   getUsers(userType: string | null) {
