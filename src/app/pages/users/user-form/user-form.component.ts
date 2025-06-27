@@ -53,14 +53,20 @@ export class UserFormComponent {
   @Output() closePopupAndReload = new EventEmitter<any>();
 
   public isSubmitting: boolean = false;
+  public submitted: boolean = false;
+
   isLoading: boolean = false;
   edit: boolean = false;
   popUpTitle: string = '';
+
+  // Expose UserType enum to template
+  public UserTypeEnum = UserType;
 
   currentDate = moment().startOf('day').format('YYYY-MM-DD');
 
   verificationTypes: DropDownModel[] = verificationOptions;
   genderOptions: DropDownModel[] = genderOptions;
+  userRoles: DropDownModel[] = [];
 
   userForm: FormGroup = new FormGroup({
     name: new FormControl('', [
@@ -84,6 +90,7 @@ export class UserFormComponent {
     ]),
     gender: new FormControl(null),
     status: new FormControl(true),
+    roleId: new FormControl(null),
   });
 
   constructor(
@@ -94,6 +101,8 @@ export class UserFormComponent {
 
   //!-->
   ngOnInit() {
+    this.getUserRoles();
+
     if (this.mode === Behavior.EDIT_MODE) {
       this.patchValues();
       this.edit = true;
@@ -109,7 +118,31 @@ export class UserFormComponent {
         : '';
 
     this.userForm.patchValue({ userType: this.userType });
+
+    // Conditionally require roleId if in CREATE_MODE and userType is ADMIN
+    if (
+      this.mode === Behavior.CREATE_MODE &&
+      this.userType === UserType.ADMIN
+    ) {
+      this.userForm.controls['roleId'].setValidators([Validators.required]);
+      this.userForm.controls['roleId'].updateValueAndValidity();
+    } else {
+      this.userForm.controls['roleId'].clearValidators();
+      this.userForm.controls['roleId'].updateValueAndValidity();
+    }
   }
+
+  getUserRoles() {
+    this.userService.getUserRolesForDropdown().subscribe({
+      next: (res) => {
+        this.userRoles = res;
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
+  }
+
   //! Getter methods to access form controls easily from the template
   get userDetails() {
     return this.userForm.controls;
@@ -145,12 +178,13 @@ export class UserFormComponent {
   //!--> Submit form data.........................................................|
   onSubmit() {
     this.isSubmitting = true;
-
     // Show error when form is invalid
     if (this.userForm.invalid) {
       this.toastr.error('Please fill the details correctly.');
       return;
     }
+
+    this.submitted = true;
 
     if (this.mode === Behavior.CREATE_MODE) {
       const formValue: CreateUserModel = {
@@ -160,11 +194,14 @@ export class UserFormComponent {
       this.userService.createNewUser(formValue).subscribe({
         next: (data: sMsg) => {
           this.isSubmitting = false;
+          this.submitted = false;
+
           this.successMessage.show(data.message);
           this.closeModelAndReload();
         },
         error: (err) => {
           this.isSubmitting = false;
+          this.submitted = false;
         },
       });
     } else if (this.mode === Behavior.EDIT_MODE) {
@@ -175,11 +212,13 @@ export class UserFormComponent {
       this.userService.updateUser(this.data.id, formValue).subscribe({
         next: (data: sMsg) => {
           this.isSubmitting = false;
+          this.submitted = false;
           this.successMessage.show(data.message);
           this.closeModelAndReload();
         },
         error: (err) => {
           this.isSubmitting = false;
+          this.submitted = false;
         },
       });
     }
@@ -200,6 +239,7 @@ export class UserFormComponent {
       verificationNumber: '',
       gender: null,
       status: true,
+      roleId: null,
     });
   }
 }

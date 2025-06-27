@@ -12,7 +12,7 @@ export class UserService {
 
   // !--> Get all users .........................................................................................
   getAllUsersbyType(userType: string): Observable<any> {
-    return this.http.get(this.baseUrl + `/${userType}`);
+    return this.http.get(this.baseUrl + `/${userType}/all`);
   }
 
   //!--> Create new users.................................................................................|
@@ -38,5 +38,10 @@ export class UserService {
   //!--> Get users for dropdown .........................................................................|
   getAllUsersForDropdown(userType: string): Observable<any> {
     return this.http.get(this.baseUrl + `/${userType}/selection`);
+  }
+
+  //!--> Get users role for dropdown .........................................................................|
+  getUserRolesForDropdown(): Observable<any> {
+    return this.http.get(this.baseUrl + `/user-roles`);
   }
 }

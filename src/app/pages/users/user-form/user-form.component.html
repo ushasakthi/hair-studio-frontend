@@ -22,6 +22,22 @@
         />
       </div>
 
+      <div
+        class="col-md-6 mt-2"
+        *ngIf="!edit && userType == UserTypeEnum.ADMIN"
+      >
+        <app-dropdown
+          [control]="userDetails.roleId"
+          dropdownId="UserRole"
+          label="User Role"
+          placeHolder="Select user role"
+          emptyError="Please select"
+          [options]="userRoles"
+          [isSubmit]="isSubmitting"
+          [mandatory]="true"
+        />
+      </div>
+
       <div class="col-md-6 mt-2" *ngIf="!edit">
         <app-input-field
           [control]="userDetails.email"
@@ -152,7 +168,7 @@
 
     <div class="mt-4 text-end">
       <app-submit-button
-        [isSaving]="isSubmitting"
+        [isSaving]="submitted"
         saveType="submit"
         [reset]="!edit"
         (resetData)="resetFields()"

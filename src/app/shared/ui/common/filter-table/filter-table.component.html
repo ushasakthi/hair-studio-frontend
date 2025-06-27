@@ -84,8 +84,8 @@
               </td>
 
               <td
-                class="action-button-td"
-                *ngIf="tableOptions.tableItems.actions.show"
+                class="action-button-td text-center"
+                *ngIf="tableOptions.tableItems?.actions?.show"
               >
                 <div class="d-flex align-items-center">
                   <!-- ! -Detail view button- -->
@@ -109,7 +109,9 @@
                       tableOptions?.tableItems?.actions?.options?.edit
                         ?.permission
                     "
-                    *ngIf="tableOptions.tableItems.actions.options.edit.status"
+                    *ngIf="
+                      tableOptions.tableItems?.actions?.options?.edit?.status
+                    "
                     class="btn btn-sm btn-warning text-white mx-1"
                     (click)="tableAction('edit', tDes.id)"
                   >
