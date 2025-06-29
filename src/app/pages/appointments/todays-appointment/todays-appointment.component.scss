@@ -58,7 +58,7 @@
                         }
                     }
                 }
-                &:nth-child(2) {
+                &:nth-child(even) {
                     background-color: #C8FFE1;
 
                     .btn {
