@@ -1,0 +1,74 @@
+.chart {
+  margin: {
+    top: -20px;
+    left: -13px;
+    bottom: -20px !important;
+  }
+}
+
+// Print styles
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-section,
+  #print-section * {
+    visibility: visible !important;
+  }
+
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    background: #fff;
+    z-index: 9999;
+    padding: 0;
+    margin: 0;
+  }
+  .d-print-none {
+    display: none !important;
+  }
+
+  .card {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    margin-bottom: 20px !important;
+  }
+
+  .table {
+    font-size: 12px !important;
+  }
+
+  .badge {
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    background: transparent !important;
+  }
+
+  .badge.completed {
+    background: #ffffff !important;
+    color: #155724 !important;
+  }
+
+  .badge.cancelled {
+    background: #f8d7da !important;
+    color: #721c24 !important;
+  }
+
+  .badge.confirmed {
+    background: #d1ecf1 !important;
+    color: #0c5460 !important;
+  }
+
+  .badge.pending {
+    background: #fff3cd !important;
+    color: #856404 !important;
+  }
+
+  /* If using canvas, ensure it is not hidden */
+  canvas {
+    display: block !important;
+  }
+}
