@@ -67,17 +67,37 @@ export const MENU: MenuItem[] = [
     icon: 'fas fa-chart-line',
     link: `/`,
     permission: [UserAccess.ADMIN],
+    subItems: [
+      {
+        id: 81,
+        label: 'Booking Summary',
+        link: `/reports/booking-summary-report`,
+        permission: [UserAccess.ADMIN],
+      },
+      {
+        id: 82,
+        label: 'Payment Collection',
+        link: `/reports/payment-collection-report`,
+        permission: [UserAccess.ADMIN],
+      },
+    ],
   },
 
   {
     id: 90,
     label: 'User Management',
     icon: 'fas fa-user',
-    link: `/user-management/users/${UserType.ADMIN}`,
+    link: `/`,
     permission: [UserAccess.ADMIN],
     subItems: [
       {
         id: 91,
+        label: 'User Management',
+        link: `/user-management/users/${UserType.ADMIN}`,
+        permission: [UserAccess.ADMIN],
+      },
+      {
+        id: 92,
         label: 'User Roles',
         link: `/user-management/roles`,
         permission: [UserAccess.ADMIN],

@@ -350,6 +350,9 @@ h6,
               }
             }
           }
+          .badge {
+            padding: 3px 8px;
+          }
           &:first-child {
             border-left: 1px solid var(--borderColor);
           }
@@ -1588,4 +1591,78 @@ textarea {
 
 .add-btn:hover {
   background-color: var(--secondaryColor);
+}
+
+// Badge
+.badge {
+  background-color: #ecf0ff;
+  color: var(--primaryColor);
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 8px;
+
+  font: {
+    weight: 500;
+    size: 12px;
+  }
+
+  &.with-border {
+    padding: {
+      top: 0;
+      bottom: 0;
+    }
+
+    border: {
+      width: 1px;
+      style: solid;
+    }
+
+    &.border-radius {
+      border-radius: 30px !important;
+    }
+  }
+
+  &.pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: var(--warningColor);
+  }
+
+  &.rejected {
+    background-color: #ffe1dd;
+    color: var(--dangerColor);
+  }
+
+    &.confirmed {
+      background-color: #c5c0e8;
+      color: var(--primaryColor);
+    }
+
+  &.pInProgress,
+  &.cancelled {
+    background-color: #ffe8d4;
+    color: #ee3e08;
+  }
+
+  &.inProgress,
+  &.completed,
+  &.shipped,
+  &.pFinished {
+    background-color: #d8ffc8;
+    color: var(--successColor);
+  }
+
+  &.pPending {
+    background-color: #f3e8ff;
+    color: #7c24cc;
+  }
+
+  &.rescheduled {
+    color: #c52b09;
+    background-color: #ffe8d4;
+  }
+
+  &.sPending {
+    color: var(--secondaryColor);
+    background-color: #eef6ff;
+  }
 }

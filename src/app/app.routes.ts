@@ -15,6 +15,8 @@ import { ServicesComponent } from './pages/services/services.component';
 import { AppointmentsComponent } from './pages/appointments/appointments.component';
 import { AddBookingComponent } from './pages/appointments/add-booking/add-booking.component';
 import { UserRolesComponent } from './pages/user-roles/user-roles.component';
+import { BookingSummaryReportComponent } from './pages/reports/booking-summary-report/booking-summary-report.component';
+import { PaymentCollectionReportComponent } from './pages/reports/payment-collection-report/payment-collection-report.component';
 
 export const routes: Routes = [
   {
@@ -111,6 +113,25 @@ export const routes: Routes = [
       {
         path: 'booking-management/appointments/add',
         component: AddBookingComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      //Reports
+      {
+        path: 'reports/booking-summary-report',
+        component: BookingSummaryReportComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      {
+        path: 'reports/payment-collection-report',
+        component: PaymentCollectionReportComponent,
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],

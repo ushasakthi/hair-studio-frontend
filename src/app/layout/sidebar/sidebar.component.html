@@ -16,7 +16,9 @@
             <button
               type="button"
               *ngIf="showModelTab(item.id)"
-              routerLink="{{ item.link }}"
+              [routerLink]="
+                item.link !== '/' && item.link !== '' ? item.link : null
+              "
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"
               class="accordion-button text-start shadow-none fw-medium border-0 transition border-radius"

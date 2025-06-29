@@ -23,10 +23,7 @@
                         width: 28px;
                         height: 28px;
                     }
-                    .trezo-badge {
-                        border-radius: 30px;
-                        padding: 0 10px;
-                    }
+                   
                 }
                 p {
                     margin-bottom: 10px;
@@ -89,47 +86,4 @@
   
 }
 
-// Add New Popup
-.add-new-popup {
-    .popup-dialog {
-        .trezo-card {
-            .trezo-card-content {
-                ul {
-                    li {
-                        font-size: 16px;
-                        margin-bottom: 25px;
 
-                        span {
-                            font-size: var(--fontSize);
-                            margin-bottom: 4px;
-                        }
-                        &.time {
-                            font: {
-                                size: 28px;
-                                weight: 900;
-                            };
-                        }
-                        .patient-name {
-                            gap: 8px;
-
-                            img {
-                                width: 24px;
-                            }
-                            span {
-                                font-size: 16px;
-                            }
-                        }
-                        .trezo-badge {
-                            border-radius: 30px;
-                            padding: 1px 10px;
-                            font-size: 12px;
-                        }
-                        &:last-child {
-                            margin-bottom: 0;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
