@@ -48,4 +48,8 @@ export class BookingSummaryReportComponent {
   ngOnInit(): void {
     this.basicPieChartService.loadChart();
   }
+
+  printReport(): void {
+    window.print();
+  }
 }

@@ -6,21 +6,29 @@
   <div class="row">
     <app-page-title [content]="headerItems"></app-page-title>
 
-    <div class="col-lg-12">
+    <!-- Print Button -->
+    <div class="col-12 mb-3 d-print-none">
+      <button class="btn btn-primary" (click)="printReport()">
+        <i class="fas fa-print me-2"></i>Print Report
+      </button>
+    </div>
+
+    <div class="col-lg-12" id="print-section">
       <div
         class="card mb-25 border-radius d-block bg-white border-0 shadow-none"
       >
+        <div class="card-header">
+          <div class="card-title">
+            <h5 class="mb-0">Booking Summary Report</h5>
+          </div>
+        </div>
         <div class="card-content">
           <div class="chart">
             <div id="basic_pie_chart"></div>
           </div>
         </div>
-      </div>
 
-      <div
-        class="card mb-25 border-radius d-block bg-white border-0 shadow-none"
-      >
-        <div class="card-content">
+        <div class="card-content m-4">
           <div class="table-style-two">
             <div class="basic-table table-responsive">
               <table class="table mb-0">
