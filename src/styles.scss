@@ -1,12 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-  --fontFamily: "Inter", sans-serif;
+  --fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", SFMono-Regular,
+    Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --blackColor: #3a4252;
   --whiteColor: #ffffff;
   --bodyColor: #64748b;
   --borderColor: #eceef2;
   --transition: 0.5s;
-  --fontSize: 14px;
+  --fontSize: 15px;
   --primaryColor: #7266ba;
   --secondaryColor: #b43cd7;
   --successColor: #27c24c;
@@ -172,7 +175,7 @@ button {
   .navbar,
   .footer,
   .d-print-none {
-    display: none !important;
+    display: block !important;
   }
 
   body,

@@ -8,7 +8,7 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { LoginReqModel } from '../../core/models/authentication/login-req.model';
 import { LoginResModel } from '../../core/models/authentication/login-res.model';
@@ -16,7 +16,13 @@ import { AuthenticationService } from '../../core/services/authentication/authen
 import { CommonModule, NgClass } from '@angular/common';
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, NgClass, ReactiveFormsModule, FormsModule],
+  imports: [
+    CommonModule,
+    NgClass,
+    ReactiveFormsModule,
+    FormsModule,
+    RouterLink,
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })

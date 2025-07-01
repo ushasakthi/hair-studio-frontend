@@ -1007,36 +1007,42 @@ textarea {
 }
 
 .btn-primary {
+  color: #fff;
   --bs-btn-bg: var(--primaryColor);
   --bs-btn-border-color: var(--primaryColor);
   --bs-btn-disabled-bg: var(--primaryColor);
   --bs-btn-disabled-border-color: var(--primaryColor);
 }
 .btn-secondary {
+  color: #fff;
   --bs-btn-bg: var(--secondaryColor);
   --bs-btn-border-color: var(--secondaryColor);
   --bs-btn-disabled-bg: var(--secondaryColor);
   --bs-btn-disabled-border-color: var(--secondaryColor);
 }
 .btn-success {
+  color: #fff;
   --bs-btn-bg: var(--successColor);
   --bs-btn-border-color: var(--successColor);
   --bs-btn-disabled-bg: var(--successColor);
   --bs-btn-disabled-border-color: var(--successColor);
 }
 .btn-danger {
+  color: #fff;
   --bs-btn-bg: var(--dangerColor);
   --bs-btn-border-color: var(--dangerColor);
   --bs-btn-disabled-bg: var(--dangerColor);
   --bs-btn-disabled-border-color: var(--dangerColor);
 }
 .btn-warning {
+  color: #fff;
   --bs-btn-bg: var(--warningColor);
   --bs-btn-border-color: var(--warningColor);
   --bs-btn-disabled-bg: var(--warningColor);
   --bs-btn-disabled-border-color: var(--warningColor);
 }
 .btn-info {
+  color: #fff;
   --bs-btn-bg: var(--infoColor);
   --bs-btn-border-color: var(--infoColor);
   --bs-btn-disabled-bg: var(--infoColor);
@@ -1044,6 +1050,7 @@ textarea {
   --bs-btn-hover-bg: var(--info-light);
 }
 .btn-green {
+  color: #fff;
   --bs-btn-bg: var(--greenColor);
   --bs-btn-border-color: var(--greenColor);
   --bs-btn-disabled-bg: var(--greenColor);
@@ -1632,10 +1639,10 @@ textarea {
     color: var(--dangerColor);
   }
 
-    &.confirmed {
-      background-color: #c5c0e8;
-      color: var(--primaryColor);
-    }
+  &.confirmed {
+    background-color: #c5c0e8;
+    color: var(--primaryColor);
+  }
 
   &.pInProgress,
   &.cancelled {
