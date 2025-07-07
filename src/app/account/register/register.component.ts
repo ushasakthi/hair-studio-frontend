@@ -5,7 +5,6 @@ import {
   verificationOptions,
   genderOptions,
 } from '../../pages/users/user-form/utils/_data';
-import { UserService } from '../../core/services/app-services/user.service';
 import { SuccessMessage } from '../../core/models/shared/success-message.service';
 import {
   FormControl,
@@ -18,10 +17,11 @@ import {
 import { UserType } from '../../core/enums/app-enums/user.enum';
 import { ToastrService } from 'ngx-toastr';
 import { sMsg } from '../../core/models/shared/success-response.model';
-import { CreateUserModel } from '../../core/models/user-management/user.model';
+import { RegisterUserModel } from '../../core/models/user-management/user.model';
 import { CommonModule } from '@angular/common';
 import { DropdownComponent } from '../../shared/ui/inputs/dropdown/dropdown.component';
 import { InputFieldComponent } from '../../shared/ui/inputs/input-field/input-field.component';
+import { AuthenticationService } from '../../core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-register',
@@ -59,7 +59,7 @@ export class RegisterComponent {
       ]),
       email: new FormControl('', [Validators.required, Validators.email]),
       mobile: new FormControl(null),
-      userType: new FormControl(null),
+      userType: new FormControl(null, [Validators.required]),
       addessLine1: new FormControl(null),
       city: new FormControl(null),
       verificationType: new FormControl(null, [Validators.required]),
@@ -81,7 +81,7 @@ export class RegisterComponent {
   constructor(
     private router: Router,
     private successMessage: SuccessMessage,
-    private userService: UserService,
+    private authService: AuthenticationService,
     public toastr: ToastrService
   ) {}
 
@@ -99,6 +99,7 @@ export class RegisterComponent {
   }
 
   Register() {
+    console.log('jjj');
     // Show error when form is invalid
     if (this.userForm.invalid) {
       this.toastr.error('Please fill the details correctly.');
@@ -106,11 +107,11 @@ export class RegisterComponent {
     }
 
     this.add_request_sent = true;
-    const formValue: CreateUserModel = {
+    const formValue: RegisterUserModel = {
       ...this.userForm.value,
     };
 
-    this.userService.createNewUser(formValue).subscribe({
+    this.authService.register(formValue).subscribe({
       next: (data: sMsg) => {
         this.registration_completed = true;
         this.add_request_sent = false;

@@ -3,7 +3,10 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { LoginReqModel } from '../../models/authentication/login-req.model';
 import { LoginResModel } from '../../models/authentication/login-res.model';
-import { SavedUserModel } from '../../models/user-management/user.model';
+import {
+  RegisterUserModel,
+  SavedUserModel,
+} from '../../models/user-management/user.model';
 import { ConfigService } from '../shared/config.service';
 import { MainConfigure } from '../../enums/system/main-configuration';
 import { Router } from '@angular/router';
@@ -79,5 +82,11 @@ export class AuthenticationService {
   lock() {
     localStorage.removeItem(MainConfigure.JWT_TOKEN);
     this.router.navigate(['/account/lock-screen']);
+  }
+
+  //!--> Register to system.............................................................|
+  register(data: RegisterUserModel): Observable<any> {
+    const path = '/register';
+    return this.http.post<any>(this.baseUrl + path, data);
   }
 }

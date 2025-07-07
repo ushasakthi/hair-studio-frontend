@@ -49,3 +49,17 @@ export interface EditUserModel {
   verificationNumber: string;
   gender: string;
 }
+
+export interface RegisterUserModel {
+  name: string;
+  email: string;
+  mobile: string;
+  userType: string;
+  addessLine1: string;
+  city: string;
+  verificationType: string;
+  verificationNumber: string;
+  gender: string;
+  password: string;
+  confirmPassword: string;
+}
