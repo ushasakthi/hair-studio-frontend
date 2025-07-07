@@ -89,4 +89,16 @@ export class AuthenticationService {
     const path = '/register';
     return this.http.post<any>(this.baseUrl + path, data);
   }
+
+  //!--> reset request to system.............................................................|
+  resetPasswordRequest(data: any): Observable<any> {
+    const path = '/resetrequest';
+    return this.http.post<any>(this.baseUrl + path, data);
+  }
+
+  //!--> reset password to system.............................................................|
+  resetPassword(data: any): Observable<any> {
+    const path = '/resetpassword';
+    return this.http.post<any>(this.baseUrl + path, data);
+  }
 }

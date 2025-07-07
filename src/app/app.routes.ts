@@ -17,6 +17,9 @@ import { AddBookingComponent } from './pages/appointments/add-booking/add-bookin
 import { UserRolesComponent } from './pages/user-roles/user-roles.component';
 import { BookingSummaryReportComponent } from './pages/reports/booking-summary-report/booking-summary-report.component';
 import { PaymentCollectionReportComponent } from './pages/reports/payment-collection-report/payment-collection-report.component';
+import { RegisterComponent } from './account/register/register.component';
+import { ForgotPasswordComponent } from './account/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './account/reset-password/reset-password.component';
 
 export const routes: Routes = [
   {
@@ -27,6 +30,7 @@ export const routes: Routes = [
       { path: 'lock-screen', component: LockScreenComponent },
       { path: 'register', component: RegisterComponent },
       { path: 'forgot-password', component: ForgotPasswordComponent },
+      { path: 'reset-password', component: ResetPasswordComponent },
     ],
   },
 

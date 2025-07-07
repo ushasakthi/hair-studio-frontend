@@ -3,60 +3,70 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../core/services/authentication/authentication.service';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { sMsg } from '../../core/models/shared/success-response.model';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormsModule, ReactiveFormsModule],
   templateUrl: './forgot-password.component.html',
   styleUrl: './forgot-password.component.scss',
 })
 export class ForgotPasswordComponent {
   load_btn: boolean = false;
+  resetForm: FormGroup;
 
-  email: any;
   reset_sent: boolean = false;
 
   constructor(
+    private formBuilder: FormBuilder,
     private toastr: ToastrService,
-    private authenticationService: AuthenticationService
-  ) {}
+    private authService: AuthenticationService
+  ) {
+    this.resetForm = this.formBuilder.group({
+      email: new FormControl('', [Validators.required, Validators.email]),
+    });
+  }
 
   ngOnInit() {}
 
+  get resetDetails() {
+    return this.resetForm.controls;
+  }
+
   submitReset() {
-    if (this.email == null) {
-      this.toastr.warning('Email is Required', 'ERROR !!', {
-        positionClass: 'toast-top-right',
-        closeButton: true,
-      });
+    // Show error when form is invalid
+    if (this.resetForm.invalid) {
+      this.toastr.error('Please fill the details correctly.');
       return;
     }
-    var obj = {
-      email: this.email,
-    };
-    this.load_btn = true;
-    // this.authenticationservice.resetPasswordRequest(obj).subscribe(
-    //   (data) => {
-    //     if (data.status) {
-    //       this.load_btn = false;
 
-    //       this.toastr.success('Reset Password Email Has Sent', 'Done !!', {
-    //         positionClass: 'toast-top-right',
-    //         closeButton: true,
-    //       });
-    //       this.reset_sent = true;
-    //     } else {
-    //       this.load_btn = false;
-    //       this.toastr.warning(data.err, 'ERROR !!', {
-    //         positionClass: 'toast-top-right',
-    //         closeButton: true,
-    //       });
-    //       this.reset_sent = false;
-    //     }
-    //   },
-    //   (error) => {
-    //     alert('API ERROR [ERRCODE:001]');
-    //   }
-    // );
+    this.load_btn = true;
+    this.authService.resetPasswordRequest(this.resetForm.value).subscribe({
+      next: (data: sMsg) => {
+        this.load_btn = false;
+        this.reset_sent = true;
+
+        this.toastr.success('Reset Password Email Has Sent', 'Done !!', {
+          positionClass: 'toast-top-right',
+          closeButton: true,
+        });
+      },
+      error: (err: any) => {
+        this.load_btn = false;
+        this.toastr.warning(err, 'ERROR !!', {
+          positionClass: 'toast-top-right',
+          closeButton: true,
+        });
+        this.reset_sent = false;
+      },
+    });
   }
 }

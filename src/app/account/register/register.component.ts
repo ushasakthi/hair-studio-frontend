@@ -99,7 +99,6 @@ export class RegisterComponent {
   }
 
   Register() {
-    console.log('jjj');
     // Show error when form is invalid
     if (this.userForm.invalid) {
       this.toastr.error('Please fill the details correctly.');
