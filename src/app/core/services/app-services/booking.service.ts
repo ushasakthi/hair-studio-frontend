@@ -18,7 +18,7 @@ export class BookingService {
 
   //!--> Get date wise booking...................................................................|
   getDateWiseBooking(date: string): Observable<any> {
-    return this.http.get(this.baseUrl + `/${date}`);
+    return this.http.get(this.baseUrl + `/${date}/bookings`);
   }
 
   //!--> Get slots of salon...................................................................|
@@ -34,5 +34,15 @@ export class BookingService {
   //!--> Get calendar events of salon...................................................................|
   getCalendarEvents(): Observable<any> {
     return this.http.get(this.baseUrl + `/calendar-events`);
+  }
+
+  //!--> Get booking...................................................................|
+  getBooking(id: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${id}/details`);
+  }
+
+  //!--> update booking status...................................................................|
+  updateBookingStatus(id: string, status: string): Observable<any> {
+    return this.http.put(this.baseUrl + `/${id}/${status}/change-status`, {});
   }
 }

@@ -1,0 +1,32 @@
+.details-card {
+  height: 100%;
+
+  .card-content {
+    h4 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .other-info {
+      margin: {
+        bottom: 25px;
+        top: 15px;
+      }
+      .item {
+        padding: 10px 20px;
+        border: 1px solid var(--borderColor);
+      }
+      .col-md-6 {
+        &:nth-child(-n+2) {
+          .item {
+            border-bottom-width: 0;
+          }
+        }
+        &:nth-child(odd) {
+          .item {
+            border-right-width: 0;
+          }
+        }
+      }
+    }
+  }
+}

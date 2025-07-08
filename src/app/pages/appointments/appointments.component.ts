@@ -150,7 +150,9 @@ export class AppointmentsComponent {
           this.modalService.hide();
           this.getAppointmentLists();
         },
-        error: (err) => {},
+        error: (err) => {
+          this.isSubmit = false;
+        },
       });
     });
   }
