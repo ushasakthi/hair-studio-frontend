@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <div *ngIf="isLoading">
+    <app-loader></app-loader>
+  </div>
+
+  <div class="row">
+    <app-page-title [content]="headerItems"></app-page-title>
+
+    <!-- Settings -->
+    <div
+      class="settings-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
+    >
+      <div class="card-content">
+        <!-- Nav Links -->
+        <ul class="nav-links p-0 mt-0 list-unstyled">
+          <li class="d-inline-block">
+            <a
+              routerLink="/my-profile"
+              class="d-block border-radius fw-medium"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              Account Settings
+            </a>
+          </li>
+          <li class="d-inline-block">
+            <a
+              routerLink="/my-profile/change-password"
+              class="d-block border-radius fw-medium"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              Change Password
+            </a>
+          </li>
+        </ul>
+
+        <!-- Router Outlet -->
+        <router-outlet />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+.account-settings-card {
+  h5 {
+    margin-bottom: 7px;
+  }
+  p {
+    margin-bottom: 25px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

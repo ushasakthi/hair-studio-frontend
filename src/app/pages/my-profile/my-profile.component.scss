@@ -1,0 +1,26 @@
+.settings-card {
+  .card-content {
+    .nav-links {
+      margin-bottom: 10px;
+
+      li {
+        margin: {
+          right: 15px;
+          bottom: 15px;
+        }
+        a {
+          padding: 8.5px 15px;
+          color: var(--primaryColor);
+          background-color: transparent;
+          border: 1px solid var(--primaryColor);
+
+          &.active,
+          &:hover {
+            color: var(--whiteColor);
+            background-color: var(--primaryColor);
+          }
+        }
+      }
+    }
+  }
+}

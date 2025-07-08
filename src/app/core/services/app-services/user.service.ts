@@ -44,4 +44,9 @@ export class UserService {
   getUserRolesForDropdown(): Observable<any> {
     return this.http.get(this.baseUrl + `/user-roles`);
   }
+
+  //!--> Get logged user for view .........................................................................|
+  findLoggedUser(id: string): Observable<any> {
+    return this.http.post(this.baseUrl + `/logged`, { email: id });
+  }
 }

@@ -20,6 +20,9 @@ import { PaymentCollectionReportComponent } from './pages/reports/payment-collec
 import { RegisterComponent } from './account/register/register.component';
 import { ForgotPasswordComponent } from './account/forgot-password/forgot-password.component';
 import { ResetPasswordComponent } from './account/reset-password/reset-password.component';
+import { MyProfileComponent } from './pages/my-profile/my-profile.component';
+import { AccountSettingsComponent } from './pages/my-profile/account-settings/account-settings.component';
+import { ChangePasswordComponent } from './pages/my-profile/change-password/change-password.component';
 
 export const routes: Routes = [
   {
@@ -50,6 +53,23 @@ export const routes: Routes = [
             UserAccess.CUSTOMER,
           ],
         },
+      },
+
+      {
+        path: 'my-profile',
+        component: MyProfileComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [
+            UserAccess.ADMIN,
+            UserAccess.HAIR_DRESSER,
+            UserAccess.CUSTOMER,
+          ],
+        },
+        children: [
+          { path: '', component: AccountSettingsComponent },
+          { path: 'change-password', component: ChangePasswordComponent },
+        ],
       },
 
       //User Role
