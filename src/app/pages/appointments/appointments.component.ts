@@ -29,7 +29,7 @@ import { TodaysAppointmentComponent } from './todays-appointment/todays-appointm
     ReactiveFormsModule,
     RouterLink,
     PageTitleComponent,
-    TodaysAppointmentComponent
+    TodaysAppointmentComponent,
   ],
   providers: [BsModalService],
 
@@ -37,6 +37,7 @@ import { TodaysAppointmentComponent } from './todays-appointment/todays-appointm
   styleUrl: './appointments.component.scss',
 })
 export class AppointmentsComponent {
+  moment = moment;
   isLoading: boolean = false;
 
   //!--> Page tiele data structure...................................................|
@@ -80,6 +81,7 @@ export class AppointmentsComponent {
   });
 
   isSubmit: boolean = false;
+  appointmentLists: any = [];
 
   constructor(
     private modalService: BsModalService,
@@ -89,23 +91,26 @@ export class AppointmentsComponent {
   ) {}
 
   ngOnInit() {
-    this.dateSelected();
+    this.getAppointmentLists();
   }
 
-  dateSelected() {
-    //   this.isLoading = true;
-    //   this.bookingService
-    //     .getDateWiseBooking(this.bookingForm.get('date').value)
-    //     .subscribe({
-    //       next: (res: any) => {
-    //         this.isLoading = false;
-    //         this.services = res;
-    //       },
-    //       error: (err: any) => {
-    //         this.isLoading = false;
-    //         this.isLoading = false;
-    //       },
-    //     });
+  getAppointmentLists() {
+    this.isLoading = true;
+    this.bookingService
+      .getDateWiseBooking(
+        moment(this.getBookingForm.get('date')?.value).format('YYYY-MM-DD') ||
+          ''
+      )
+      .subscribe({
+        next: (res: any) => {
+          this.appointmentLists = res;
+          this.isLoading = false;
+        },
+        error: (err: any) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
   }
 
   // service user modal
@@ -143,7 +148,7 @@ export class AppointmentsComponent {
           this.isSubmit = false;
           this.successMessage.show(data.message);
           this.modalService.hide();
-          this.dateSelected();
+          this.getAppointmentLists();
         },
         error: (err) => {},
       });

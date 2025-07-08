@@ -30,4 +30,9 @@ export class BookingService {
   getAvailableSlots(dto: filterAvailableSlotModel): Observable<any> {
     return this.http.post(this.baseUrl + `/available-slots`, dto);
   }
+
+  //!--> Get calendar events of salon...................................................................|
+  getCalendarEvents(): Observable<any> {
+    return this.http.get(this.baseUrl + `/calendar-events`);
+  }
 }

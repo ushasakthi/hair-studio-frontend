@@ -110,6 +110,18 @@ export class AddBookingComponent {
   ngOnInit() {
     this.getDropdownValues();
     this.calendarOptions.dateClick = (arg) => this.open_CreateBooking(arg);
+    this.getCalendarEvents();
+  }
+
+  getCalendarEvents() {
+    this.bookingService.getCalendarEvents().subscribe({
+      next: (res: any) => {
+        this.calendarOptions.events = res;
+      },
+      error: (err: any) => {
+        console.log(err);
+      },
+    });
   }
 
   getDropdownValues() {
@@ -183,6 +195,7 @@ export class AddBookingComponent {
   //!--> Create booking popup..........................................................|
   open_CreateBooking(selectedDate: any) {
     this.bookingForm.reset();
+    this.slots = [];
 
     this.bookingForm.patchValue({ bookingDate: selectedDate?.dateStr });
     const initialState = {
@@ -219,6 +232,7 @@ export class AddBookingComponent {
           this.isSubmitting = false;
           this.successMessage.show(data.message);
           this.modalService.hide();
+          this.getCalendarEvents();
         },
         error: (err) => {
           this.isSubmitting = false;

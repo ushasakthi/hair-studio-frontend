@@ -23,6 +23,7 @@ import { ResetPasswordComponent } from './account/reset-password/reset-password.
 import { MyProfileComponent } from './pages/my-profile/my-profile.component';
 import { AccountSettingsComponent } from './pages/my-profile/account-settings/account-settings.component';
 import { ChangePasswordComponent } from './pages/my-profile/change-password/change-password.component';
+import { AppointmentViewComponent } from './pages/appointments/appointment-view/appointment-view.component';
 
 export const routes: Routes = [
   {
@@ -139,6 +140,15 @@ export const routes: Routes = [
       {
         path: 'booking-management/appointments/add',
         component: AddBookingComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+        },
+      },
+
+      {
+        path: 'booking-management/appointments/:id',
+        component: AppointmentViewComponent,
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],

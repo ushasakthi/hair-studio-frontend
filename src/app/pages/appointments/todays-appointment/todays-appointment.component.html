@@ -4,11 +4,11 @@
 >
   <div class="card-header d-flex align-items-center justify-content-between">
     <div class="card-title">
-      <h5 class="mb-0">Today's Appointments</h5>
+      <h5 class="mb-0">{{ cardTitle }}</h5>
     </div>
   </div>
   <div class="card-content">
-    <div class="appointments-list position-relative">
+    <div class="appointments-list position-relative" *ngIf="!isListLoading">
       <div
         class="appointment-item position-relative z-1 border-radius"
         *ngFor="let list of appointmentLists; let i = index"
@@ -17,7 +17,22 @@
           <div>
             <div class="info d-flex align-items-center">
               <span class="d-block text-black fw-semibold">
-                {{ list?.slotFromTime }}
+                {{ list?.slotFromTime }} - {{ list?.slotToTime }}
+                <span
+                  class="badge pill-badge rounded-pill"
+                  [ngClass]="{
+                    'text-bg-dark': list.status == BookingStatusEnum.PENDING,
+                    'text-bg-info':
+                      list.status == BookingStatusEnum.CONFIRM,
+                    'text-bg-danger': list.status == BookingStatusEnum.CANCEL,
+                    'text-bg-primary': list.status == BookingStatusEnum.ACTIVE,
+                    'text-bg-success': list.status == BookingStatusEnum.COMPLETE,
+                    'text-bg-warning': list.status == BookingStatusEnum.RESCHEDULE,
+
+                  }"
+                >
+                  {{ list?.status }}
+                </span>
               </span>
             </div>
             <p>{{ list?.serviceName }} With {{ list?.staffName }}</p>
@@ -27,62 +42,30 @@
               </span>
             </div>
           </div>
-          <button type="button" class="btn btn-primary">View Details</button>
+          <a
+            class="btn btn-primary"
+            [routerLink]="['/booking-management/appointments', list.id]"
+          >
+            View Details
+          </a>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- Schedule Details -->
-<div class="add-new-popup">
-  <div class="popup-dialog">
-    <div class="card w-100 border-radius d-block bg-white border-0 shadow-none">
+      <!-- No appointments message -->
       <div
-        class="card-header d-flex align-items-center justify-content-between"
+        *ngIf="appointmentLists.length === 0"
+        class="no-appointments text-center py-5"
+        style="color: #888; font-size: 1.2rem"
       >
-        <div class="card-title">
-          <h5 class="mb-0">Schedule Details</h5>
-        </div>
-        <div class="card-subtitle">
-          <button class="p-0 border-0 lh-1 bg-transparent transition">
-            <i class="ri-close-fill"></i>
-          </button>
-        </div>
-      </div>
-      <div class="card-content">
-        <ul class="p-0 m-0 list-unstyled">
-          <li class="fw-medium text-black">
-            <span class="d-block fw-normal text-body"> Date </span>
-            07 Nov, 2025
-          </li>
-          <li class="time text-black">
-            <span class="d-block fw-normal text-body"> Time </span>
-            10:00
-          </li>
-          <li class="fw-medium text-black">
-            <span class="d-block fw-normal text-body">
-              Schedule Description
-            </span>
-            Appointment with Patient
-          </li>
-          <li class="fw-medium text-black">
-            <span class="d-block fw-normal text-body"> Patient Name </span>
-            <div class="patient-name d-flex align-items-center">
-              <img
-                src="images/patient.jpg"
-                alt="patient-image"
-                class="rounded-circle"
-              />
-              <span> Jessy Pinkman </span>
-            </div>
-          </li>
-          <li>
-            <span class="d-block fw-normal"> Schedule Status </span>
-            <span class="badge finished fw-normal"> Completed </span>
-          </li>
-        </ul>
+        <i
+          class="fas fa-calendar"
+          style="font-size: 2rem; display: block; margin-bottom: 0.5rem"
+        ></i>
+        No appointments made for today.
       </div>
     </div>
+
+    <h4 *ngIf="isListLoading" class="text-center">
+      <span class="loader"></span>
+    </h4>
   </div>
 </div>

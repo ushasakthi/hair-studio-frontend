@@ -1,66 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { BookingService } from '../../../core/services/app-services/booking.service';
 import { CommonModule } from '@angular/common';
+import moment from 'moment';
+import { BookingStatus } from '../../../core/enums/app-enums/booking.enum';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-todays-appointment',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './todays-appointment.component.html',
   styleUrl: './todays-appointment.component.scss',
 })
-export class TodaysAppointmentComponent {
-  appointmentLists: any = [];
+export class TodaysAppointmentComponent implements OnChanges {
+  @Input() selectedDate?: string;
+  @Input() appointmentLists? = [];
+  @Input() isListLoading: boolean = false;
 
-  constructor(private bookingService: BookingService) {}
+  cardTitle: string = "Today's Appointments";
 
-  ngOnInit() {
-    this.getTodayAppointmentList();
+  public BookingStatusEnum = BookingStatus;
 
-    this.appointmentLists = [
-      {
-        slotFromTime: '9.00 AM',
-        serviceName: 'Hair cut',
-        staffName: 'Staff 1',
-        clientName: 'Customer 2',
-      },
-      {
-        slotFromTime: '9.00 AM',
-        serviceName: 'Facial Treatment',
-        staffName: 'Staff 2',
-        clientName: 'Customer 1',
-      },
-      {
-        slotFromTime: '10.00 AM',
-        serviceName: 'Guest Look Makeup',
-        staffName: 'Staff 2',
-        clientName: 'Customer 3',
-      },
-      {
-        slotFromTime: '11.00 AM',
-        serviceName: 'Manicure',
-        staffName: 'Staff 1',
-        clientName: 'Customer 5',
-      },
-      {
-        slotFromTime: '12.00 AM',
-        serviceName: 'Hair cut',
-        staffName: 'Staff 2',
-        clientName: 'Customer 6',
-      },
-      {
-        slotFromTime: '13.00 AM',
-        serviceName: 'Pedicure',
-        staffName: 'Staff 1',
-        clientName: 'Customer 8',
-      },
-      {
-        slotFromTime: '14.00 AM',
-        serviceName: 'Hair cut',
-        staffName: 'Staff 1',
-        clientName: 'Customer 11',
-      },
-    ];
+  constructor() {}
+
+  ngOnInit() {}
+
+  ngOnChanges(changes: SimpleChanges) {
+    const today = moment();
+
+    if (changes['selectedDate']) {
+      const isToday = moment(this.selectedDate).isSame(today, 'day');
+      if (isToday) {
+        this.cardTitle = "Today's Appointments";
+      } else {
+        this.cardTitle = `${moment(this.selectedDate).format(
+          'YYYY-MM-DD'
+        )}'s Appointments`;
+      }
+    }
   }
-
-  getTodayAppointmentList() {}
 }

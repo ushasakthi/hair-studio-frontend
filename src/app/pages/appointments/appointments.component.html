@@ -22,7 +22,7 @@
             class="max-w-full"
             [inline]="true"
             [formControl]="getBookingForm.controls.date"
-            (onSelect)="dateSelected()"
+            (onSelect)="getAppointmentLists()"
           />
           <button
             class="add-btn d-inline-block transition fw-medium border-radius mt-10 ml-auto"
@@ -39,10 +39,14 @@
     </div>
 
     <div class="col-lg-8">
-      
-        <!-- Today's Appointments -->
-        <app-todays-appointment />
+      <!-- Today's Appointments -->
+      <app-todays-appointment
+        [selectedDate]="
+          moment(getBookingForm.controls.date?.value).format('YYYY-MM-DD')
+        "
+        [appointmentLists]="appointmentLists"
+        [isListLoading]="isLoading"
+      />
     </div>
-    
   </div>
 </div>
