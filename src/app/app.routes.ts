@@ -26,6 +26,8 @@ import { ChangePasswordComponent } from './pages/my-profile/change-password/chan
 import { AppointmentViewComponent } from './pages/appointments/appointment-view/appointment-view.component';
 import { ViewRoleComponent } from './pages/user-roles/view-role/view-role.component';
 import { fPermissions } from './core/enums/system/permissions.enum';
+import { InvoicesComponent } from './pages/invoices/invoices.component';
+import { InvoiceViewComponent } from './pages/invoices/invoice-view/invoice-view.component';
 
 export const routes: Routes = [
   {
@@ -168,6 +170,27 @@ export const routes: Routes = [
         data: {
           permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
           number: [fPermissions.ADD_BOOKING],
+        },
+      },
+
+      //Invoices
+      {
+        path: 'collection-management/invoices',
+        component: InvoicesComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.VIEW_INVOICE_LIST],
+        },
+      },
+
+      {
+        path: 'collection-management/invoice/:id',
+        component: InvoiceViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.VIEW_INVOICE_DETAILS],
         },
       },
 

@@ -239,7 +239,22 @@
                 >
                   <span class="d-block"> Invoice </span>
                   <span class="d-block">
-                    <span class="text-black">-</span>
+                    <span
+                      class="text-black"
+                      *ngIf="appointment_details?.invoiceId == null"
+                      >-</span
+                    >
+
+                    <a
+                      class="d-block position-relative"
+                      *ngIf="appointment_details?.invoiceId != null"
+                      [routerLink]="[
+                        '/booking-management/appointments',
+                        appointment_details?.invoiceId?._id
+                      ]"
+                    >
+                      {{ appointment_details?.invoiceId?.invCode }}
+                    </a>
                   </span>
                 </div>
               </div>

@@ -52,8 +52,11 @@ export const MENU: MenuItem[] = [
     id: 60,
     label: 'Invoices',
     icon: 'fas fa-copy',
-    link: `/`,
-    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], [0]],
+    link: `/collection-management/invoices`,
+    permission: [
+      [UserAccess.ADMIN, UserAccess.CUSTOMER],
+      [fPermissions.VIEW_INVOICE_LIST],
+    ],
   },
 
   {
@@ -103,6 +106,17 @@ export const MENU: MenuItem[] = [
         link: `/user-management/roles`,
         permission: [[UserAccess.ADMIN], [fPermissions.VIEW_USER_ROLES_LIST]],
       },
+    ],
+  },
+
+  {
+    id: 100,
+    label: 'My Profile',
+    icon: 'fas fa-id-badge',
+    link: `/my-profile`,
+    permission: [
+      [UserAccess.ADMIN, UserAccess.HAIR_DRESSER, UserAccess.CUSTOMER],
+      [0],
     ],
   },
 ];

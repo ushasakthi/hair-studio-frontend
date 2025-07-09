@@ -175,19 +175,29 @@ export class AppointmentViewComponent {
         this.BookingStatusEnum.RESCHEDULE,
       ].includes(this.appointment_details.status);
     } else if (buttonName == this.BookingStatusEnum.ACTIVE) {
-      return [
-        this.BookingStatusEnum.ACTIVE,
-        this.BookingStatusEnum.COMPLETE,
-        this.BookingStatusEnum.RESCHEDULE,
-        this.BookingStatusEnum.CANCEL,
-        this.BookingStatusEnum.RESCHEDULE,
-      ].includes(this.appointment_details.status);
+      return (
+        [
+          this.BookingStatusEnum.ACTIVE,
+          this.BookingStatusEnum.COMPLETE,
+          this.BookingStatusEnum.RESCHEDULE,
+          this.BookingStatusEnum.CANCEL,
+          this.BookingStatusEnum.RESCHEDULE,
+        ].includes(this.appointment_details.status) ||
+        this.bookingLogs.filter(
+          (item: any) => item.toStatus == BookingStatus.CONFIRM
+        ).length == 0
+      );
     } else if (buttonName == this.BookingStatusEnum.COMPLETE) {
-      return [
-        this.BookingStatusEnum.COMPLETE,
-        this.BookingStatusEnum.RESCHEDULE,
-        this.BookingStatusEnum.CANCEL,
-      ].includes(this.appointment_details.status);
+      return (
+        [
+          this.BookingStatusEnum.COMPLETE,
+          this.BookingStatusEnum.RESCHEDULE,
+          this.BookingStatusEnum.CANCEL,
+        ].includes(this.appointment_details.status) ||
+        this.bookingLogs.filter(
+          (item: any) => item.toStatus == BookingStatus.ACTIVE
+        ).length == 0
+      );
     }
     return false;
   }
