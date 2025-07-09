@@ -33,7 +33,7 @@ export class FilterTableComponent {
       case EvalType.TEXT:
         return fetchedValue || '';
       case EvalType.NUMBER:
-        return fetchedValue || 0;
+        return parseFloat(fetchedValue).toFixed(2) || 0.0;
       case EvalType.BOOLEAN:
         return fetchedValue ? evalObject.true : evalObject.false;
       case EvalType.STATUS:
@@ -73,7 +73,7 @@ export class FilterTableComponent {
       case EvalType.NUMBER:
         return {
           style: 'NUMBER',
-          class: 'd-flex justify-content-end',
+          class: 'd-flex justify-content-center',
         };
       case EvalType.COUNT:
         return {
@@ -107,6 +107,15 @@ export class FilterTableComponent {
         return {
           style: 'DATETIME',
           class: 'd-flex justify-content-start',
+        };
+
+      case EvalType.CUSTOM:
+        const currentEvalObject = evalObject.customs.find(
+          (customValue: any) => customValue.name === fetchedValue
+        );
+        return {
+          style: 'BOOLEAN',
+          class: currentEvalObject.class,
         };
 
       default:

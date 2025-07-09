@@ -7,4 +7,5 @@ export enum EvalType {
   TIME = 'time',
   DATETIME = 'datetime',
   STATUS = 'status',
+  CUSTOM = 'custom',
 }
