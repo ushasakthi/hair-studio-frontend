@@ -49,6 +49,7 @@ export class AppointmentViewComponent {
   currentId: string = '';
   appointment_details: any;
   bookingSlots: any = [];
+  bookingLogs: any = [];
 
   UserAccessEnum = UserAccess;
   PermissionEnum = fPermissions;
@@ -123,6 +124,7 @@ export class AppointmentViewComponent {
         this.isLoading = false;
         this.appointment_details = res.booking;
         this.bookingSlots = res.bookingSlots;
+        this.bookingLogs = res.bookingLogs;
         this.headerItems.title = `Appointment Details of ${this.appointment_details.bookingCode}`;
       },
       error: (err: any) => {
