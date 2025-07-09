@@ -68,7 +68,7 @@ export class ViewRoleComponent {
   constructor(
     private authService: AuthenticationService,
     private permissionService: PermissionService,
-    private activeRoute: ActivatedRoute,
+    private route: ActivatedRoute,
     private successMessage: SuccessMessage
   ) {}
 
@@ -76,13 +76,15 @@ export class ViewRoleComponent {
     this.isLoading = true;
     this.loggedUser = this.authService.loggedUser;
 
-    this.currentId = this.activeRoute.snapshot.paramMap.get('id') || '';
-
-    this.getRolePermissions();
-    this.getPermissions();
+    this.route.params.subscribe((params) => {
+      const id = params['id']; // or whatever your param is called
+      this.getRolePermissions(id);
+      this.getPermissions();
+    });
   }
 
-  getRolePermissions() {
+  getRolePermissions(id: string) {
+    this.currentId = id;
     this.activePermissions = [];
     this.isLoading = true;
     this.permissionService.getRolePermissions(this.currentId).subscribe({
@@ -167,6 +169,6 @@ export class ViewRoleComponent {
 
   //!--> Reset data.................................................................|
   resetPermissions() {
-    this.getRolePermissions();
+    this.getRolePermissions(this.currentId);
   }
 }

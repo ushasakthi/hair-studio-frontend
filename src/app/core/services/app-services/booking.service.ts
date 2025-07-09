@@ -45,4 +45,9 @@ export class BookingService {
   updateBookingStatus(id: string, status: string): Observable<any> {
     return this.http.put(this.baseUrl + `/${id}/${status}/change-status`, {});
   }
+
+  //!--> Reshedule Booking.................................................................................|
+  rescheduleBooking(data: any): Observable<any> {
+    return this.http.post(this.baseUrl + `/rechedule`, data);
+  }
 }

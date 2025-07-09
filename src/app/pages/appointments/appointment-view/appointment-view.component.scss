@@ -16,7 +16,7 @@
         border: 1px solid var(--borderColor);
       }
       .col-md-6 {
-        &:nth-child(-n+2) {
+        &:nth-child(-n + 2) {
           .item {
             border-bottom-width: 0;
           }
@@ -29,4 +29,46 @@
       }
     }
   }
+}
+.time-test-sample {
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.time_btn {
+  margin: 10px;
+  padding: 5px 10px;
+  border: none;
+  width: auto;
+  padding: 3px 6px;
+  line-height: 22px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 14px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  border-radius: 12px;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.card-body_slots {
+  max-height: 600px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.no-slots {
+  font-size: 18px;
+  margin-left: 20px;
+  margin-top: 8px;
 }

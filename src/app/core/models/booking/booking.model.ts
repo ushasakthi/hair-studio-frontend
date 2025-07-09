@@ -8,5 +8,5 @@ export interface bookingModel {
 
 export interface filterAvailableSlotModel {
   staffId: string;
-  selectedDate: string;
+  selectedDate: any;
 }

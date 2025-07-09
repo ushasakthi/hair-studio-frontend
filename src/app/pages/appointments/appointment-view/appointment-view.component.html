@@ -74,11 +74,26 @@
       </div>
     </div>
 
-    <div
-      class="col-md-12 mb-3"
-      [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.EDIT_BOOKING]]"
-    >
-      <button class="btn ml-1 btn-warning btn-md mr-2">Edit</button>
+    <div class="col-md-12 mb-3">
+      <!-- <button
+        class="btn ml-1 btn-warning btn-md mr-2"
+        [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.EDIT_BOOKING]]"
+      >
+        Edit
+      </button> -->
+
+      <button
+        *ngIf="
+          [BookingStatusEnum.CONFIRM, BookingStatusEnum.PENDING].includes(
+            appointment_details?.status
+          )
+        "
+        class="btn ml-1 btn-info btn-md mr-2"
+        [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.RESCHEDILE_BOOKING]]"
+        (click)="open_RescheduleBooking()"
+      >
+        Reschedule
+      </button>
     </div>
 
     <div class="col-lg-12">
@@ -140,6 +155,18 @@
                     {{ appointment_details?.status }}
                   </span>
                 </h4>
+                <a
+                  class="d-block position-relative"
+                  *ngIf="
+                    appointment_details?.status == BookingStatusEnum.RESCHEDULE
+                  "
+                  [routerLink]="[
+                    '/booking-management/appointments',
+                    appointment_details?.rescheduleBookingId?._id
+                  ]"
+                >
+                  {{ appointment_details?.rescheduleBookingId?.bookingCode }}
+                </a>
                 <p class="mb-0 text-dark">Booking Status</p>
               </div>
             </div>
@@ -233,3 +260,70 @@
     </div>
   </div>
 </div>
+
+<!--TODO: service user form modal ---------->
+<ng-template #rescheduleModal>
+  <div class="p-1">
+    <form [formGroup]="rescheduleForm">
+      <div class="row">
+        <h6>Customer: {{ appointment_details?.customerId?.name }}</h6>
+        <h6>Service: {{ bookingSlots[0]?.serviceId?.serviceName }}</h6>
+        <div class="col-md-12">
+          <app-date-picker
+            [control]="rescheduleForm.controls.bookingDate"
+            inputId="bookingDate"
+            type="text"
+            label="Reschedule Date"
+            placeHolder="Reschedule Date"
+            emptyError="Reschedule Date cannot be empty"
+            validationError="Please select a valid date"
+            [isSubmit]="isSubmitting"
+            [mandatory]="true"
+            [min]="currentDate"
+            (dateChange)="onDateChange($event)"
+          />
+        </div>
+
+        <div class="col-md-12">
+          <app-dropdown
+            [control]="rescheduleForm.controls.staffId"
+            dropdownId="staffId"
+            label="Staff"
+            placeHolder="Select staff"
+            emptyError="Please select"
+            [options]="staffs"
+            [isSubmit]="isSubmitting"
+            [mandatory]="true"
+            [readonly]="!rescheduleForm.controls?.serviceId?.value"
+            (onChange)="staffOnChange($event)"
+          />
+        </div>
+
+        <div class="col-md-12" *ngIf="slots.length > 0">
+          <h5 class="card-title">Booking Availability</h5>
+          <div class="card-body_slots">
+            <div class="time-test-sample">
+              <div class="row-fluid">
+                <button
+                  *ngFor="let ev of slots"
+                  type="button"
+                  class="time_btn"
+                  [ngClass]="'fce-event bg-primary'"
+                  [disabled]="ev?.disabled"
+                  (click)="selectSlot(ev)"
+                >
+                  {{ ev?.name }}
+                </button>
+              </div>
+              <p class="p-2" *ngIf="rescheduleForm.controls?.slotId?.value">
+                <b>Selected slot : {{ findSlot() }}</b>
+              </p>
+            </div>
+
+            <hr />
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>

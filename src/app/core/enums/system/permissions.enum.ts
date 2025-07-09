@@ -41,6 +41,7 @@ export enum fPermissions {
   EDIT_BOOKING = 52,
   VIEW_BOOKING_DETAILS = 53,
   UPDATE_BOOKING_STATUS = 54,
+  RESCHEDILE_BOOKING = 55,
 }
 
 // [Access]="[

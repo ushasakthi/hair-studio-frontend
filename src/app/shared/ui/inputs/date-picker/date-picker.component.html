@@ -10,8 +10,8 @@
       [maxDate]="max"
       [minDate]="min"
       [id]="inputId"
-      [readonlyInput]="true"
-      (input)="onDateChange($event.target.value)"
+      readonlyInput="true"
+      (onSelect)="onDateChange($event)"
       [ngClass]="{
         'is-invalid border-danger': (isSubmit || control?.touched)&&control?.invalid,
       }"

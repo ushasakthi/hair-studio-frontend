@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import {
   HeaderItems,
   OpenType,
 } from '../../../core/models/shared/page-title.model';
 import { BookingService } from '../../../core/services/app-services/booking.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { LoaderComponent } from '../../../shared/ui/common/loader/loader.component';
 import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-title.component';
@@ -13,12 +13,34 @@ import { BookingStatus } from '../../../core/enums/app-enums/booking.enum';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { ToastrService } from 'ngx-toastr';
 import { fPermissions } from '../../../core/enums/system/permissions.enum';
-import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../../core/enums/app-enums/user.enum';
 import { AccessDirective } from '../../../core/directives/access.directive';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import moment from 'moment';
+import {
+  bookingModel,
+  filterAvailableSlotModel,
+} from '../../../core/models/booking/booking.model';
+import { ModalComponent } from '../../../shared/ui/common/modal/modal.component';
+import { DropDownModel } from '../../../core/models/shared/dropdown.model';
+import { UserService } from '../../../core/services/app-services/user.service';
+import { ServiceUsersService } from '../../../core/services/app-services/service-users.service';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { DatePickerComponent } from '../../../shared/ui/inputs/date-picker/date-picker.component';
+import { DropdownComponent } from '../../../shared/ui/inputs/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-appointment-view',
-  imports: [CommonModule, LoaderComponent, PageTitleComponent, AccessDirective],
+  imports: [
+    CommonModule,
+    LoaderComponent,
+    PageTitleComponent,
+    AccessDirective,
+    DatePickerComponent,
+    DropdownComponent,
+    RouterLink,
+  ],
+  providers: [BsModalService],
   templateUrl: './appointment-view.component.html',
   styleUrl: './appointment-view.component.scss',
 })
@@ -57,20 +79,45 @@ export class AppointmentViewComponent {
   public BookingStatusEnum = BookingStatus;
   statusUpdating: boolean = false;
 
+  currentDate = new Date();
+
+  modalRef?: BsModalRef;
+  @ViewChild('rescheduleModal') rescheduleModal?: TemplateRef<any>;
+
+  isSubmitting: boolean = false;
+  rescheduleForm: FormGroup = new FormGroup({
+    customerId: new FormControl(null, [Validators.required]),
+    bookingDate: new FormControl(moment().startOf('day').format('YYYY-MM-DD'), [
+      Validators.required,
+    ]),
+    staffId: new FormControl(null, [Validators.required]),
+    serviceId: new FormControl(null, [Validators.required]),
+    slotId: new FormControl(null, [Validators.required]),
+  });
+
+  slots: DropDownModel[] = [];
+  staffs: DropDownModel[] = [];
+
   constructor(
     private bookingService: BookingService,
     private activeRoute: ActivatedRoute,
     private successMessage: SuccessMessage,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private serviceUserService: ServiceUsersService,
+    private modalService: BsModalService,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit() {
-    this.getDetails();
+    this.route.params.subscribe((params) => {
+      const id = params['id']; // or whatever your param is called
+      this.getDetails(id);
+    });
   }
 
-  getDetails() {
+  getDetails(id: any) {
     this.isLoading = true;
-    this.currentId = this.activeRoute.snapshot.paramMap.get('id') || '';
+    this.currentId = id;
     this.bookingService.getBooking(this.currentId).subscribe({
       next: (res: any) => {
         this.isLoading = false;
@@ -94,7 +141,7 @@ export class AppointmentViewComponent {
       next: (data: sMsg) => {
         this.statusUpdating = false;
         this.successMessage.show(data.message);
-        this.getDetails();
+        this.getDetails(this.currentId);
       },
       error: (err) => {},
     });
@@ -141,5 +188,131 @@ export class AppointmentViewComponent {
       ].includes(this.appointment_details.status);
     }
     return false;
+  }
+
+  serviceOnChange() {
+    if (this.bookingSlots[0]?.serviceId) {
+      this.serviceUserService
+        .getServiceStaffs(this.bookingSlots[0]?.serviceId?._id)
+        .subscribe({
+          next: (res) => {
+            this.staffs = res;
+          },
+          error: (err) => {
+            console.log(err);
+          },
+        });
+    }
+  }
+
+  onDateChange(date: any) {
+    this.slots = [];
+
+    this.rescheduleForm.patchValue({ slotId: null });
+
+    this.rescheduleForm.patchValue({ staffId: null });
+  }
+  staffOnChange(staffData: any) {
+    this.slots = [];
+    this.rescheduleForm.patchValue({ slotId: null });
+
+    if (staffData) {
+      const filterObj: filterAvailableSlotModel = {
+        staffId: this.rescheduleForm.get('staffId')?.value || null,
+        selectedDate:
+          moment(this.rescheduleForm.get('bookingDate')?.value).format(
+            'YYYY-MM-DD'
+          ) || null,
+      };
+
+      this.bookingService.getAvailableSlots(filterObj).subscribe({
+        next: (res) => {
+          this.slots = res;
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+    }
+  }
+
+  selectSlot(slot: any) {
+    if (slot) {
+      this.rescheduleForm.patchValue({ slotId: slot?._id });
+    } else {
+      this.rescheduleForm.patchValue({ slotId: null });
+    }
+  }
+
+  findSlot() {
+    if (this.rescheduleForm.controls?.slotId != null) {
+      const selectedSlot = this.slots.find(
+        (item) => item._id === this.rescheduleForm.controls?.slotId.value
+      );
+      if (selectedSlot) {
+        return selectedSlot.name;
+      }
+    }
+
+    return '';
+  }
+
+  //!--> Reschedule booking popup..........................................................|
+  open_RescheduleBooking() {
+    this.rescheduleForm.reset();
+    this.slots = [];
+
+    this.rescheduleForm.patchValue({
+      customerId: this.appointment_details?.customerId?._id,
+    });
+    this.rescheduleForm.patchValue({
+      serviceId: this.bookingSlots[0]?.serviceId?._id,
+    });
+    this.serviceOnChange();
+
+    const initialState = {
+      title: 'Rescheule Booking ',
+      modalContent: this.rescheduleModal,
+      isSaveButtonVisible: true,
+      formInstance: this.rescheduleForm,
+    };
+
+    const config = {
+      class: 'modal-md modal-dialog-centered',
+    };
+
+    this.modalRef = this.modalService.show(ModalComponent, {
+      initialState,
+      ...config,
+    });
+    this.modalRef.content.modalRef = this.modalRef;
+
+    this.modalRef.content.onSave.subscribe((formData: any) => {
+      this.isSubmitting = true;
+      // this.modalRef.content.isSaving = true;
+      if (this.rescheduleForm.invalid) {
+        this.toastr.error('Please fill the details correctly', 'Error');
+        return;
+      }
+
+      const formValue: bookingModel = {
+        prevBookingId: this.currentId,
+        ...formData,
+      };
+
+      this.bookingService.rescheduleBooking(formValue).subscribe({
+        next: (data: sMsg) => {
+          this.isSubmitting = false;
+          this.successMessage.show(data.message);
+          this.modalService.hide();
+          this.getDetails(this.currentId);
+        },
+        error: (err) => {
+          this.isSubmitting = false;
+        },
+      });
+
+      this.isSubmitting = false;
+    });
   }
 }
