@@ -19,6 +19,8 @@ import { TAction } from '../../core/models/shared/filter-table.model';
 import { UserAccess, UserType } from '../../core/enums/app-enums/user.enum';
 import { sMsg } from '../../core/models/shared/success-response.model';
 import { SuccessMessage } from '../../core/models/shared/success-message.service';
+import { fPermissions } from '../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../core/directives/access.directive';
 
 @Component({
   selector: 'app-users',
@@ -27,6 +29,7 @@ import { SuccessMessage } from '../../core/models/shared/success-message.service
     PageTitleComponent,
     LoaderComponent,
     FilterTableComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
   templateUrl: './users.component.html',
@@ -34,6 +37,11 @@ import { SuccessMessage } from '../../core/models/shared/success-message.service
 })
 export class UsersComponent {
   loggedUser: SavedUserModel = {} as SavedUserModel;
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
+
+  tablePermission: any = [];
+
   currentPage: number = 1;
   isLoading: boolean = false;
   userType: string | null = '';
@@ -65,24 +73,7 @@ export class UsersComponent {
       actions: {
         show: true,
         target: 'user',
-        options: {
-          detail: {
-            status: true,
-            permission: [UserAccess.ADMIN],
-          },
-          edit: {
-            status: true,
-            permission: [UserAccess.ADMIN],
-          },
-          delete: {
-            status: false,
-            permission: [UserAccess.ADMIN],
-          },
-          disable: {
-            status: true,
-            permission: [UserAccess.ADMIN],
-          },
-        },
+        options: {},
       },
     },
 
@@ -110,9 +101,92 @@ export class UsersComponent {
 
     this.route.paramMap.subscribe((params) => {
       this.userType = params.get('userType');
+      this.updatePermissions();
       this.updateLabels();
       this.getUsers(this.userType);
     });
+  }
+
+  updatePermissions() {
+    if (this.userType == UserType.ADMIN) {
+      this.tablePermission = [
+        [UserAccess.ADMIN],
+        [fPermissions.VIEW_USERS_LIST],
+      ];
+
+      this.filterTable.tableItems.actions.options = {
+        detail: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.VIEW_USER_DETAILS]],
+        },
+        edit: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.EDIT_USER]],
+        },
+        delete: {
+          status: false,
+          permission: [UserAccess.ADMIN],
+        },
+        disable: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.ENABLE_DISABLE_USER]],
+        },
+      };
+    } else if (this.userType == UserType.HAIR_DRESSER) {
+      this.tablePermission = [
+        [UserAccess.ADMIN],
+        [fPermissions.VIEW_STAFF_LIST],
+      ];
+
+      this.filterTable.tableItems.actions.options = {
+        detail: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.VIEW_STAFF_DETAILS]],
+        },
+        edit: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.EDIT_STAFF]],
+        },
+        delete: {
+          status: false,
+          permission: [UserAccess.ADMIN],
+        },
+        disable: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.ENABLE_DISABLE_STAFF]],
+        },
+      };
+    } else if (this.userType == UserType.CUSTOMER) {
+      this.tablePermission = [
+        [UserAccess.ADMIN],
+        [fPermissions.VIEW_CUSTOMER_LIST],
+      ];
+
+      this.filterTable.tableItems.actions.options = {
+        detail: {
+          status: true,
+          permission: [
+            [UserAccess.ADMIN],
+            [fPermissions.VIEW_CUSTOMER_DETAILS],
+          ],
+        },
+        edit: {
+          status: true,
+          permission: [[UserAccess.ADMIN], [fPermissions.EDIT_CUSTOMER]],
+        },
+        delete: {
+          status: false,
+          permission: [UserAccess.ADMIN],
+        },
+        disable: {
+          status: true,
+          permission: [
+            [UserAccess.ADMIN],
+            [fPermissions.ENABLE_DISABLE_CUSTOMER],
+          ],
+        },
+      };
+    }
   }
 
   updateLabels() {
@@ -127,8 +201,15 @@ export class UsersComponent {
           : '',
       button: {
         show: true,
-        permission: [UserAccess.ADMIN],
         action: OpenType.OPEN_POPUP,
+        permission:
+          this.userType == UserType.ADMIN
+            ? [[UserAccess.ADMIN], [fPermissions.ADD_USER]]
+            : this.userType == UserType.HAIR_DRESSER
+            ? [[UserAccess.ADMIN], [fPermissions.ADD_STAFF]]
+            : this.userType == UserType.CUSTOMER
+            ? [[UserAccess.ADMIN], [fPermissions.ADD_CUSTOMER]]
+            : '',
         name:
           this.userType == UserType.ADMIN
             ? 'Create System User'
@@ -217,6 +298,7 @@ export class UsersComponent {
       },
     ];
   }
+
   //!--> Get users list........................................................................|
   getUsers(userType: string | null) {
     this.isLoading = true;

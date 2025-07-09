@@ -1,0 +1,85 @@
+<div class="container-fluid">
+  <div *ngIf="isLoading">
+    <app-loader></app-loader>
+  </div>
+  <app-page-title [content]="headerItems"></app-page-title>
+
+  <div
+    class="card mt-3"
+    [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.VIEW_USER_ROLES_LIST]]"
+  >
+    <div class="card-content">
+      <table
+        class="table table-sm table-responsive table-bordered mb-0 align-middle custom-table"
+      >
+        <thead>
+          <tr>
+            <th class="view-th align-middle" style="max-width: 40px">#</th>
+            <th class="view-th align-middle">Permission name</th>
+            <th class="view-th align-middle" style="width: 140px">
+              <div class="mb-0 ms-1">
+                Access &nbsp;&nbsp;
+                <button
+                  class="btn btn-sm btn-info text-white"
+                  (click)="selectAll()"
+                >
+                  Select all
+                </button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let perm of permissions; let index = index">
+            <td style="max-width: 40px" class="td-spe">
+              {{ index + 1 }}
+            </td>
+            <td>{{ perm.permName }}</td>
+            <td style="width: 140px">
+              <div class="toggle-switch mt-2 ms-1">
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    [checked]="findCheck(perm._id)"
+                    (change)="toggleSwitch(perm._id)"
+                  />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button
+          type="button"
+          (click)="resetPermissions()"
+          class="btn btn-sm btn-reset px-3 me-1"
+        >
+          Reset
+        </button>
+
+        <button
+          type="button"
+          (click)="assignPermissions()"
+          class="btn btn-sm btn-primary px-3"
+          [disabled]="isSaving"
+          [Access]="[
+            [UserAccessEnum.ADMIN],
+            [PermissionEnum.MANAGE_PERMISSION]
+          ]"
+        >
+          <div *ngIf="!isSaving">Save</div>
+          <div *ngIf="isSaving">
+            <i
+              class="bx bx-loader bx-spin align-middle me-1 fs-4 text-white"
+            ></i>
+            Saving
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

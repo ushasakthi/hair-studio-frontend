@@ -3,6 +3,8 @@ import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AuthenticationService } from '../services/authentication/authentication.service';
 import { PermissionCheckService } from '../services/shared/permission-check.service';
 import { UserAccess } from '../enums/app-enums/user.enum';
+import { MainConfigure } from '../enums/system/main-configuration';
+import { SavedUserModel } from '../models/user-management/user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,16 +17,38 @@ export class RouteGuard {
   ) {}
 
   canActivate(route: ActivatedRouteSnapshot) {
+    const activeUser = localStorage.getItem(MainConfigure.LOGGED_USER);
+    const userData: SavedUserModel = JSON.parse(activeUser || '');
+
     const permission: UserAccess[] = route.data['permission'];
+    const number: [] = route.data['number'];
 
-    const access = this.permissionCheckService.confirm(permission);
+    const hasAdmin = permission.includes(UserAccess.ADMIN);
 
-    if (!access) {
-      this.authenticationService.logout();
-      this.router.navigate(['/account/login']);
-      return false;
+    // If ADMIN is in the roles, use admin check
+    if (hasAdmin) {
+      const isAdminAllowed = this.permissionCheckService.confirmAdmin(number);
+
+      if (!isAdminAllowed) {
+        this.authenticationService.logout();
+        this.router.navigate(['/account/login']);
+        return false;
+      }
     }
 
-    return access;
+    // Only CUSTOMER and HAIR_DRESSER will be passed here
+    if (userData.userType != UserAccess.ADMIN) {
+      const isAllowed = this.permissionCheckService.confirm(
+        permission.filter((role) => role !== UserAccess.ADMIN)
+      );
+
+      if (!isAllowed) {
+        this.authenticationService.logout();
+        this.router.navigate(['/account/login']);
+        return false;
+      }
+    }
+
+    return true;
   }
 }

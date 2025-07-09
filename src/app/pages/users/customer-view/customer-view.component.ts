@@ -17,6 +17,8 @@ import { UserFormComponent } from '../user-form/user-form.component';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-customer-view',
@@ -25,12 +27,16 @@ import { UserAccess } from '../../../core/enums/app-enums/user.enum';
     PageTitleComponent,
     CommonModule,
     DetailOptionsComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
   templateUrl: './customer-view.component.html',
   styleUrl: './customer-view.component.scss',
 })
 export class CustomerViewComponent {
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
+
   isLoading: boolean = false;
   currentId: string = '';
   selectedUser: any;
@@ -65,7 +71,7 @@ export class CustomerViewComponent {
     ],
   };
 
-  editPermission: any = [UserAccess.ADMIN];
+  editPermission: any = [[UserAccess.ADMIN], fPermissions.EDIT_CUSTOMER];
 
   constructor(
     private userService: UserService,

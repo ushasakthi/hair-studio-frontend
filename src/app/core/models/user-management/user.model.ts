@@ -4,6 +4,7 @@ export interface SavedUserModel {
   name: string;
   type: string;
   userType: string;
+  permissions: any[];
 }
 
 export interface GetUserModel {

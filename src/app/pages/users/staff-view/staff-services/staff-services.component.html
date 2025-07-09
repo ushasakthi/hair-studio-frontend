@@ -6,7 +6,10 @@
       <h5 class="mb-0">Experiances Services</h5>
     </div>
 
-    <div class="card-subtitle">
+    <div
+      class="card-subtitle"
+      [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.ADD_STAFF_SERVICE]]"
+    >
       <button
         class="add-btn d-inline-block transition fw-medium border-radius"
         type="button"
@@ -30,20 +33,30 @@
             <span class="d-block text-black fw-semibold">
               {{ service?.serviceId?.serviceName }}
             </span>
-            <span class="d-block badge badge-green text-white " *ngIf="service?.status">
+            <span
+              class="d-block badge badge-green text-white"
+              *ngIf="service?.status"
+            >
               Active
             </span>
 
-            <span class="d-block badge badge-danger text-white "  *ngIf="!service?.status">
+            <span
+              class="d-block badge badge-danger text-white"
+              *ngIf="!service?.status"
+            >
               Disable
             </span>
           </div>
         </div>
         <span class="d-flex align-items-center justify-content-center">
           <button
-            class="btn btn-sm btn-danger text-white  mx-1"
+            class="btn btn-sm btn-danger text-white mx-1"
             *ngIf="service?.status"
             (click)="handleAction(service?._id, 'Manage')"
+            [Access]="[
+              [UserAccessEnum.ADMIN],
+              [PermissionEnum.ENABLE_DISABLE_STAFF_SERVICE]
+            ]"
           >
             <i class="fas fa-times align-middle"></i>
           </button>
@@ -52,16 +65,20 @@
             class="btn btn-sm btn-green text-white mx-1"
             *ngIf="!service?.status"
             (click)="handleAction(service?._id, 'Manage')"
+            [Access]="[
+              [UserAccessEnum.ADMIN],
+              [PermissionEnum.ENABLE_DISABLE_STAFF_SERVICE]
+            ]"
           >
             <i class="fas fa-check align-middle"></i>
           </button>
 
-          <button
+          <!-- <button
             class="btn btn-sm btn-warning text-white  mx-1"
             (click)="handleAction(service?._id, 'Delete')"
           >
             <i class="fas fa-trash align-middle"></i>
-          </button>
+          </button> -->
         </span>
       </li>
     </ul>

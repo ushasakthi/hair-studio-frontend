@@ -4,6 +4,8 @@ import { SavedUserModel } from '../../core/models/user-management/user.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BarChartComponent } from '../../shared/widget/bar-chart/bar-chart.component';
+import { AccessDirective } from '../../core/directives/access.directive';
+import { UserAccess } from '../../core/enums/app-enums/user.enum';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,6 +17,9 @@ export class DashboardComponent {
   //status graph booking wise
   bookingStatusChartData: any = null;
   isBookingBarChartLoading: boolean = true;
+
+  public UserAccessEnum = UserAccess;
+
   constructor(private authService: AuthenticationService) {}
 
   loggedUser() {

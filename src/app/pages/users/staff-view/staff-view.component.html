@@ -2,7 +2,11 @@
   <app-loader [loading]="isLoading"></app-loader>
   <app-page-title [content]="headerItems"></app-page-title>
 
-  <div class="row mt-3" *ngIf="!isLoading">
+  <div
+    class="row mt-3"
+    *ngIf="!isLoading"
+    [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.VIEW_STAFF_DETAILS]]"
+  >
     <div class="col-lg-4">
       <div
         class="info-card card mb-25 p-0 border-radius d-block bg-white border-0 shadow-none"

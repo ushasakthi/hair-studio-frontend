@@ -24,6 +24,8 @@ import { MyProfileComponent } from './pages/my-profile/my-profile.component';
 import { AccountSettingsComponent } from './pages/my-profile/account-settings/account-settings.component';
 import { ChangePasswordComponent } from './pages/my-profile/change-password/change-password.component';
 import { AppointmentViewComponent } from './pages/appointments/appointment-view/appointment-view.component';
+import { ViewRoleComponent } from './pages/user-roles/view-role/view-role.component';
+import { fPermissions } from './core/enums/system/permissions.enum';
 
 export const routes: Routes = [
   {
@@ -53,6 +55,7 @@ export const routes: Routes = [
             UserAccess.HAIR_DRESSER,
             UserAccess.CUSTOMER,
           ],
+          number: [0],
         },
       },
 
@@ -66,6 +69,7 @@ export const routes: Routes = [
             UserAccess.HAIR_DRESSER,
             UserAccess.CUSTOMER,
           ],
+          number: [0],
         },
         children: [
           { path: '', component: AccountSettingsComponent },
@@ -80,6 +84,16 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_USER_ROLES_LIST],
+        },
+      },
+      {
+        path: 'user-management/roles/detail/:id',
+        component: ViewRoleComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_USER_ROLE_DETAILS],
         },
       },
 
@@ -90,6 +104,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [0],
         },
       },
       {
@@ -98,6 +113,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_USER_DETAILS],
         },
       },
       {
@@ -106,6 +122,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_STAFF_DETAILS],
         },
       },
       {
@@ -114,6 +131,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_CUSTOMER_DETAILS],
         },
       },
 
@@ -133,7 +151,11 @@ export const routes: Routes = [
         component: AppointmentsComponent,
         canActivate: [RouteGuard],
         data: {
-          permission: [UserAccess.ADMIN],
+          permission: [
+            UserAccess.ADMIN,
+            UserAccess.HAIR_DRESSER,
+            UserAccess.CUSTOMER,
+          ],
         },
       },
 
@@ -151,7 +173,7 @@ export const routes: Routes = [
         component: AppointmentViewComponent,
         canActivate: [RouteGuard],
         data: {
-          permission: [UserAccess.ADMIN],
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
         },
       },
 

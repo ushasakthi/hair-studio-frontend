@@ -19,6 +19,8 @@ import { SuccessMessage } from '../../../core/models/shared/success-message.serv
 import { UserAccess } from '../../../core/enums/app-enums/user.enum';
 import { StaffServicesComponent } from './staff-services/staff-services.component';
 import { ServiceViewComponent } from '../../services/service-view/service-view.component';
+import { AccessDirective } from '../../../core/directives/access.directive';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
 
 @Component({
   selector: 'app-staff-view',
@@ -28,18 +30,22 @@ import { ServiceViewComponent } from '../../services/service-view/service-view.c
     CommonModule,
     DetailOptionsComponent,
     StaffServicesComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
   templateUrl: './staff-view.component.html',
   styleUrl: './staff-view.component.scss',
 })
 export class StaffViewComponent {
+  public UserAccessEnum = UserAccess;
+  public PermissionEnum = fPermissions;
+
   isLoading: boolean = false;
   currentId: string = '';
   selectedUser: any;
 
   modalRef?: BsModalRef;
-  editPermission: any = [UserAccess.ADMIN];
+  editPermission: any = [[UserAccess.ADMIN], fPermissions.EDIT_STAFF];
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {

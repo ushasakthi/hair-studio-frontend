@@ -17,6 +17,8 @@ import { UserFormComponent } from '../user-form/user-form.component';
 import { UserAccess } from '../../../core/enums/app-enums/user.enum';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { sMsg } from '../../../core/models/shared/success-response.model';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-user-view',
@@ -25,12 +27,16 @@ import { sMsg } from '../../../core/models/shared/success-response.model';
     PageTitleComponent,
     CommonModule,
     DetailOptionsComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
   templateUrl: './user-view.component.html',
   styleUrl: './user-view.component.scss',
 })
 export class UserViewComponent {
+  public UserAccessEnum = UserAccess;
+  public PermissionEnum = fPermissions;
+
   isLoading: boolean = false;
   currentId: string = '';
   selectedUser: any;
@@ -65,7 +71,7 @@ export class UserViewComponent {
     ],
   };
 
-  editPermission: any = [UserAccess.ADMIN];
+  editPermission: any = [[UserAccess.ADMIN], fPermissions.EDIT_USER];
 
   constructor(
     private userService: UserService,

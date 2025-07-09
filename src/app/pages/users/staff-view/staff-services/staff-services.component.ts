@@ -12,15 +12,21 @@ import { ServicesService } from '../../../../core/services/app-services/services
 import { MultiselectComponent } from '../../../../shared/ui/inputs/multiselect/multiselect.component';
 import { ToastrService } from 'ngx-toastr';
 import { CreateServiceUserModel } from '../../../../core/models/service-management/service-user.model';
+import { fPermissions } from '../../../../core/enums/system/permissions.enum';
+import { UserAccess } from '../../../../core/enums/app-enums/user.enum';
+import { AccessDirective } from '../../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-staff-services',
-  imports: [CommonModule, MultiselectComponent],
+  imports: [CommonModule, MultiselectComponent, AccessDirective],
   providers: [BsModalService],
   templateUrl: './staff-services.component.html',
   styleUrl: './staff-services.component.scss',
 })
 export class StaffServicesComponent {
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
+
   isLoading: boolean = false;
 
   @Input() selectedStaff: any = null;

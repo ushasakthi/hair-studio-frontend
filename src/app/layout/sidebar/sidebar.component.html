@@ -39,6 +39,7 @@
                     *ngFor="let subItem of item?.subItems"
                   >
                     <a
+                      *ngIf="showSubMenu(subItem.permission)"
                       routerLink="{{ subItem?.link }}"
                       routerLinkActive="active"
                       [routerLinkActiveOptions]="{ exact: true }"

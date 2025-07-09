@@ -41,8 +41,13 @@ export class UserService {
   }
 
   //!--> Get users role for dropdown .........................................................................|
-  getUserRolesForDropdown(): Observable<any> {
+  getUserRoles(): Observable<any> {
     return this.http.get(this.baseUrl + `/user-roles`);
+  }
+
+  //!--> Get users role for dropdown .........................................................................|
+  getUserRolesForDropdown(): Observable<any> {
+    return this.http.get(this.baseUrl + `/user-roles/selection`);
   }
 
   //!--> Get logged user for view .........................................................................|

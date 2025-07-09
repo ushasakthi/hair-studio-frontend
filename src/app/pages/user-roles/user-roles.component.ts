@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Router } from 'express';
 import { UserAccess } from '../../core/enums/app-enums/user.enum';
 import { Behavior } from '../../core/enums/shared/behavior.enum';
 import { EvalType } from '../../core/enums/shared/filter-table.enum';
@@ -15,6 +14,9 @@ import { CommonModule } from '@angular/common';
 import { FilterTableComponent } from '../../shared/ui/common/filter-table/filter-table.component';
 import { LoaderComponent } from '../../shared/ui/common/loader/loader.component';
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
+import { Router } from '@angular/router';
+import { fPermissions } from '../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../core/directives/access.directive';
 
 @Component({
   selector: 'app-user-roles',
@@ -23,11 +25,14 @@ import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title
     PageTitleComponent,
     LoaderComponent,
     FilterTableComponent,
+    AccessDirective,
   ],
   templateUrl: './user-roles.component.html',
   styleUrl: './user-roles.component.scss',
 })
 export class UserRolesComponent {
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
   loggedUser: SavedUserModel = {} as SavedUserModel;
   isLoading: boolean = false;
 
@@ -80,7 +85,7 @@ export class UserRolesComponent {
       tContents: [
         {
           type: EvalType.TEXT,
-          value: ['name'],
+          value: ['roleName'],
         },
       ],
 
@@ -90,7 +95,10 @@ export class UserRolesComponent {
         options: {
           detail: {
             status: true,
-            permission: [UserAccess.ADMIN],
+            permission: [
+              [UserAccess.ADMIN],
+              [fPermissions.VIEW_USER_ROLE_DETAILS],
+            ],
           },
         },
       },
@@ -107,7 +115,8 @@ export class UserRolesComponent {
 
   constructor(
     private userService: UserService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -119,7 +128,7 @@ export class UserRolesComponent {
   //!--> Get user roles list........................................................................|
   getUserRoles() {
     this.isLoading = true;
-    this.userService.getUserRolesForDropdown().subscribe({
+    this.userService.getUserRoles().subscribe({
       next: (res) => {
         this.filterTable.tableItems.tDescriptions = res;
         this.isLoading = false;
@@ -134,6 +143,7 @@ export class UserRolesComponent {
   //!--> Filter table actions....................................................................|
   async do_TableAction(option: TAction) {
     if (option.action === 'detail') {
+      this.router.navigate([`/user-management/roles/detail/${option.id}`]);
     }
   }
 }
