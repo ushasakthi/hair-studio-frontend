@@ -142,6 +142,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: [fPermissions.VIEW_SERVICE_LIST],
         },
       },
 
@@ -156,6 +157,7 @@ export const routes: Routes = [
             UserAccess.HAIR_DRESSER,
             UserAccess.CUSTOMER,
           ],
+          number: [fPermissions.VIEW_BOOKING_LIST],
         },
       },
 
@@ -164,7 +166,8 @@ export const routes: Routes = [
         component: AddBookingComponent,
         canActivate: [RouteGuard],
         data: {
-          permission: [UserAccess.ADMIN],
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.ADD_BOOKING],
         },
       },
 
@@ -174,6 +177,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.VIEW_BOOKING_DETAILS],
         },
       },
 
@@ -184,6 +188,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: 0,
         },
       },
 
@@ -193,6 +198,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
+          number: 0,
         },
       },
     ],
