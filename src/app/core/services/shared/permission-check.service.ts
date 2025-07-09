@@ -34,20 +34,18 @@ export class PermissionCheckService {
     const userData: SavedUserModel = JSON.parse(activeUser || '');
 
     if (permNo == 0) {
-      console.log(permNo);
-
       return true;
-    }
-
-    const hasAdmin = roles.includes(UserAccess.ADMIN);
-    if (hasAdmin) {
-      return this.confirmAdmin(permNo);
     }
 
     if (userData.userType != UserAccess.ADMIN) {
       return this.confirm(
         roles.filter((role: any) => role !== UserAccess.ADMIN)
       );
+    }
+
+    const hasAdmin = roles.includes(UserAccess.ADMIN);
+    if (hasAdmin) {
+      return this.confirmAdmin(permNo);
     }
 
     return true;

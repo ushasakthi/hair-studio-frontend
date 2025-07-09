@@ -32,6 +32,9 @@ import { DropdownComponent } from '../../../shared/ui/inputs/dropdown/dropdown.c
 import { UserService } from '../../../core/services/app-services/user.service';
 import { ServiceUsersService } from '../../../core/services/app-services/service-users.service';
 import { calendarOptionsData } from './utils/_data';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
+import { SavedUserModel } from '../../../core/models/user-management/user.model';
+import { AuthenticationService } from '../../../core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-add-booking',
@@ -48,6 +51,11 @@ import { calendarOptionsData } from './utils/_data';
   styleUrl: './add-booking.component.scss',
 })
 export class AddBookingComponent {
+  loggedUser: SavedUserModel = {} as SavedUserModel;
+
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
+
   isLoading: boolean = false;
   public isSubmitting: boolean = false;
 
@@ -103,18 +111,21 @@ export class AddBookingComponent {
     private modalService: BsModalService,
     private servicesService: ServicesService,
     private usersService: UserService,
-    private serviceUserService: ServiceUsersService
+    private serviceUserService: ServiceUsersService,
+    private authService: AuthenticationService
   ) {}
 
   //!-->
   ngOnInit() {
+    this.loggedUser = this.authService.loggedUser;
+
     this.getDropdownValues();
     this.calendarOptions.dateClick = (arg) => this.open_CreateBooking(arg);
     this.getCalendarEvents();
   }
 
   getCalendarEvents() {
-    this.bookingService.getCalendarEvents().subscribe({
+    this.bookingService.getCalendarEvents(this.loggedUser.userType).subscribe({
       next: (res: any) => {
         this.calendarOptions.events = res;
       },
@@ -196,6 +207,12 @@ export class AddBookingComponent {
   open_CreateBooking(selectedDate: any) {
     this.bookingForm.reset();
     this.slots = [];
+
+    if (this.loggedUser.userType == UserType.CUSTOMER) {
+      this.bookingForm.patchValue({
+        customerId: this.activeCustomers[0]._id,
+      });
+    }
 
     this.bookingForm.patchValue({ bookingDate: selectedDate?.dateStr });
     const initialState = {

@@ -12,10 +12,13 @@ import { CommonModule } from '@angular/common';
 import { BookingStatus } from '../../../core/enums/app-enums/booking.enum';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { ToastrService } from 'ngx-toastr';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
+import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { AccessDirective } from '../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-appointment-view',
-  imports: [CommonModule, LoaderComponent, PageTitleComponent],
+  imports: [CommonModule, LoaderComponent, PageTitleComponent, AccessDirective],
   templateUrl: './appointment-view.component.html',
   styleUrl: './appointment-view.component.scss',
 })
@@ -24,6 +27,9 @@ export class AppointmentViewComponent {
   currentId: string = '';
   appointment_details: any;
   bookingSlots: any = [];
+
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {

@@ -4,10 +4,13 @@ import { CommonModule } from '@angular/common';
 import moment from 'moment';
 import { BookingStatus } from '../../../core/enums/app-enums/booking.enum';
 import { RouterLink } from '@angular/router';
+import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { fPermissions } from '../../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-todays-appointment',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, AccessDirective],
   templateUrl: './todays-appointment.component.html',
   styleUrl: './todays-appointment.component.scss',
 })
@@ -15,6 +18,9 @@ export class TodaysAppointmentComponent implements OnChanges {
   @Input() selectedDate?: string;
   @Input() appointmentLists? = [];
   @Input() isListLoading: boolean = false;
+
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
 
   cardTitle: string = "Today's Appointments";
 

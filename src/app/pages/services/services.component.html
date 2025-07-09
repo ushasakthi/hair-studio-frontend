@@ -10,6 +10,7 @@
     ></app-page-title>
 
     <app-filter-table
+      [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.VIEW_SERVICE_LIST]]"
       [tableOptions]="filterTable"
       (actionSetter)="do_TableAction($event)"
     ></app-filter-table>

@@ -23,19 +23,6 @@ export class RouteGuard {
     const permission: UserAccess[] = route.data['permission'];
     const number: [] = route.data['number'];
 
-    const hasAdmin = permission.includes(UserAccess.ADMIN);
-
-    // If ADMIN is in the roles, use admin check
-    if (hasAdmin) {
-      const isAdminAllowed = this.permissionCheckService.confirmAdmin(number);
-
-      if (!isAdminAllowed) {
-        this.authenticationService.logout();
-        this.router.navigate(['/account/login']);
-        return false;
-      }
-    }
-
     // Only CUSTOMER and HAIR_DRESSER will be passed here
     if (userData.userType != UserAccess.ADMIN) {
       const isAllowed = this.permissionCheckService.confirm(
@@ -43,6 +30,21 @@ export class RouteGuard {
       );
 
       if (!isAllowed) {
+        this.authenticationService.logout();
+        this.router.navigate(['/account/login']);
+        return false;
+      }
+
+      return true;
+    }
+
+    const hasAdmin = permission.includes(UserAccess.ADMIN);
+
+    // If ADMIN is in the roles, use admin check
+    if (hasAdmin) {
+      const isAdminAllowed = this.permissionCheckService.confirmAdmin(number);
+
+      if (!isAdminAllowed) {
         this.authenticationService.logout();
         this.router.navigate(['/account/login']);
         return false;

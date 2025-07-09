@@ -20,6 +20,10 @@ import {
 import { UserAccess } from '../../core/enums/app-enums/user.enum';
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
 import { TodaysAppointmentComponent } from './todays-appointment/todays-appointment.component';
+import { AccessDirective } from '../../core/directives/access.directive';
+import { fPermissions } from '../../core/enums/system/permissions.enum';
+import { SavedUserModel } from '../../core/models/user-management/user.model';
+import { AuthenticationService } from '../../core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-appointments',
@@ -30,6 +34,7 @@ import { TodaysAppointmentComponent } from './todays-appointment/todays-appointm
     RouterLink,
     PageTitleComponent,
     TodaysAppointmentComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
 
@@ -37,6 +42,10 @@ import { TodaysAppointmentComponent } from './todays-appointment/todays-appointm
   styleUrl: './appointments.component.scss',
 })
 export class AppointmentsComponent {
+  loggedUser: SavedUserModel = {} as SavedUserModel;
+
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
   moment = moment;
   isLoading: boolean = false;
 
@@ -87,10 +96,12 @@ export class AppointmentsComponent {
     private modalService: BsModalService,
     private toastr: ToastrService,
     private bookingService: BookingService,
-    private successMessage: SuccessMessage
+    private successMessage: SuccessMessage,
+    private authService: AuthenticationService
   ) {}
 
   ngOnInit() {
+    this.loggedUser = this.authService.loggedUser;
     this.getAppointmentLists();
   }
 
@@ -98,6 +109,7 @@ export class AppointmentsComponent {
     this.isLoading = true;
     this.bookingService
       .getDateWiseBooking(
+        this.loggedUser.userType,
         moment(this.getBookingForm.get('date')?.value).format('YYYY-MM-DD') ||
           ''
       )

@@ -24,16 +24,23 @@
             [formControl]="getBookingForm.controls.date"
             (onSelect)="getAppointmentLists()"
           />
-          <button
-            class="add-btn d-inline-block transition fw-medium border-radius mt-10 ml-auto"
-            type="button"
-            [routerLink]="'/booking-management/appointments/add'"
+          <span
+            [Access]="[
+              [UserAccessEnum.ADMIN, UserAccessEnum.CUSTOMER],
+              [PermissionEnum.ADD_BOOKING]
+            ]"
           >
-            <span class="position-relative">
-              <i class="material-symbols-outlined"> add </i>
-              Booking
-            </span>
-          </button>
+            <button
+              class="add-btn d-inline-block transition fw-medium border-radius mt-10 ml-auto"
+              type="button"
+              [routerLink]="'/booking-management/appointments/add'"
+            >
+              <span class="position-relative">
+                <i class="material-symbols-outlined"> add </i>
+                Booking
+              </span>
+            </button>
+          </span>
         </div>
       </div>
     </div>

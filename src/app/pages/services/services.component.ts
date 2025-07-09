@@ -18,6 +18,8 @@ import { LoaderComponent } from '../../shared/ui/common/loader/loader.component'
 import { PageTitleComponent } from '../../shared/ui/common/page-title/page-title.component';
 import { SuccessMessage } from '../../core/models/shared/success-message.service';
 import { sMsg } from '../../core/models/shared/success-response.model';
+import { fPermissions } from '../../core/enums/system/permissions.enum';
+import { AccessDirective } from '../../core/directives/access.directive';
 
 @Component({
   selector: 'app-services',
@@ -26,12 +28,15 @@ import { sMsg } from '../../core/models/shared/success-response.model';
     PageTitleComponent,
     LoaderComponent,
     FilterTableComponent,
+    AccessDirective,
   ],
   providers: [BsModalService],
   templateUrl: './services.component.html',
   styleUrl: './services.component.scss',
 })
 export class ServicesComponent {
+  UserAccessEnum = UserAccess;
+  PermissionEnum = fPermissions;
   loggedUser: SavedUserModel = {} as SavedUserModel;
   currentPage: number = 1;
   isLoading: boolean = false;
@@ -43,7 +48,7 @@ export class ServicesComponent {
     title: 'Services',
     button: {
       show: true,
-      permission: [UserAccess.ADMIN],
+      permission: [[UserAccess.ADMIN], [fPermissions.ADD_SERVICE]],
       action: OpenType.OPEN_POPUP,
       name: 'Create Service',
       target: Behavior.CREATE_MODE,
@@ -113,12 +118,12 @@ export class ServicesComponent {
         target: 'service',
         options: {
           detail: {
-            status: true,
-            permission: [UserAccess.ADMIN],
+            status: false,
+            permission: [[UserAccess.ADMIN], [fPermissions.EDIT_SERVICE]],
           },
           edit: {
             status: true,
-            permission: [UserAccess.ADMIN],
+            permission: [[UserAccess.ADMIN], [fPermissions.EDIT_SERVICE]],
           },
           delete: {
             status: false,
@@ -126,7 +131,10 @@ export class ServicesComponent {
           },
           disable: {
             status: true,
-            permission: [UserAccess.ADMIN],
+            permission: [
+              [UserAccess.ADMIN],
+              [fPermissions.ENABLE_DISABLE_SERVICE],
+            ],
           },
         },
       },

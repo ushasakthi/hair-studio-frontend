@@ -21,13 +21,13 @@
                 <span
                   class="badge pill-badge rounded-pill"
                   [ngClass]="{
-                    'text-bg-dark': list.status == BookingStatusEnum.PENDING,
+                    'text-bg-dark': list?.status == BookingStatusEnum.PENDING,
                     'text-bg-info':
-                      list.status == BookingStatusEnum.CONFIRM,
-                    'text-bg-danger': list.status == BookingStatusEnum.CANCEL,
-                    'text-bg-primary': list.status == BookingStatusEnum.ACTIVE,
-                    'text-bg-success': list.status == BookingStatusEnum.COMPLETE,
-                    'text-bg-warning': list.status == BookingStatusEnum.RESCHEDULE,
+                      list?.status == BookingStatusEnum.CONFIRM,
+                    'text-bg-danger': list?.status == BookingStatusEnum.CANCEL,
+                    'text-bg-primary': list?.status == BookingStatusEnum.ACTIVE,
+                    'text-bg-success': list?.status == BookingStatusEnum.COMPLETE,
+                    'text-bg-warning': list?.status == BookingStatusEnum.RESCHEDULE,
 
                   }"
                 >
@@ -42,12 +42,19 @@
               </span>
             </div>
           </div>
-          <a
-            class="btn btn-primary"
-            [routerLink]="['/booking-management/appointments', list.id]"
+          <span
+            [Access]="[
+              [UserAccessEnum.ADMIN, UserAccessEnum.CUSTOMER],
+              [PermissionEnum.VIEW_BOOKING_DETAILS]
+            ]"
           >
-            View Details
-          </a>
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/booking-management/appointments', list?.id]"
+            >
+              View Details
+            </a>
+          </span>
         </div>
       </div>
       <!-- No appointments message -->

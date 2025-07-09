@@ -10,7 +10,7 @@ export const MENU: MenuItem[] = [
     link: '/home',
     permission: [
       [UserAccess.ADMIN, UserAccess.HAIR_DRESSER, UserAccess.CUSTOMER],
-      0,
+      [0],
     ],
   },
   {
@@ -18,7 +18,7 @@ export const MENU: MenuItem[] = [
     label: 'Customers',
     icon: 'fas fa-users',
     link: `/user-management/users/${UserType.CUSTOMER}`,
-    permission: [[UserAccess.ADMIN], fPermissions.VIEW_CUSTOMER_LIST],
+    permission: [[UserAccess.ADMIN], [fPermissions.VIEW_CUSTOMER_LIST]],
   },
 
   {
@@ -26,7 +26,7 @@ export const MENU: MenuItem[] = [
     label: 'Services',
     icon: 'fas fa-hand-holding-heart',
     link: `/service-management/services`,
-    permission: [[UserAccess.ADMIN], 0],
+    permission: [[UserAccess.ADMIN], [fPermissions.VIEW_CUSTOMER_LIST]],
   },
 
   {
@@ -36,7 +36,7 @@ export const MENU: MenuItem[] = [
     link: `/booking-management/appointments`,
     permission: [
       [UserAccess.ADMIN, UserAccess.HAIR_DRESSER, UserAccess.CUSTOMER],
-      0,
+      [fPermissions.VIEW_BOOKING_LIST],
     ],
   },
 
@@ -45,7 +45,7 @@ export const MENU: MenuItem[] = [
     label: 'Staffs',
     icon: 'fas fa-user-tie',
     link: `/user-management/users/${UserType.HAIR_DRESSER}`,
-    permission: [[UserAccess.ADMIN], 0],
+    permission: [[UserAccess.ADMIN], [fPermissions.VIEW_STAFF_LIST]],
   },
 
   {
@@ -53,7 +53,7 @@ export const MENU: MenuItem[] = [
     label: 'Invoices',
     icon: 'fas fa-copy',
     link: `/`,
-    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], 0],
+    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], [0]],
   },
 
   {
@@ -61,7 +61,7 @@ export const MENU: MenuItem[] = [
     label: 'Payments',
     icon: 'fas fa-receipt',
     link: `/`,
-    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], 0],
+    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], [0]],
   },
 
   {
