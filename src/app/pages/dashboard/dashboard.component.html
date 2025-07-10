@@ -6,7 +6,7 @@
       <div class="welcome-content">
         <div class="content">
           <h5 class="fw-semibold text-white">
-            Good Morning, <span>{{ loggedUser().name }}!</span>
+            Good Morning, <span>{{ loggedUser.name }}!</span>
           </h5>
           <p>Your work this week is Awesome.</p>
           <div class="border-top"></div>
@@ -18,21 +18,19 @@
       </div>
     </div>
   </div>
+</div>
 
+<div class="row" [Access]="[[UserAccessEnum.ADMIN], [0]]">
   <div class="col-lg-3">
     <div class="box bg-primary-50 border-radius">
-      <div class="d-flex align-items-center">
+      <div class="d-flex">
         <div class="icon text-primary lh-1">
           <i class="material-symbols-outlined"> stacks</i>
         </div>
         <div>
           <span class="d-block"> Confirmed Bookings </span>
-          <h5 class="mb-0">7</h5>
+          <h5 class="mb-0">{{ counters?.totalConfirmBookings }}</h5>
         </div>
-      </div>
-      <div class="info d-flex align-items-center justify-content-between">
-        <span class="sub-title d-block"> Bookings this month </span>
-        <span class="info-badge d-inline-block"> +2% </span>
       </div>
     </div>
   </div>
@@ -44,13 +42,9 @@
           <i class="material-symbols-outlined"> group </i>
         </div>
         <div>
-          <span class="d-block"> Total Customers </span>
-          <h5 class="mb-0">8</h5>
+          <span class="d-block"> New Customers </span>
+          <h5 class="mb-0">{{ counters?.customersCount }}</h5>
         </div>
-      </div>
-      <div class="info d-flex align-items-center justify-content-between">
-        <span class="sub-title d-block"> Customer this month </span>
-        <span class="info-badge d-inline-block"> +5% </span>
       </div>
     </div>
   </div>
@@ -63,12 +57,8 @@
         </div>
         <div>
           <span class="d-block"> Completed Bookingss </span>
-          <h5 class="mb-0">3</h5>
+          <h5 class="mb-0">{{ counters?.completedBookings }}</h5>
         </div>
-      </div>
-      <div class="info d-flex align-items-center justify-content-between">
-        <span class="sub-title d-block"> Completed this month </span>
-        <span class="info-badge down d-inline-block"> -2% </span>
       </div>
     </div>
   </div>
@@ -80,12 +70,8 @@
         </div>
         <div>
           <span class="d-block"> Total Sales </span>
-          <h5 class="mb-0">Rs 8500</h5>
+          <h5 class="mb-0">Rs {{ counters?.salesTotal | number : "2.2-2" }}</h5>
         </div>
-      </div>
-      <div class="info d-flex align-items-center justify-content-between">
-        <span class="sub-title d-block"> Sales this Month </span>
-        <span class="info-badge d-inline-block"> +5% </span>
       </div>
     </div>
   </div>
@@ -96,5 +82,85 @@
       [title]="'Status By Bookings'"
       [chartLoading]="isBookingBarChartLoading"
     />
+  </div>
+</div>
+
+<div
+  class="row"
+  *ngIf="
+    loggedUser?.userType == UserAccessEnum.HAIR_DRESSER ||
+    loggedUser?.userType == UserAccessEnum.CUSTOMER
+  "
+>
+  <div class="col-lg-6">
+    <app-bar-chart
+      chartId="staffBooking"
+      [chartData]="staffBookingChartData"
+      [title]="'Confirmed Bookings by Week'"
+      [chartLoading]="isBookingBarChartLoading"
+    />
+  </div>
+  <div class="col-lg-6">
+    <div class="card recent-appointments-card">
+      <h4>Recent Appointement</h4>
+      <div class="card-content">
+        <div class="appointments-list position-relative">
+          <ng-scrollbar visibility="visible">
+            <div
+              class="appointment-item position-relative border-radius"
+              *ngFor="let list of appointmentLists; let i = index"
+            >
+              <div class="d-flex justify-content-between">
+                <div class="info">
+                  <span class="d-block text-black fw-medium">
+                    {{ list?.slotFromTime }} - {{ list?.slotToTime }}
+                  </span>
+                  <span class="title d-block text-primary fw-semibold">
+                    {{ list?.serviceName }}
+                  </span>
+                </div>
+                <div class="status">
+                  <span
+                    class="badge pill-badge rounded-pill"
+                    [ngClass]="{
+                    'text-bg-dark': list?.status == BookingStatusEnum.PENDING,
+                    'text-bg-info':
+                      list?.status == BookingStatusEnum.CONFIRM,
+                    'text-bg-danger': list?.status == BookingStatusEnum.CANCEL,
+                    'text-bg-primary': list?.status == BookingStatusEnum.ACTIVE,
+                    'text-bg-success': list?.status == BookingStatusEnum.COMPLETE,
+                    'text-bg-warning': list?.status == BookingStatusEnum.RESCHEDULE,
+
+                  }"
+                  >
+                    {{ list?.status }}
+                  </span>
+                </div>
+              </div>
+              <div
+                class="user-info d-sm-flex d-lg-block d-xxl-flex justify-content-between"
+              >
+                <div class="user d-flex align-items-center">
+                  <div>
+                    <span class="d-block text-xs"> Client </span>
+                    <span class="d-block text-black fw-semibold">
+                      {{ list?.clientName }}
+                    </span>
+                  </div>
+                </div>
+                <div class="user d-flex align-items-center">
+                  <div>
+                    <span class="d-block text-xs"> Served by </span>
+                    <span class="d-block text-black fw-semibold">
+                      {{ list?.staffName }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-scrollbar>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

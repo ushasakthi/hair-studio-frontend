@@ -54,45 +54,134 @@
   }
 }
 
+.box {
+  padding: 22px 20px;
+  margin-bottom: 25px;
+  min-height: 130px; // Ensures consistent box height
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
 
+  .icon {
+    margin-right: 10px;
 
- .box {
-   padding: 22px 20px;
-   margin-bottom: 25px;
+    i {
+      font-size: 40px;
+    }
+  }
 
-   .icon {
-     margin-right: 10px;
+  h5 {
+    font-size: 20px;
+    margin-top: 2px;
+  }
 
-     i {
-       font-size: 40px;
-     }
-   }
+  .info {
+    margin-top: 25px;
 
-   h5 {
-     font-size: 20px;
-     margin-top: 2px;
-   }
+    .sub-title {
+      font-size: 13px;
+    }
 
-   .info {
-     margin-top: 25px;
+    .info-badge {
+      font-size: 13px;
+      color: #1e8308;
+      padding: 1px 8.3px;
+      border-radius: 100px;
+      border: 1px solid #82fc5a;
+      background-color: #d8ffc8;
 
-     .sub-title {
-       font-size: 13px;
-     }
+      &.down {
+        border-color: #ffcea9;
+        color: var(--dangerColor);
+        background-color: #ffe1dd;
+      }
+    }
+  }
+}
 
-     .info-badge {
-       font-size: 13px;
-       color: #1E8308;
-       padding: 1px 8.3px;
-       border-radius: 100px;
-       border: 1px solid #82FC5A;
-       background-color: #D8FFC8;
+.d-none {
+  display: none;
+}
 
-       &.down {
-         border-color: #FFCEA9;
-         color: var(--dangerColor);
-         background-color: #FFE1DD;
-       }
-     }
-   }
- }
+.recent-appointments-card {
+  .card-content {
+    .appointments-list {
+      height: 345px;
+      margin-left: -25px;
+
+      .appointment-item {
+        padding: 20px;
+        background-color: #dde4ff;
+        margin: {
+          top: 20px;
+          left: 25px;
+        }
+
+        .info {
+          .title {
+            margin-top: 4px;
+          }
+        }
+
+        .user-info {
+          margin-top: 15px;
+
+          .user {
+            gap: 8px;
+
+            span {
+              font-size: 13px;
+
+              &.text-xs {
+                margin-bottom: -2px;
+              }
+            }
+          }
+        }
+        &:first-child {
+          margin-top: 0;
+
+          &::before {
+            margin-top: 0;
+          }
+        }
+        &::before {
+          top: 0;
+          bottom: 0;
+          width: 1px;
+          content: "";
+          left: -28px;
+          margin-top: -20px;
+          position: absolute;
+          background: var(--borderColor);
+        }
+        &:nth-child(2),
+        &:nth-child(4),
+        &:nth-child(6) {
+          background-color: #f3e8ff;
+        }
+      }
+    }
+  }
+}
+::ng-deep {
+  .recent-appointments-card {
+    .card-content {
+      .appointments-list {
+        margin-right: -28px;
+
+        .ng-scrollbar {
+          margin-left: -3px;
+        }
+        .ng-scroll-content {
+          padding: 0;
+          --_track-y-thickness: 3px;
+          padding: {
+            right: 25px;
+            left: 13px;
+          }
+        }
+      }
+    }
+  }
+}

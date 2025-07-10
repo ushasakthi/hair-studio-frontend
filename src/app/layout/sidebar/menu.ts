@@ -80,13 +80,16 @@ export const MENU: MenuItem[] = [
         id: 81,
         label: 'Booking Summary',
         link: `/reports/booking-summary-report`,
-        permission: [[UserAccess.ADMIN], [0]],
+        permission: [[UserAccess.ADMIN], [fPermissions.BOOKING_SUMMARY_REPORT]],
       },
       {
         id: 82,
         label: 'Payment Collection',
         link: `/reports/payment-collection-report`,
-        permission: [[UserAccess.ADMIN], [0]],
+        permission: [
+          [UserAccess.ADMIN],
+          [fPermissions.PAYMENT_COLLECTION_REPORT],
+        ],
       },
     ],
   },
