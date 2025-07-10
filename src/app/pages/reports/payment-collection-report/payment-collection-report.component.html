@@ -6,6 +6,43 @@
   <div class="row">
     <app-page-title [content]="headerItems"></app-page-title>
 
+    <div class="col-12 mb-3 d-print-none">
+      <div class="card">
+        <div class="card-content">
+          <div class="row">
+            <div class="col-lg-3">
+              <app-date-picker
+                [control]="reportForm.controls.startDate"
+                inputId="startDate"
+                type="text"
+                label="Start Date"
+                placeHolder="Start Date"
+                emptyError="Start Date cannot be empty"
+                validationError="Please select a valid date"
+                [isSubmit]="isSubmitting"
+                [mandatory]="true"
+                (dateChange)="onStartDateChange($event)"
+              />
+            </div>
+
+            <div class="col-lg-3">
+              <app-date-picker
+                [control]="reportForm.controls.endDate"
+                inputId="endDate"
+                type="text"
+                label="End Date"
+                placeHolder="End Date"
+                emptyError="End Date cannot be empty"
+                validationError="Please select a valid date"
+                [isSubmit]="isSubmitting"
+                [mandatory]="true"
+                (dateChange)="onEndDateChange($event)"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Print Button -->
     <div class="col-12 mb-3 d-print-none">
       <button class="btn btn-primary" (click)="printReport()">
@@ -14,117 +51,78 @@
     </div>
 
     <div class="col-lg-12" id="print-section">
-      <div
-        class="card mb-25 border-radius d-block bg-white border-0 shadow-none"
-      >
-        <div class="card-header">
-          <div class="card-title">
-            <h5 class="mb-0">Payment Collection Report</h5>
-          </div>
-        </div>
-        <div class="card-content">
-          <div class="chart">
-            <div id="distributed_column_chart"></div>
-          </div>
+      <div class="card">
+        <div class="d-print-none">
+          <app-bar-chart
+            chartId="staffBooking"
+            [chartData]="paymentChartData"
+            [title]="'Payments by Services'"
+            [chartLoading]="isChartLoading"
+          />
         </div>
 
         <div class="card-content m-4">
-          <div class="table-style-two">
-            <div class="basic-table table-responsive">
-              <table class="table mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      No
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Payment Code
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Invoice Code
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Booking ID
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Client
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Service
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Payment Date
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Paid Amount
-                    </th>
-                    <th scope="col" class="fw-medium text-center column-width">
-                      Status
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="text-center column-width px-1">1</td>
-                    <td class="text-center column-width px-1">TXN/2025/0001</td>
-                    <td class="text-center column-width px-1">INV/2025/0001</td>
-                    <td class="text-center column-width px-1">B-0000001</td>
-                    <td class="text-center column-width px-1">Customer 1</td>
-                    <td class="text-center column-width px-1">
-                      Guest Look Makeup
-                    </td>
-                    <td class="text-center column-width px-1">2025-06-15</td>
-                    <td class="text-center column-width px-1">10000</td>
-                    <td class="text-center column-width px-1">
-                      <span class="badge completed"> Paid </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="text-center column-width px-1">2</td>
-                    <td class="text-center column-width px-1">TXN/2025/0002</td>
-                    <td class="text-center column-width px-1">INV/2025/0002</td>
-                    <td class="text-center column-width px-1">B-0000002</td>
-                    <td class="text-center column-width px-1">Customer 2</td>
-                    <td class="text-center column-width px-1">
-                      Haircut & Styling
-                    </td>
-                    <td class="text-center column-width px-1">2025-06-20</td>
-                    <td class="text-center column-width px-1">7000</td>
-                    <td class="text-center column-width px-1">
-                      <span class="badge completed"> Paid </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="text-center column-width px-1">3</td>
-                    <td class="text-center column-width px-1">TXN/2025/0003</td>
-                    <td class="text-center column-width px-1">INV/2025/0003</td>
-                    <td class="text-center column-width px-1">B-0000004</td>
-                    <td class="text-center column-width px-1">Customer 1</td>
-                    <td class="text-center column-width px-1">Pedicure</td>
-                    <td class="text-center column-width px-1">2025-06-25</td>
-                    <td class="text-center column-width px-1">4500</td>
-                    <td class="text-center column-width px-1">
-                      <span class="badge completed"> Paid </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="text-center column-width px-1">4</td>
-                    <td class="text-center column-width px-1">TXN/2025/0004</td>
-                    <td class="text-center column-width px-1">INV/2025/0004</td>
-                    <td class="text-center column-width px-1">B-0000005</td>
-                    <td class="text-center column-width px-1">Customer 3</td>
-                    <td class="text-center column-width px-1">
-                      Facial Treatment
-                    </td>
-                    <td class="text-center column-width px-1">2025-06-26</td>
-                    <td class="text-center column-width px-1">8000</td>
-                    <td class="text-center column-width px-1">
-                      <span class="badge completed"> Paid </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="basic-table table-responsive">
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col" class="fw-medium text-center">No</th>
+                  <th scope="col" class="fw-medium text-center">
+                    Payment Code
+                  </th>
+                  <th scope="col" class="fw-medium text-center">
+                    Invoice Code
+                  </th>
+                  <th scope="col" class="fw-medium text-center">Booking ID</th>
+                  <th scope="col" class="fw-medium text-center">Client</th>
+                  <th scope="col" class="fw-medium text-center">Service</th>
+                  <th scope="col" class="fw-medium text-center">
+                    Payment Date
+                  </th>
+                  <th scope="col" class="fw-medium text-center">Paid Amount</th>
+                  <th scope="col" class="fw-medium text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of reportData; let i = index">
+                  <td class="text-center">{{ i + 1 }}</td>
+                  <td class="text-center">
+                    {{ item.txnCode }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.invoiceCode }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.bookingCode }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.customerName }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.serviceName }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.paymentDate | date : "YYYY-MM-dd" }}
+                  </td>
+                  <td class="text-center">
+                    {{ item.paidAmount }}
+                  </td>
+                  <td class="text-center">
+                    <span
+                      class="badge pill-badge rounded-pill"
+                      [ngClass]="{
+                          'text-bg-warning': item?.status == PaymentStatusEnum.PENDING,
+                          'text-bg-info': item?.status == PaymentStatusEnum.CONFIRM,
+                          'text-bg-danger': item?.status == PaymentStatusEnum.CANCEL,
+                          'text-bg-success': item?.status == PaymentStatusEnum.RECEIVED,
+                      }"
+                    >
+                      {{ item?.status }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

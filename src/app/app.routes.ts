@@ -234,7 +234,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
-          number: 0,
+          number: [fPermissions.BOOKING_SUMMARY_REPORT],
         },
       },
 
@@ -244,7 +244,7 @@ export const routes: Routes = [
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN],
-          number: 0,
+          number: [fPermissions.PAYMENT_COLLECTION_REPORT],
         },
       },
     ],

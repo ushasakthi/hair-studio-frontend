@@ -6,7 +6,7 @@
       <div class="welcome-content">
         <div class="content">
           <h5 class="fw-semibold text-white">
-            Good Morning, <span>{{ loggedUser.name }}!</span>
+            {{ greeting() }}, <span>{{ loggedUser.name }}!</span>
           </h5>
           <p>Your work this week is Awesome.</p>
           <div class="border-top"></div>
@@ -157,6 +157,19 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- No appointments message -->
+            <div
+              *ngIf="appointmentLists.length === 0"
+              class="no-appointments text-center py-5"
+              style="color: #888; font-size: 1.2rem"
+            >
+              <i
+                class="fas fa-calendar"
+                style="font-size: 2rem; display: block; margin-bottom: 0.5rem"
+              ></i>
+              No appointments made for today.
             </div>
           </ng-scrollbar>
         </div>

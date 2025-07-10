@@ -1,11 +1,3 @@
-.chart {
-  margin: {
-    top: -20px;
-    left: -13px;
-    bottom: -20px !important;
-  }
-}
-
 // Print styles
 @media print {
   body * {
@@ -31,44 +23,43 @@
     display: none !important;
   }
 
-  .card {
-    border: 1px solid #ddd !important;
-    box-shadow: none !important;
-    margin-bottom: 20px !important;
-  }
-
-  .table {
+  body {
     font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  * {
+    color: black !important;
   }
 
-  .badge {
-    border: 1px solid #000 !important;
-    color: #000 !important;
-    background: transparent !important;
+  .container-fluid,
+  .row,
+  .col-lg-12,
+  .col-12,
+  #print-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #print-section .card {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  #print-section .m-4 {
+    margin: 0 !important;
+  }
+  #print-section .table-responsive {
+    overflow: visible !important;
   }
 
-  .badge.completed {
-    background: #ffffff !important;
-    color: #155724 !important;
-  }
-
-  .badge.cancelled {
-    background: #f8d7da !important;
-    color: #721c24 !important;
-  }
-
-  .badge.confirmed {
-    background: #d1ecf1 !important;
-    color: #0c5460 !important;
-  }
-
-  .badge.pending {
-    background: #fff3cd !important;
-    color: #856404 !important;
-  }
-
-  /* If using canvas, ensure it is not hidden */
-  canvas {
+  #print-section app-bar-chart,
+  #print-section canvas,
+  #print-section svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
     display: block !important;
   }
 }

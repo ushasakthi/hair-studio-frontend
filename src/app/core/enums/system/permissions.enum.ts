@@ -52,6 +52,10 @@ export enum fPermissions {
   VIEW_PAYMENT_LIST = 70,
   VIEW_PAYMENT_DETAILS = 71,
   UPDATE_PAYMENT_STATUS = 72,
+
+  // Reports
+  BOOKING_SUMMARY_REPORT = 80,
+  PAYMENT_COLLECTION_REPORT = 81,
 }
 
 // [Access]="[

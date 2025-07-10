@@ -54,9 +54,23 @@ export class DashboardComponent {
       this.getBookingStatusGraphDetails();
       this.getCounters();
     }
-    if (this.loggedUser.userType == UserType.HAIR_DRESSER) {
+    if (
+      this.loggedUser.userType == UserType.HAIR_DRESSER ||
+      this.loggedUser.userType == UserType.CUSTOMER
+    ) {
       this.getStaffGraph();
       this.getAppointmentLists();
+    }
+  }
+
+  greeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      return 'Good Morning';
+    } else if (hour < 18) {
+      return 'Good Afternoon';
+    } else {
+      return 'Good Evening';
     }
   }
 
