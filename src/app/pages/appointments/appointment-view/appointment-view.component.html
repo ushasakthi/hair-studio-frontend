@@ -249,7 +249,7 @@
                       class="d-block position-relative"
                       *ngIf="appointment_details?.invoiceId != null"
                       [routerLink]="[
-                        '/booking-management/appointments',
+                        '/collection-management/invoice',
                         appointment_details?.invoiceId?._id
                       ]"
                     >
@@ -264,7 +264,24 @@
                 >
                   <span class="d-block"> Payment </span>
                   <span class="d-block">
-                    <span class="text-black">-</span>
+                    <span class="d-block">
+                      <span
+                        class="text-black"
+                        *ngIf="appointment_details?.paymentId == null"
+                        >-</span
+                      >
+
+                      <a
+                        class="d-block position-relative"
+                        *ngIf="appointment_details?.paymentId != null"
+                        [routerLink]="[
+                          '/collection-management/payment',
+                          appointment_details?.paymentId?._id
+                        ]"
+                      >
+                        {{ appointment_details?.paymentId?.txnCode }}
+                      </a>
+                    </span>
                   </span>
                 </div>
               </div>

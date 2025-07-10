@@ -17,7 +17,7 @@ export class InvoiceService {
 
   //!--> Update Invoice Status ......................................................................................|
   updateInvoiceStatus(id: string, status: string): Observable<any> {
-    return this.http.put(this.baseUrl + `/${id}/${status}/change-status`, {});
+    return this.http.post(this.baseUrl + `/${id}/invoice-status`, { status });
   }
 
   //!--> Get single invoices for view .........................................................................|

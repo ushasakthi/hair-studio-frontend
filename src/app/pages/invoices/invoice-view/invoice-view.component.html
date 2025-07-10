@@ -36,7 +36,7 @@
       </div>
     </div>
 
-    <div class="col-lg-12">
+    <div class="col-lg-12" id="print-section">
       <div
         class="invoice-details-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
       >
@@ -81,6 +81,25 @@
                 <span class="text-black">{{
                   invoice_details?.createdBy?.name
                 }}</span>
+              </span>
+
+              <span
+                class="title d-block text-body"
+                *ngIf="invoice_details?.paymentId != null"
+              >
+                Payment:
+                <span class="text-black">
+                  <a
+                    class="position-relative"
+                    *ngIf="invoice_details?.paymentId != null"
+                    [routerLink]="[
+                      '/collection-management/payment',
+                      invoice_details?.paymentId?._id
+                    ]"
+                  >
+                    {{ invoice_details?.paymentId?.txnCode }}
+                  </a>
+                </span>
               </span>
             </div>
             <div></div>
@@ -169,7 +188,7 @@
               </tfoot>
             </table>
           </div>
-          <div class="form-btn-box text-center">
+          <div class="form-btn-box text-center d-print-none">
             <button
               type="button"
               class="btn btn-md btn-info"

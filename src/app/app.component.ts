@@ -18,11 +18,11 @@ export class AppComponent {
   constructor(private authService: AuthenticationService) {}
   ngOnInit() {
     // document.getElementsByTagName("html")[0].setAttribute("dir", "rtl");
-    this.authService.health().subscribe({
-      next: (data: any) => {},
-      error: (error: any) => {
-        console.log(error);
-      },
-    });
+    // this.authService.health().subscribe({
+    //   next: (data: any) => {},
+    //   error: (error: any) => {
+    //     // console.log(error);
+    //   },
+    // });
   }
 }
