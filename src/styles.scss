@@ -176,14 +176,22 @@ button {
 }
 
 @media print {
+  // Hide navigation and UI elements
   .sidebar,
   .main-sidebar,
   .header,
   .main-header,
   .navbar,
   .footer,
-  .d-print-none {
-    display: block !important;
+  .d-print-none,
+  app-sidebar,
+  app-header,
+  app-footer,
+  app-page-title,
+  .breadcrumb,
+  .btn,
+  .form-btn-box {
+    display: none !important;
   }
 
   body,
@@ -196,10 +204,16 @@ button {
     background: #fff !important;
   }
 
-  // Optionally, make the report card/table full width
   .card {
     width: 100% !important;
     margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  * {
+    background: white !important;
+    color: black !important;
     box-shadow: none !important;
   }
 }
