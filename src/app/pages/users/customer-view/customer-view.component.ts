@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { ControlAction } from '../../../core/enums/shared/action.enum';
 import { Behavior } from '../../../core/enums/shared/behavior.enum';
@@ -19,6 +19,8 @@ import { sMsg } from '../../../core/models/shared/success-response.model';
 import { UserAccess, UserType } from '../../../core/enums/app-enums/user.enum';
 import { fPermissions } from '../../../core/enums/system/permissions.enum';
 import { AccessDirective } from '../../../core/directives/access.directive';
+import { BookingService } from '../../../core/services/app-services/booking.service';
+import { BookingStatus } from '../../../core/enums/app-enums/booking.enum';
 
 @Component({
   selector: 'app-customer-view',
@@ -28,6 +30,7 @@ import { AccessDirective } from '../../../core/directives/access.directive';
     CommonModule,
     DetailOptionsComponent,
     AccessDirective,
+    RouterLink,
   ],
   providers: [BsModalService],
   templateUrl: './customer-view.component.html',
@@ -73,21 +76,27 @@ export class CustomerViewComponent {
 
   editPermission: any = [[UserAccess.ADMIN], fPermissions.EDIT_CUSTOMER];
 
+  customerBookings: any = [];
+  BookingStatusEnum = BookingStatus;
+
   constructor(
     private userService: UserService,
-    private activeRoute: ActivatedRoute,
+    private route: ActivatedRoute,
     private modalService: BsModalService,
-    private successMessage: SuccessMessage
+    private successMessage: SuccessMessage,
+    private bookingService: BookingService
   ) {}
 
   ngOnInit() {
-    this.getDetails();
+    this.route.params.subscribe((params) => {
+      this.currentId = params['id']; // or whatever your param is called
+      this.getDetails();
+    });
   }
 
   getDetails() {
     this.isLoading = true;
-    const id = this.activeRoute.snapshot.paramMap.get('id') || '';
-    this.userService.getUser(id).subscribe({
+    this.userService.getUser(this.currentId).subscribe({
       next: (res: any) => {
         this.isLoading = false;
         this.selectedUser = res;
@@ -96,6 +105,13 @@ export class CustomerViewComponent {
         this.isLoading = false;
         this.isLoading = false;
       },
+    });
+
+    this.bookingService.getCustomerBookings(this.currentId).subscribe({
+      next: (res: any) => {
+        this.customerBookings = res;
+      },
+      error: (err: any) => {},
     });
   }
 

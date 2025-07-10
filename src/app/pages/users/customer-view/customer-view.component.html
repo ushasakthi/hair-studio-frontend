@@ -6,7 +6,7 @@
     class="row mt-3"
     [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.VIEW_STAFF_DETAILS]]"
   >
-    <div class="col-xxl-3 col-lg-4">
+    <div class="col-lg-4">
       <div
         class="customer-details-card card mb-25 border-radius d-block bg-white border-0 shadow-none"
       >
@@ -74,6 +74,95 @@
               {{ selectedUser?.gender || "-" }}
             </li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-content m-4">
+          <div class="table-style-two">
+            <div class="basic-table table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      No
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Booking ID
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Client
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Service
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Staff
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Booking Date
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Slot time
+                    </th>
+                    <th scope="col" class="fw-medium text-center column-width">
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of customerBookings; let i = index">
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td class="text-center">
+                      <a
+                        class="position-relative"
+                        [routerLink]="[
+                          '/booking-management/appointments/',
+                          item?.id
+                        ]"
+                      >
+                        {{ item.bookingCode }}
+                      </a>
+                    </td>
+                    <td class="text-center">
+                      {{ item.customerName }}
+                    </td>
+                    <td class="text-center">
+                      {{ item.serviceName }}
+                    </td>
+                    <td class="text-center">
+                      {{ item.staffName }}
+                    </td>
+                    <td class="text-center">
+                      {{ item.bookingDate | date : "YYYY-MM-dd" }}
+                    </td>
+                    <td class="text-center">
+                      {{ item.slotFrom + " - " + item.slotTo }}
+                    </td>
+                    <td class="text-center">
+                      <span
+                        class="badge pill-badge rounded-pill"
+                        [ngClass]="{
+                      'text-bg-dark': item?.status == BookingStatusEnum.PENDING,
+                      'text-bg-info':
+                      item?.status == BookingStatusEnum.CONFIRM,
+                      'text-bg-danger': item?.status == BookingStatusEnum.CANCEL,
+                      'text-bg-primary': item?.status == BookingStatusEnum.ACTIVE,
+                      'text-bg-success': item?.status == BookingStatusEnum.COMPLETE,
+                      'text-bg-warning': item?.status == BookingStatusEnum.RESCHEDULE,
+  
+                    }"
+                      >
+                        {{ item?.status }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -50,4 +50,12 @@ export class BookingService {
   rescheduleBooking(data: any): Observable<any> {
     return this.http.post(this.baseUrl + `/rechedule`, data);
   }
+
+  getCustomerBookings(id: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${id}/customer-bookings`);
+  }
+
+  getStaffBookings(id: string): Observable<any> {
+    return this.http.get(this.baseUrl + `/${id}/staff-bookings`);
+  }
 }
