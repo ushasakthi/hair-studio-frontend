@@ -18,4 +18,12 @@ export class ReportsService {
   paymentCollectionGraph(filter: any): Observable<any> {
     return this.http.post(this.baseUrl + '/payment-collection-graph', filter);
   }
+
+  bookingSummaryReport(filter: any): Observable<any> {
+    return this.http.post(this.baseUrl + '/booking-summary', filter);
+  }
+
+  bookingSummayGraph(filter: any): Observable<any> {
+    return this.http.post(this.baseUrl + '/booking-summary-graph', filter);
+  }
 }
