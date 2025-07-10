@@ -43,7 +43,7 @@ export class InvoiceViewComponent {
     breadcrumb: [
       {
         name: 'Invoice',
-        link: '',
+        link: '/collection-management/invoices',
         active: false,
       },
       {

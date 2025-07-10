@@ -16,7 +16,7 @@ import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-ti
 import { UserFormComponent } from '../user-form/user-form.component';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { sMsg } from '../../../core/models/shared/success-response.model';
-import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../../core/enums/app-enums/user.enum';
 import { fPermissions } from '../../../core/enums/system/permissions.enum';
 import { AccessDirective } from '../../../core/directives/access.directive';
 
@@ -60,7 +60,7 @@ export class CustomerViewComponent {
       },
       {
         name: 'Customers',
-        link: '/user-management/users',
+        link: `/user-management/users/${UserType.CUSTOMER}`,
         active: false,
       },
       {

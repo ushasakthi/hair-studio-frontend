@@ -16,7 +16,7 @@ import { LoaderComponent } from '../../../shared/ui/common/loader/loader.compone
 import { PageTitleComponent } from '../../../shared/ui/common/page-title/page-title.component';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
-import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../../core/enums/app-enums/user.enum';
 import { StaffServicesComponent } from './staff-services/staff-services.component';
 import { ServiceViewComponent } from '../../services/service-view/service-view.component';
 import { AccessDirective } from '../../../core/directives/access.directive';
@@ -64,7 +64,7 @@ export class StaffViewComponent {
       },
       {
         name: 'Staffs',
-        link: '/user-management/users',
+        link: `/user-management/users/${UserType.HAIR_DRESSER}`,
         active: false,
       },
       {

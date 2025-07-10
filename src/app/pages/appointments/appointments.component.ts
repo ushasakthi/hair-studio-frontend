@@ -65,11 +65,6 @@ export class AppointmentsComponent {
         link: '',
         active: true,
       },
-      {
-        name: 'Booking Management',
-        link: '',
-        active: false,
-      },
     ],
   };
 

@@ -1,6 +1,6 @@
 import { CommonModule, NgClass } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   HeaderItems,
   OpenType,
@@ -9,7 +9,7 @@ import { AccessDirective } from '../../../../core/directives/access.directive';
 
 @Component({
   selector: 'app-page-title',
-  imports: [CommonModule, AccessDirective],
+  imports: [CommonModule, AccessDirective, RouterLink],
   templateUrl: './page-title.component.html',
   styleUrl: './page-title.component.scss',
 })

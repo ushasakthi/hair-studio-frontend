@@ -66,7 +66,7 @@ export class AppointmentViewComponent {
     breadcrumb: [
       {
         name: 'Appointment',
-        link: '',
+        link: '/booking-management/appointments',
         active: false,
       },
       {

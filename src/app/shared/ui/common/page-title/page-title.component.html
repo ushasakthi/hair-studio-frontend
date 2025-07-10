@@ -15,7 +15,14 @@
       class="breadcrumb-item d-inline-block position-relative"
       *ngFor="let item of content?.breadcrumb; let i = index"
     >
-      {{ item.name }}
+      <ng-container *ngIf="item.link && !item.active; else plain">
+        <a [routerLink]="item.link" class="d-inline-block position-relative">
+          {{ item.name }}
+        </a>
+      </ng-container>
+      <ng-template #plain>
+        <span>{{ item.name }}</span>
+      </ng-template>
     </li>
   </ol>
 </div>

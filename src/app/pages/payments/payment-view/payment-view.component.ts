@@ -60,7 +60,7 @@ export class PaymentViewComponent {
     breadcrumb: [
       {
         name: 'Payment',
-        link: '',
+        link: '/collection-management/payments',
         active: false,
       },
       {

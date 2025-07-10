@@ -50,7 +50,7 @@ export class ViewRoleComponent {
       },
       {
         name: 'User Role',
-        link: '',
+        link: '/user-management/roles',
         active: false,
       },
       {

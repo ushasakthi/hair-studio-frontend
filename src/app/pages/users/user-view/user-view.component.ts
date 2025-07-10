@@ -14,7 +14,7 @@ import { DetailOptionsComponent } from '../../../shared/ui/common/detail-options
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Behavior } from '../../../core/enums/shared/behavior.enum';
 import { UserFormComponent } from '../user-form/user-form.component';
-import { UserAccess } from '../../../core/enums/app-enums/user.enum';
+import { UserAccess, UserType } from '../../../core/enums/app-enums/user.enum';
 import { SuccessMessage } from '../../../core/models/shared/success-message.service';
 import { sMsg } from '../../../core/models/shared/success-response.model';
 import { fPermissions } from '../../../core/enums/system/permissions.enum';
@@ -60,7 +60,7 @@ export class UserViewComponent {
       },
       {
         name: 'System Users',
-        link: '/user-management/users',
+        link: `/user-management/users/${UserType.ADMIN}`,
         active: false,
       },
       {

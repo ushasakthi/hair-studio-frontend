@@ -75,13 +75,13 @@ export class AddBookingComponent {
     breadcrumb: [
       {
         name: 'Appointments',
-        link: '',
-        active: true,
+        link: '/booking-management/appointments',
+        active: false,
       },
       {
         name: 'Add Booking',
         link: '',
-        active: false,
+        active: true,
       },
     ],
   };

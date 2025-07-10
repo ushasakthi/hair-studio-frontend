@@ -235,7 +235,7 @@ export class UsersComponent {
               : this.userType == UserType.CUSTOMER
               ? 'Customer'
               : '',
-          link: '',
+          link: `user-management/users/${this.userType}`,
           active: true,
         },
       ],
