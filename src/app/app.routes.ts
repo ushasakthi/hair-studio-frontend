@@ -28,6 +28,8 @@ import { ViewRoleComponent } from './pages/user-roles/view-role/view-role.compon
 import { fPermissions } from './core/enums/system/permissions.enum';
 import { InvoicesComponent } from './pages/invoices/invoices.component';
 import { InvoiceViewComponent } from './pages/invoices/invoice-view/invoice-view.component';
+import { PaymentsComponent } from './pages/payments/payments.component';
+import { PaymentViewComponent } from './pages/payments/payment-view/payment-view.component';
 
 export const routes: Routes = [
   {
@@ -173,6 +175,16 @@ export const routes: Routes = [
         },
       },
 
+      {
+        path: 'booking-management/appointments/:id',
+        component: AppointmentViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.VIEW_BOOKING_DETAILS],
+        },
+      },
+
       //Invoices
       {
         path: 'collection-management/invoices',
@@ -194,13 +206,24 @@ export const routes: Routes = [
         },
       },
 
+      //Payment
       {
-        path: 'booking-management/appointments/:id',
-        component: AppointmentViewComponent,
+        path: 'collection-management/payments',
+        component: PaymentsComponent,
         canActivate: [RouteGuard],
         data: {
           permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
-          number: [fPermissions.VIEW_BOOKING_DETAILS],
+          number: [fPermissions.VIEW_PAYMENT_LIST],
+        },
+      },
+
+      {
+        path: 'collection-management/payment/:id',
+        component: PaymentViewComponent,
+        canActivate: [RouteGuard],
+        data: {
+          permission: [UserAccess.ADMIN, UserAccess.CUSTOMER],
+          number: [fPermissions.VIEW_PAYMENT_DETAILS],
         },
       },
 

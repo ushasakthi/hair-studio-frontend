@@ -63,8 +63,11 @@ export const MENU: MenuItem[] = [
     id: 70,
     label: 'Payments',
     icon: 'fas fa-receipt',
-    link: `/`,
-    permission: [[UserAccess.ADMIN, UserAccess.CUSTOMER], [0]],
+    link: `/collection-management/payments`,
+    permission: [
+      [UserAccess.ADMIN, UserAccess.CUSTOMER],
+      [fPermissions.VIEW_PAYMENT_LIST],
+    ],
   },
 
   {

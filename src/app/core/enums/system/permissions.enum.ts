@@ -47,6 +47,11 @@ export enum fPermissions {
   VIEW_INVOICE_LIST = 60,
   VIEW_INVOICE_DETAILS = 61,
   UPDATE_INVOICE_STATUS = 62,
+
+  // Payment
+  VIEW_PAYMENT_LIST = 70,
+  VIEW_PAYMENT_DETAILS = 71,
+  UPDATE_PAYMENT_STATUS = 72,
 }
 
 // [Access]="[

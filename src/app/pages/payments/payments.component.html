@@ -1,0 +1,18 @@
+<div class="container-fluid">
+  <div *ngIf="isLoading">
+    <app-loader></app-loader>
+  </div>
+
+  <div class="row">
+    <app-page-title [content]="headerItems"></app-page-title>
+
+    <app-filter-table
+      [Access]="[
+        [UserAccessEnum.ADMIN, UserAccessEnum.CUSTOMER],
+        [PermissionEnum.VIEW_PAYMENT_LIST]
+      ]"
+      [tableOptions]="filterTable"
+      (actionSetter)="do_TableAction($event)"
+    ></app-filter-table>
+  </div>
+</div>
