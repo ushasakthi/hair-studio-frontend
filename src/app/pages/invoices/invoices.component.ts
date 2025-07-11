@@ -41,6 +41,7 @@ export class InvoicesComponent {
 
   currentPage: number = 1;
   isLoading: boolean = false;
+  filter: any = {};
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
@@ -186,22 +187,37 @@ export class InvoicesComponent {
     this.isLoading = true;
     this.loggedUser = this.authService.loggedUser;
 
-    this.getInvoices();
+    this.getInvoices(1);
   }
 
   //!--> Get service list........................................................................|
-  getInvoices() {
+  getInvoices(page: number) {
     this.isLoading = true;
-    this.invoiceService.getAllInvoices(this.loggedUser.userType).subscribe({
-      next: (res) => {
-        this.filterTable.tableItems.tDescriptions = res;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.log(err);
-        this.isLoading = false;
-      },
-    });
+    this.invoiceService
+      .getAllInvoices(page, this.filter, this.loggedUser.userType)
+      .subscribe({
+        next: (res) => {
+          this.filterTable.paginationItems.currentPage = res.currentPage;
+          this.filterTable.paginationItems.pageCount = res.pageCount;
+          this.filterTable.paginationItems.dataCount = res.dataCount;
+          this.filterTable.tableItems.tDescriptions = res.data;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
+  }
+
+  changePage(page: number) {
+    this.filterTable.paginationItems.currentPage = page;
+    this.getInvoices(page);
+  }
+
+  actFilter(filter: any) {
+    this.filter = filter;
+    this.getInvoices(this.currentPage);
   }
 
   //!--> Filter table actions....................................................................|

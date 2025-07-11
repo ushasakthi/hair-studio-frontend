@@ -11,8 +11,13 @@ export class ServicesService {
   }
 
   // !--> Get all services .........................................................................................
-  getAllServices(): Observable<any> {
-    return this.http.get(this.baseUrl);
+  getAllServices(page: number, filter: any): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('page', page.toString());
+
+    return this.http.post(this.baseUrl + `/all-services`, filter, {
+      params: params,
+    });
   }
 
   //!--> Create new service.................................................................................|

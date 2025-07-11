@@ -39,6 +39,8 @@ export class ServicesComponent {
   PermissionEnum = fPermissions;
   loggedUser: SavedUserModel = {} as SavedUserModel;
   currentPage: number = 1;
+  filter: any = {};
+
   isLoading: boolean = false;
 
   modalRef?: BsModalRef;
@@ -160,15 +162,18 @@ export class ServicesComponent {
     this.isLoading = true;
     this.loggedUser = this.authService.loggedUser;
 
-    this.getServices();
+    this.getServices(1);
   }
 
   //!--> Get service list........................................................................|
-  getServices() {
+  getServices(page: number) {
     this.isLoading = true;
-    this.servicesService.getAllServices().subscribe({
+    this.servicesService.getAllServices(page, this.filter).subscribe({
       next: (res) => {
-        this.filterTable.tableItems.tDescriptions = res;
+        this.filterTable.paginationItems.currentPage = res.currentPage;
+        this.filterTable.paginationItems.pageCount = res.pageCount;
+        this.filterTable.paginationItems.dataCount = res.dataCount;
+        this.filterTable.tableItems.tDescriptions = res.data;
         this.isLoading = false;
       },
       error: (err) => {
@@ -176,6 +181,15 @@ export class ServicesComponent {
         this.isLoading = false;
       },
     });
+  }
+  changePage(page: number) {
+    this.filterTable.paginationItems.currentPage = page;
+    this.getServices(page);
+  }
+
+  actFilter(filter: any) {
+    this.filter = filter;
+    this.getServices(this.currentPage);
   }
 
   //!--> Filter table actions....................................................................|
@@ -189,7 +203,7 @@ export class ServicesComponent {
         next: (res: sMsg) => {
           this.isLoading = false;
           this.successMessage.show(res.message);
-          this.getServices();
+          this.getServices(1);
         },
         error: (err) => {
           console.log(err);
@@ -226,7 +240,7 @@ export class ServicesComponent {
 
   close_isOpenPopupAndRELOAD() {
     this.modalRef?.hide();
-    this.getServices();
+    this.getServices(1);
   }
 
   //!--> Open edit service popup.......................................................|

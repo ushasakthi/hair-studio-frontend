@@ -38,6 +38,7 @@ export class PaymentsComponent {
 
   currentPage: number = 1;
   isLoading: boolean = false;
+  filter: any = {};
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
@@ -191,21 +192,36 @@ export class PaymentsComponent {
     this.isLoading = true;
     this.loggedUser = this.authService.loggedUser;
 
-    this.getPayments();
+    this.getPayments(1);
   }
 
-  getPayments() {
+  getPayments(page: number) {
     this.isLoading = true;
-    this.paymentService.getAllPayments(this.loggedUser.userType).subscribe({
-      next: (res) => {
-        this.filterTable.tableItems.tDescriptions = res;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.log(err);
-        this.isLoading = false;
-      },
-    });
+    this.paymentService
+      .getAllPayments(page, this.filter, this.loggedUser.userType)
+      .subscribe({
+        next: (res) => {
+          this.filterTable.paginationItems.currentPage = res.currentPage;
+          this.filterTable.paginationItems.pageCount = res.pageCount;
+          this.filterTable.paginationItems.dataCount = res.dataCount;
+          this.filterTable.tableItems.tDescriptions = res.data;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
+  }
+
+  actFilter(filter: any) {
+    this.filter = filter;
+    this.getPayments(this.currentPage);
+  }
+
+  changePage(page: number) {
+    this.filterTable.paginationItems.currentPage = page;
+    this.getPayments(page);
   }
 
   //!--> Filter table actions....................................................................|

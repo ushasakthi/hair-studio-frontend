@@ -1,5 +1,23 @@
 <!-- Customers -->
 <div class="card mb-25 border-radius d-block bg-white border-0 shadow-none">
+  <div class="row align-items-center mb-4">
+    <div class="col-lg-4">
+      <form class="search-box position-relative">
+        <label class="text-black">
+          <i class="material-symbols-outlined"> search </i>
+        </label>
+        <input
+          type="text"
+          class="input-search d-block w-100 border-radius"
+          placeholder="Search here...."
+          [(ngModel)]="searchValue"
+          (ngModelChange)="valueChange($event)"
+          [ngModelOptions]="{ standalone: true }"
+        />
+      </form>
+    </div>
+    <!-- You can add more columns here if needed -->
+  </div>
   <div class="card-content">
     <div class="table-style-two">
       <div class="basic-table table-responsive">
@@ -167,6 +185,112 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- pagination-->
+      <div
+        *ngIf="tableOptions?.paginationItems?.pageCount > 1"
+        class="pagination-bar pt-2"
+      >
+        <div class="page-dropper">
+          <p class="mb-0 ms-2">
+            <span class="fw-bold"
+              >Page {{ tableOptions.paginationItems.currentPage }}</span
+            >
+            of <span>{{ tableOptions?.paginationItems?.pageCount }}</span> pages
+          </p>
+        </div>
+
+        <div class="pagination-buttons">
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="tableOptions.paginationItems.currentPage !== 1"
+            (click)="changePage(1)"
+          >
+            <<
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="tableOptions.paginationItems.currentPage > 1"
+            (click)="changePage(tableOptions.paginationItems.currentPage - 1)"
+          >
+            <
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="tableOptions.paginationItems.currentPage > 2"
+            (click)="changePage(tableOptions.paginationItems.currentPage - 2)"
+          >
+            {{ tableOptions.paginationItems.currentPage - 2 }}
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="tableOptions.paginationItems.currentPage > 1"
+            (click)="changePage(tableOptions.paginationItems.currentPage - 1)"
+          >
+            {{ tableOptions.paginationItems.currentPage - 1 }}
+          </button>
+
+          <!-- *................................................................................ -->
+          <button class="btn btn-primary rounded-0">
+            {{ tableOptions.paginationItems.currentPage }}
+          </button>
+
+          <!-- *................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="
+              tableOptions.paginationItems.currentPage <
+              tableOptions.paginationItems.pageCount
+            "
+            (click)="changePage(tableOptions.paginationItems.currentPage + 1)"
+          >
+            {{ tableOptions.paginationItems.currentPage + 1 }}
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="
+              tableOptions.paginationItems.currentPage + 1 <
+              tableOptions.paginationItems.pageCount
+            "
+            (click)="changePage(tableOptions.paginationItems.currentPage + 2)"
+          >
+            {{ tableOptions.paginationItems.currentPage + 2 }}
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="
+              tableOptions.paginationItems.currentPage <
+              tableOptions.paginationItems.pageCount
+            "
+            (click)="changePage(tableOptions.paginationItems.currentPage + 1)"
+          >
+            >
+          </button>
+
+          <!-- !................................................................................ -->
+          <button
+            class="btn btn-outline-secondary rounded-0"
+            *ngIf="
+              tableOptions.paginationItems.currentPage !==
+              tableOptions.paginationItems.pageCount
+            "
+            (click)="changePage(tableOptions.paginationItems.pageCount)"
+          >
+            >>
+          </button>
+        </div>
       </div>
     </div>
   </div>

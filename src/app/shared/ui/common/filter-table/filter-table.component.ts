@@ -5,17 +5,25 @@ import moment from 'moment';
 import { TAction } from '../../../../core/models/shared/filter-table.model';
 import Swal from 'sweetalert2';
 import { AccessDirective } from '../../../../core/directives/access.directive';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-filter-table',
-  imports: [CommonModule, AccessDirective],
+  imports: [CommonModule, AccessDirective, ReactiveFormsModule, FormsModule],
   templateUrl: './filter-table.component.html',
   styleUrl: './filter-table.component.scss',
 })
 export class FilterTableComponent {
+  searchValue: any = '';
   @Input() tableOptions: any = null;
 
   @Output() actionSetter = new EventEmitter();
+  @Output() pageChanger = new EventEmitter();
+  @Output() filterValues = new EventEmitter();
+
+  valueChange(event: any) {
+    this.filterValues.emit({ search: event });
+  }
 
   //!--> Fetching table description values................................|
   fetchValue(dataObject: any, evalObject: any) {
@@ -150,5 +158,10 @@ export class FilterTableComponent {
     } else {
       this.actionSetter.emit(actionOptions);
     }
+  }
+
+  //!--> Pagination button click...........................................|
+  changePage(pageNo: number) {
+    this.pageChanger.emit(pageNo);
   }
 }

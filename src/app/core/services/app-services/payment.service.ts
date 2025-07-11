@@ -11,8 +11,13 @@ export class PaymentService {
   }
 
   // !--> Get all payments .........................................................................................
-  getAllPayments(userType: string): Observable<any> {
-    return this.http.get(this.baseUrl + `/${userType}`);
+  getAllPayments(page: number, filter: any, userType: string): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('page', page.toString());
+
+    return this.http.post(this.baseUrl + `/${userType}`, filter, {
+      params: params,
+    });
   }
 
   //!--> Update Payment Status ......................................................................................|

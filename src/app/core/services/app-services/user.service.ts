@@ -15,6 +15,23 @@ export class UserService {
     return this.http.get(this.baseUrl + `/${userType}/all`);
   }
 
+  // !--> Get all users .........................................................................................
+  getPaginationUsersbyType(
+    page: number,
+    filter: any,
+    userType: string
+  ): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('page', page.toString());
+    return this.http.post(
+      this.baseUrl + `/${userType}/all-pagination`,
+      filter,
+      {
+        params: params,
+      }
+    );
+  }
+
   //!--> Create new users.................................................................................|
   createNewUser(data: any): Observable<any> {
     return this.http.post(this.baseUrl, data);
@@ -47,7 +64,7 @@ export class UserService {
 
   //!--> Get users role for dropdown .........................................................................|
   getUserRolesForDropdown(): Observable<any> {
-    return this.http.get(this.baseUrl + `/user-roles/selection`);
+    return this.http.get(this.baseUrl + `/user-roles/select`);
   }
 
   //!--> Get logged user for view .........................................................................|

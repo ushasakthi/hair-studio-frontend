@@ -13,6 +13,8 @@
       [Access]="[[UserAccessEnum.ADMIN], [PermissionEnum.VIEW_SERVICE_LIST]]"
       [tableOptions]="filterTable"
       (actionSetter)="do_TableAction($event)"
+      (pageChanger)="changePage($event)"
+      (filterValues)="actFilter($event)"
     ></app-filter-table>
   </div>
 </div>

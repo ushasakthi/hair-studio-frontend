@@ -45,6 +45,7 @@ export class UsersComponent {
   currentPage: number = 1;
   isLoading: boolean = false;
   userType: string | null = '';
+  filter: any = {};
 
   modalRef?: BsModalRef;
 
@@ -103,7 +104,7 @@ export class UsersComponent {
       this.userType = params.get('userType');
       this.updatePermissions();
       this.updateLabels();
-      this.getUsers(this.userType);
+      this.getUsers(1, this.userType);
     });
   }
 
@@ -244,6 +245,10 @@ export class UsersComponent {
     // Update table headers based on user type
     this.filterTable.tableItems.tHeads = [
       {
+        name: 'Code',
+        filter: false,
+      },
+      {
         name:
           this.userType == UserType.ADMIN
             ? 'User Name'
@@ -263,6 +268,14 @@ export class UsersComponent {
           ]
         : []),
       {
+        name: 'Email',
+        filter: false,
+      },
+      {
+        name: 'Mobile',
+        filter: false,
+      },
+      {
         name: 'Created Date',
         filter: false,
       },
@@ -276,6 +289,10 @@ export class UsersComponent {
     this.filterTable.tableItems.tContents = [
       {
         type: EvalType.TEXT,
+        value: ['userCode'],
+      },
+      {
+        type: EvalType.TEXT,
         value: ['name'],
       },
       ...(this.userType === UserType.ADMIN
@@ -286,6 +303,16 @@ export class UsersComponent {
             },
           ]
         : []),
+
+      {
+        type: EvalType.TEXT,
+        value: ['email'],
+      },
+
+      {
+        type: EvalType.TEXT,
+        value: ['mobile'],
+      },
       {
         type: EvalType.DATE,
         value: ['createdAt'],
@@ -300,18 +327,35 @@ export class UsersComponent {
   }
 
   //!--> Get users list........................................................................|
-  getUsers(userType: string | null) {
+  getUsers(page: number, userType: string | null) {
     this.isLoading = true;
-    this.userService.getAllUsersbyType(userType || '').subscribe({
-      next: (res) => {
-        this.filterTable.tableItems.tDescriptions = res;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.log(err);
-        this.isLoading = false;
-      },
-    });
+    this.currentPage = page;
+
+    this.userService
+      .getPaginationUsersbyType(page, this.filter, userType || '')
+      .subscribe({
+        next: (res) => {
+          this.filterTable.paginationItems.currentPage = res.currentPage;
+          this.filterTable.paginationItems.pageCount = res.pageCount;
+          this.filterTable.paginationItems.dataCount = res.dataCount;
+          this.filterTable.tableItems.tDescriptions = res.data;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.log(err);
+          this.isLoading = false;
+        },
+      });
+  }
+
+  changePage(page: number) {
+    this.filterTable.paginationItems.currentPage = page;
+    this.getUsers(page, this.userType);
+  }
+
+  actFilter(filter: any) {
+    this.filter = filter;
+    this.getUsers(this.currentPage, this.userType);
   }
 
   //!--> Filter table actions....................................................................|
@@ -336,7 +380,7 @@ export class UsersComponent {
         next: (res: sMsg) => {
           this.isLoading = false;
           this.successMessage.show(res.message);
-          this.getUsers(this.userType);
+          this.getUsers(1, this.userType);
         },
         error: (err) => {
           console.log(err);
@@ -374,7 +418,7 @@ export class UsersComponent {
 
   close_isOpenPopupAndRELOAD() {
     this.modalRef?.hide();
-    this.getUsers(this.userType);
+    this.getUsers(1, this.userType);
   }
 
   //!--> Open edit user popup.......................................................|

@@ -11,8 +11,13 @@ export class InvoiceService {
   }
 
   // !--> Get all invoices .........................................................................................
-  getAllInvoices(userType: string): Observable<any> {
-    return this.http.get(this.baseUrl + `/${userType}`);
+  getAllInvoices(page: number, filter: any, userType: string): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('page', page.toString());
+
+    return this.http.post(this.baseUrl + `/${userType}`, filter, {
+      params: params,
+    });
   }
 
   //!--> Update Invoice Status ......................................................................................|
