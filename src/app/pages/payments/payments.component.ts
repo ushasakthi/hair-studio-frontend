@@ -42,7 +42,7 @@ export class PaymentsComponent {
 
   //!--> Page tiele data structure...................................................|
   headerItems: HeaderItems = {
-    title: 'Invoices',
+    title: 'Payments',
     button: {
       show: false,
       permission: [],
